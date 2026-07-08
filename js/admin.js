@@ -299,6 +299,255 @@ AdminManager.prototype.publicarArtigo = function() {
     });
 };
 
+// Iniciar edição de artigo
+AdminManager.prototype.editarArtigo = function(id) {
+    var self = this;
+    
+    fetch('/api/artigos/' + id)
+        .then(function(r) { return r.json(); })
+        .then(function(artigo) {
+            if (!artigo || artigo.erro) {
+                alert('Artigo não encontrado.');
+                return;
+            }
+            
+            // Preencher formulário com dados do artigo
+            document.getElementById('titulo').value = artigo.titulo || '';
+            document.getElementById('autor').value = artigo.autor_nome || artigo.autor || '';
+            document.getElementById('autor').readOnly = true;
+            document.getElementById('autor').style.background = '#f0f0ff';
+            
+            // Palavras-chave
+            var palavras = artigo.palavrasChave || artigo.palavras || [];
+            if (typeof palavras === 'string') palavras = palavras.split(',');
+            document.getElementById('palavrasChave').value = palavras.join(', ');
+            
+            // Conteúdo
+            document.getElementById('conteudo').value = artigo.conteudo || '';
+            
+            // Imagem
+            document.getElementById('tipoImagem').value = 'url';
+            document.getElementById('grupoImagemUrl').style.display = 'block';
+            document.getElementById('grupoImagemArquivo').style.display = 'none';
+            document.getElementById('imagemUrl').value = artigo.imagem || '';
+            
+            // Mudar botão
+            var btn = document.querySelector('#formArtigo .btn-publicar');
+            if (btn) {
+                btn.textContent = '💾 Atualizar Artigo';
+                btn.setAttribute('data-editando', id);
+            }
+            
+            // Adicionar botão cancelar
+            var formArtigo = document.getElementById('formArtigo');
+            var cancelBtn = document.getElementById('cancelarEdicaoArtigoBtn');
+            if (!cancelBtn) {
+                cancelBtn = document.createElement('button');
+                cancelBtn.id = 'cancelarEdicaoArtigoBtn';
+                cancelBtn.type = 'button';
+                cancelBtn.textContent = '❌ Cancelar Edição';
+                cancelBtn.style.cssText = 'background:#6c757d;color:white;border:none;padding:0.8rem 2rem;border-radius:50px;font-size:1rem;cursor:pointer;width:100%;margin-top:0.5rem;';
+                cancelBtn.onclick = function() { adminManager.cancelarEdicaoArtigo(); };
+                formArtigo.appendChild(cancelBtn);
+            }
+            
+            // Scroll para o formulário
+            formArtigo.scrollIntoView({ behavior: 'smooth' });
+            formArtigo.style.border = '2px solid #6C5CE7';
+            formArtigo.style.boxShadow = '0 0 20px rgba(108, 92, 231, 0.3)';
+            
+            console.log('✅ Artigo carregado para edição:', artigo.titulo);
+        })
+        .catch(function() {
+            alert('Erro ao carregar artigo.');
+        });
+};
+
+// Cancelar edição de artigo
+AdminManager.prototype.cancelarEdicaoArtigo = function() {
+    var form = document.getElementById('formArtigo');
+    if (form) {
+        form.reset();
+        form.style.border = '';
+        form.style.boxShadow = '';
+        this.preencherAutorLogado();
+    }
+    
+    var btn = document.querySelector('#formArtigo .btn-publicar');
+    if (btn) {
+        btn.textContent = '📤 Publicar Artigo';
+        btn.removeAttribute('data-editando');
+    }
+    
+    var cancelBtn = document.getElementById('cancelarEdicaoArtigoBtn');
+    if (cancelBtn) cancelBtn.remove();
+    
+    var preview = document.getElementById('previewImagem');
+    if (preview) { preview.innerHTML = ''; preview.style.display = 'none'; }
+    this.imagemBase64 = null;
+};
+
+// Modificar publicarArtigo para suportar edição
+AdminManager.prototype.publicarArtigo = function() {
+    var btn = document.querySelector('#formArtigo .btn-publicar');
+    var editandoId = btn ? btn.getAttribute('data-editando') : null;
+    
+    if (editandoId) {
+        this.atualizarArtigo(parseInt(editandoId));
+        return;
+    }
+    
+    // Código original de publicação...
+    var titulo = document.getElementById('titulo').value.trim();
+    var autor = document.getElementById('autor').value.trim();
+    var palavrasChave = document.getElementById('palavrasChave').value.split(',').map(function(k) { return k.trim(); }).filter(function(k) { return k; });
+    var conteudo = document.getElementById('conteudo').value.trim();
+    var tipoImagem = document.getElementById('tipoImagem').value;
+    var imagemUrl = document.getElementById('imagemUrl');
+    var imagemFile = document.getElementById('imagemArquivo');
+
+    if (!titulo || !autor || !palavrasChave.length || !conteudo) {
+        alert('Preencha todos os campos obrigatórios.');
+        return;
+    }
+
+    var usuario = JSON.parse(sessionStorage.getItem('usuarioLogado'));
+    var autorId = usuario ? usuario.id : 1;
+
+    var formData = new FormData();
+    formData.append('titulo', titulo);
+    formData.append('conteudo', conteudo);
+    formData.append('autorId', autorId);
+    formData.append('palavrasChave', JSON.stringify(palavrasChave));
+
+    if (tipoImagem === 'arquivo' && imagemFile && imagemFile.files && imagemFile.files[0]) {
+        formData.append('imagemFile', imagemFile.files[0]);
+    } else if (tipoImagem === 'url' && imagemUrl && imagemUrl.value.trim()) {
+        formData.append('imagemUrl', imagemUrl.value.trim());
+    }
+
+    var self = this;
+
+    fetch('/api/artigos', {
+        method: 'POST',
+        body: formData
+    })
+    .then(function(response) {
+        if (!response.ok) return response.json().then(function(err) { throw new Error(err.erro); });
+        return response.json();
+    })
+    .then(function(data) {
+        self.mostrarModal('✅ Artigo Publicado!', 'Sucesso', 'Artigo #' + data.id + ' disponível.', '📰');
+        self.limparFormularioArtigo();
+        self.renderizarListaArtigos();
+    })
+    .catch(function(error) {
+        alert('Erro ao publicar: ' + error.message);
+    });
+};
+
+// Atualizar artigo existente
+AdminManager.prototype.atualizarArtigo = function(id) {
+    var titulo = document.getElementById('titulo').value.trim();
+    var palavrasChave = document.getElementById('palavrasChave').value.split(',').map(function(k) { return k.trim(); }).filter(function(k) { return k; });
+    var conteudo = document.getElementById('conteudo').value.trim();
+    var imagemUrl = document.getElementById('imagemUrl').value.trim();
+
+    if (!titulo || !palavrasChave.length || !conteudo) {
+        alert('Preencha todos os campos obrigatórios.');
+        return;
+    }
+
+    var self = this;
+
+    fetch('/api/artigos/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            titulo: titulo,
+            conteudo: conteudo,
+            imagem: imagemUrl || 'https://via.placeholder.com/800x400?text=Sem+imagem',
+            palavrasChave: palavrasChave
+        })
+    })
+    .then(function(response) {
+        if (!response.ok) return response.json().then(function(err) { throw new Error(err.erro); });
+        return response.json();
+    })
+    .then(function() {
+        self.mostrarModal('✅ Artigo Atualizado!', 'Sucesso', 'Artigo #' + id + ' atualizado.', '📰');
+        self.cancelarEdicaoArtigo();
+        self.renderizarListaArtigos();
+    })
+    .catch(function(error) {
+        alert('Erro ao atualizar: ' + error.message);
+    });
+};
+
+// Modificar renderizarListaArtigos para adicionar botão de editar
+AdminManager.prototype.renderizarListaArtigos = function() {
+    var container = document.getElementById('artigosExistentes');
+    if (!container) return;
+    var self = this;
+    container.innerHTML = '<div class="sem-dados"><p>⏳ Carregando artigos...</p></div>';
+
+    fetch('/api/artigos')
+        .then(function(r) { return r.json(); })
+        .then(function(artigos) {
+            if (!Array.isArray(artigos) || artigos.length === 0) {
+                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo publicado.</p></div>';
+                return;
+            }
+
+            var nomeAutorLogado = AuthManager.getNomeAutorLogado();
+            var artigosFiltrados = self.isMaster ? artigos : artigos.filter(function(a) {
+                return (a.autor_nome || a.autor) === nomeAutorLogado;
+            });
+
+            if (artigosFiltrados.length === 0) {
+                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo encontrado.</p>' + 
+                    (!self.isMaster ? '<p style="font-size:0.9rem;color:#999;">Você vê apenas seus próprios artigos.</p>' : '') + '</div>';
+                return;
+            }
+
+            container.innerHTML = artigosFiltrados.map(function(a) {
+                var autorNome = a.autor_nome || a.autor || '';
+                var podeEditar = self.isMaster || autorNome === nomeAutorLogado;
+                var podeExcluir = podeEditar;
+                var palavras = a.palavrasChave || a.palavras || [];
+                if (typeof palavras === 'string') palavras = palavras.split(',');
+                var dataPub = a.dataPublicacao || a.data_publicacao || '';
+
+                var botoes = '<div class="admin-item-actions">';
+                if (podeEditar) {
+                    botoes += '<button class="btn-editar" onclick="adminManager.editarArtigo(' + a.id + ')">✏️ Editar</button>';
+                }
+                if (podeExcluir) {
+                    botoes += '<button class="btn-excluir" onclick="adminManager.excluirArtigo(' + a.id + ')">🗑️</button>';
+                }
+                botoes += '</div>';
+
+                return '<div class="admin-item">' +
+                    '<div class="admin-item-info">' +
+                        '<h3>' + a.titulo + '</h3>' +
+                        '<div class="admin-item-meta">' +
+                            '<span>👤 ' + autorNome + '</span>' +
+                            '<span>📅 ' + new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
+                            '<span>🆔 ' + a.id + '</span>' +
+                        '</div>' +
+                        '<div class="palavras-chave">' + 
+                            palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + 
+                        '</div>' +
+                    '</div>' +
+                    botoes +
+                '</div>';
+            }).join('');
+        })
+        .catch(function() {
+            container.innerHTML = '<div class="sem-dados"><p>❌ Erro ao carregar.</p></div>';
+        });
+};
+
 AdminManager.prototype.excluirArtigo = function(id) {
     var self = this;
     if (confirm('Excluir este artigo permanentemente?')) {

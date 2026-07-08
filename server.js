@@ -443,23 +443,30 @@ app.post('/api/artigos', upload.single('imagemFile'), (req, res) => {
 });
 
 app.put('/api/artigos/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ erro: 'ID inválido.' });
+
     const { titulo, conteudo, imagem, palavrasChave } = req.body;
+    
     db.run('UPDATE artigos SET titulo = ?, conteudo = ?, imagem = ? WHERE id = ?',
-        [titulo, conteudo, imagem, req.params.id], function(err) {
-            if (err) return res.status(500).json({ erro: err.message });
+        [titulo, conteudo, imagem, id], function(err) {
+            if (err) return res.status(500).json({ erro: 'Erro ao atualizar artigo.' });
+
+            // Atualizar palavras-chave
             if (palavrasChave) {
-                db.run('DELETE FROM artigo_palavras WHERE artigo_id = ?', [req.params.id]);
+                db.run('DELETE FROM artigo_palavras WHERE artigo_id = ?', [id]);
                 palavrasChave.forEach(palavra => {
                     if (palavra && palavra.trim()) {
                         db.run('INSERT OR IGNORE INTO palavras_chave (palavra) VALUES (?)', [palavra.trim()], function() {
                             db.get('SELECT id FROM palavras_chave WHERE palavra = ?', [palavra.trim()], (err, row) => {
-                                if (row) db.run('INSERT INTO artigo_palavras (artigo_id, palavra_id) VALUES (?, ?)', [req.params.id, row.id]);
+                                if (row) db.run('INSERT INTO artigo_palavras (artigo_id, palavra_id) VALUES (?, ?)', [id, row.id]);
                             });
                         });
                     }
                 });
             }
-            res.json({ mensagem: 'Artigo atualizado' });
+
+            res.json({ mensagem: 'Artigo atualizado.' });
         });
 });
 
