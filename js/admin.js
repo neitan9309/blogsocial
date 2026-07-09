@@ -299,6 +299,234 @@ AdminManager.prototype.publicarArtigo = function() {
     });
 };
 
+AdminManager.prototype.excluirArtigo = function(id) {
+    var self = this;
+    if (confirm('Excluir este artigo permanentemente?')) {
+        fetch('/api/artigos/' + id, { method: 'DELETE' })
+            .then(function(r) { return r.json(); })
+            .then(function() {
+                self.mostrarModal('🗑️ Artigo Excluído', '', 'Removido do sistema.', '🗑️');
+                self.renderizarListaArtigos();
+            })
+            .catch(function() { alert('Erro ao conectar com o servidor.'); });
+    }
+};
+
+AdminManager.prototype.limparFormularioArtigo = function() {
+    var form = document.getElementById('formArtigo');
+    if (form) { form.reset(); this.preencherAutorLogado(); }
+    var preview = document.getElementById('previewImagem');
+    if (preview) { preview.innerHTML = ''; preview.style.display = 'none'; }
+    this.imagemBase64 = null;
+    document.getElementById('tipoImagem').value = 'url';
+    document.getElementById('grupoImagemUrl').style.display = 'block';
+    document.getElementById('grupoImagemArquivo').style.display = 'none';
+};
+
+AdminManager.prototype.renderizarListaArtigos = function() {
+    var container = document.getElementById('artigosExistentes');
+    if (!container) return;
+    var self = this;
+    container.innerHTML = '<div class="sem-dados"><p>⏳ Carregando artigos...</p></div>';
+
+    fetch('/api/artigos')
+        .then(function(r) { return r.json(); })
+        .then(function(artigos) {
+            if (!Array.isArray(artigos) || artigos.length === 0) {
+                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo publicado.</p></div>';
+                return;
+            }
+
+            var nomeAutorLogado = AuthManager.getNomeAutorLogado();
+            var artigosFiltrados = self.isMaster ? artigos : artigos.filter(function(a) {
+                return (a.autor_nome || a.autor) === nomeAutorLogado;
+            });
+
+            if (artigosFiltrados.length === 0) {
+                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo encontrado.</p>' + 
+                    (!self.isMaster ? '<p style="font-size:0.9rem;color:#999;">Você vê apenas seus próprios artigos.</p>' : '') + '</div>';
+                return;
+            }
+
+            container.innerHTML = artigosFiltrados.map(function(a) {
+                var autorNome = a.autor_nome || a.autor || '';
+                var podeExcluir = self.isMaster || autorNome === nomeAutorLogado;
+                var palavras = a.palavrasChave || a.palavras || [];
+                if (typeof palavras === 'string') palavras = palavras.split(',');
+                var dataPub = a.dataPublicacao || a.data_publicacao || '';
+
+                return '<div class="admin-item">' +
+                    '<div class="admin-item-info">' +
+                        '<h3>' + a.titulo + '</h3>' +
+                        '<div class="admin-item-meta">' +
+                            '<span>👤 ' + autorNome + '</span>' +
+                            '<span>📅 ' + new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
+                            '<span>🆔 ' + a.id + '</span>' +
+                        '</div>' +
+                        '<div class="palavras-chave">' + 
+                            palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + 
+                        '</div>' +
+                    '</div>' +
+                    (podeExcluir ? '<button class="btn-excluir" onclick="adminManager.excluirArtigo(' + a.id + ')">🗑️</button>' : '') +
+                '</div>';
+            }).join('');
+        })
+        .catch(function(error) {
+            console.error('❌ Erro ao carregar artigos:', error);
+            container.innerHTML = '<div class="sem-dados"><p>❌ Erro ao carregar. Servidor não disponível.</p></div>';
+        });
+};
+
+// ==========================================
+// GERENCIAR AUTORES (MASTER)
+// ==========================================
+
+AdminManager.prototype.cadastrarAutor = function() {
+    if (this.autorEmEdicao) { this.salvarEdicaoAutor(); return; }
+    
+    var nome = document.getElementById('autorNome').value.trim();
+    var email = document.getElementById('autorEmail').value.trim();
+    var senha = document.getElementById('autorSenha').value.trim();
+    var especialidade = document.getElementById('autorEspecialidade').value.trim();
+    var bio = document.getElementById('autorBio').value.trim();
+    var fotoInput = document.getElementById('autorFoto');
+    
+    if (!nome || !email || !senha || senha.length < 4) { 
+        alert('Preencha todos os campos. Senha: mín 4 caracteres.'); return; 
+    }
+    
+    // Usar FormData para enviar foto como arquivo
+    var formData = new FormData();
+    formData.append('nome', nome);
+    formData.append('email', email);
+    formData.append('senha', senha);
+    formData.append('especialidade', especialidade);
+    formData.append('bio', bio);
+    
+    if (fotoInput && fotoInput.files && fotoInput.files[0]) {
+        formData.append('fotoFile', fotoInput.files[0]);
+    }
+    
+    var self = this;
+    fetch('/api/autores', {
+        method: 'POST',
+        body: formData
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.erro) { alert('Erro: ' + data.erro); return; }
+        self.mostrarModal('✅ Autor Cadastrado!', 'Sucesso', nome + ' já pode fazer login.', '👤');
+        document.getElementById('formAutor').reset();
+        self.renderizarListaAutores();
+    })
+    .catch(function() { alert('Erro ao conectar com o servidor.'); });
+};
+
+AdminManager.prototype.editarAutor = function(id) {
+    var self = this;
+    
+    fetch('/api/autores/' + id)
+        .then(function(r) { 
+            if (!r.ok) throw new Error('Erro ' + r.status);
+            return r.json(); 
+        })
+        .then(function(autor) {
+            if (!autor || autor.erro) {
+                alert('Autor não encontrado.');
+                return;
+            }
+            
+            self.autorEmEdicao = autor;
+            
+            // Preencher formulário
+            document.getElementById('autorNome').value = autor.nome || '';
+            document.getElementById('autorEmail').value = autor.email || '';
+            document.getElementById('autorSenha').value = '';
+            document.getElementById('autorSenha').placeholder = 'Deixe em branco para manter';
+            document.getElementById('autorSenha').required = false;
+            document.getElementById('autorEspecialidade').value = autor.especialidade || '';
+            document.getElementById('autorBio').value = autor.bio || '';
+            
+            // Mudar botão
+            var btn = document.querySelector('#formAutor .btn-publicar');
+            if (btn) btn.textContent = '💾 Salvar Alterações';
+            
+            // Adicionar botão cancelar se não existir
+            var formAutor = document.getElementById('formAutor');
+            var cancelBtn = document.getElementById('cancelarEdicaoBtn');
+            if (!cancelBtn) {
+                cancelBtn = document.createElement('button');
+                cancelBtn.id = 'cancelarEdicaoBtn';
+                cancelBtn.type = 'button';
+                cancelBtn.textContent = '❌ Cancelar';
+                cancelBtn.style.cssText = 'background:#6c757d;color:white;border:none;padding:0.8rem 2rem;border-radius:50px;font-size:1rem;cursor:pointer;width:100%;margin-top:0.5rem;';
+                cancelBtn.onclick = function() { adminManager.cancelarEdicao(); };
+                formAutor.appendChild(cancelBtn);
+            }
+            
+            // Destacar formulário
+            formAutor.scrollIntoView({ behavior: 'smooth' });
+            formAutor.style.border = '2px solid var(--primary-color)';
+            formAutor.style.boxShadow = '0 0 20px rgba(108, 92, 231, 0.3)';
+            
+            console.log('✅ Autor carregado para edição:', autor.nome);
+        })
+        .catch(function(error) {
+            console.error('❌ Erro ao carregar autor:', error);
+            alert('Erro ao carregar autor. Verifique se o servidor está rodando.');
+        });
+};
+
+AdminManager.prototype.salvarEdicaoAutor = function() {
+    if (!this.autorEmEdicao) return;
+    
+    var nome = document.getElementById('autorNome').value.trim();
+    var email = document.getElementById('autorEmail').value.trim();
+    var senha = document.getElementById('autorSenha').value.trim();
+    var especialidade = document.getElementById('autorEspecialidade').value.trim();
+    var bio = document.getElementById('autorBio').value.trim();
+    var fotoInput = document.getElementById('autorFoto');
+    
+    if (!nome || !email) { alert('Nome e e-mail são obrigatórios.'); return; }
+    
+    var formData = new FormData();
+    formData.append('nome', nome);
+    formData.append('email', email);
+    formData.append('especialidade', especialidade);
+    formData.append('bio', bio);
+    if (senha && senha.length >= 4) formData.append('senha', senha);
+    if (fotoInput && fotoInput.files && fotoInput.files[0]) {
+        formData.append('fotoFile', fotoInput.files[0]);
+    }
+    
+    var self = this;
+    fetch('/api/autores/' + this.autorEmEdicao.id, {
+        method: 'PUT',
+        body: formData
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() {
+        self.mostrarModal('✅ Autor Atualizado!', 'Sucesso', 'Dados salvos.', '👤');
+        self.cancelarEdicao();
+        document.getElementById('formAutor').reset();
+        self.renderizarListaAutores();
+    })
+    .catch(function() { alert('Erro ao conectar.'); });
+};
+
+AdminManager.prototype.cancelarEdicao = function() { this.autorEmEdicao = null; this.resetFormAutor(); };
+
+AdminManager.prototype.resetFormAutor = function() {
+    var form = document.getElementById('formAutor');
+    if (form) { form.reset(); form.style.border = ''; form.style.boxShadow = ''; }
+    document.getElementById('autorSenha').placeholder = 'Senha';
+    document.getElementById('autorSenha').required = true;
+    var btn = document.querySelector('#formAutor .btn-publicar');
+    if (btn) btn.textContent = '✅ Cadastrar Autor';
+    var cancelBtn = document.getElementById('cancelarEdicaoBtn');
+    if (cancelBtn) cancelBtn.remove();
+};
+
 // Iniciar edição de artigo
 AdminManager.prototype.editarArtigo = function(id) {
     var self = this;
@@ -546,234 +774,6 @@ AdminManager.prototype.renderizarListaArtigos = function() {
         .catch(function() {
             container.innerHTML = '<div class="sem-dados"><p>❌ Erro ao carregar.</p></div>';
         });
-};
-
-AdminManager.prototype.excluirArtigo = function(id) {
-    var self = this;
-    if (confirm('Excluir este artigo permanentemente?')) {
-        fetch('/api/artigos/' + id, { method: 'DELETE' })
-            .then(function(r) { return r.json(); })
-            .then(function() {
-                self.mostrarModal('🗑️ Artigo Excluído', '', 'Removido do sistema.', '🗑️');
-                self.renderizarListaArtigos();
-            })
-            .catch(function() { alert('Erro ao conectar com o servidor.'); });
-    }
-};
-
-AdminManager.prototype.limparFormularioArtigo = function() {
-    var form = document.getElementById('formArtigo');
-    if (form) { form.reset(); this.preencherAutorLogado(); }
-    var preview = document.getElementById('previewImagem');
-    if (preview) { preview.innerHTML = ''; preview.style.display = 'none'; }
-    this.imagemBase64 = null;
-    document.getElementById('tipoImagem').value = 'url';
-    document.getElementById('grupoImagemUrl').style.display = 'block';
-    document.getElementById('grupoImagemArquivo').style.display = 'none';
-};
-
-AdminManager.prototype.renderizarListaArtigos = function() {
-    var container = document.getElementById('artigosExistentes');
-    if (!container) return;
-    var self = this;
-    container.innerHTML = '<div class="sem-dados"><p>⏳ Carregando artigos...</p></div>';
-
-    fetch('/api/artigos')
-        .then(function(r) { return r.json(); })
-        .then(function(artigos) {
-            if (!Array.isArray(artigos) || artigos.length === 0) {
-                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo publicado.</p></div>';
-                return;
-            }
-
-            var nomeAutorLogado = AuthManager.getNomeAutorLogado();
-            var artigosFiltrados = self.isMaster ? artigos : artigos.filter(function(a) {
-                return (a.autor_nome || a.autor) === nomeAutorLogado;
-            });
-
-            if (artigosFiltrados.length === 0) {
-                container.innerHTML = '<div class="sem-dados"><p>📭 Nenhum artigo encontrado.</p>' + 
-                    (!self.isMaster ? '<p style="font-size:0.9rem;color:#999;">Você vê apenas seus próprios artigos.</p>' : '') + '</div>';
-                return;
-            }
-
-            container.innerHTML = artigosFiltrados.map(function(a) {
-                var autorNome = a.autor_nome || a.autor || '';
-                var podeExcluir = self.isMaster || autorNome === nomeAutorLogado;
-                var palavras = a.palavrasChave || a.palavras || [];
-                if (typeof palavras === 'string') palavras = palavras.split(',');
-                var dataPub = a.dataPublicacao || a.data_publicacao || '';
-
-                return '<div class="admin-item">' +
-                    '<div class="admin-item-info">' +
-                        '<h3>' + a.titulo + '</h3>' +
-                        '<div class="admin-item-meta">' +
-                            '<span>👤 ' + autorNome + '</span>' +
-                            '<span>📅 ' + new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
-                            '<span>🆔 ' + a.id + '</span>' +
-                        '</div>' +
-                        '<div class="palavras-chave">' + 
-                            palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + 
-                        '</div>' +
-                    '</div>' +
-                    (podeExcluir ? '<button class="btn-excluir" onclick="adminManager.excluirArtigo(' + a.id + ')">🗑️</button>' : '') +
-                '</div>';
-            }).join('');
-        })
-        .catch(function(error) {
-            console.error('❌ Erro ao carregar artigos:', error);
-            container.innerHTML = '<div class="sem-dados"><p>❌ Erro ao carregar. Servidor não disponível.</p></div>';
-        });
-};
-
-// ==========================================
-// GERENCIAR AUTORES (MASTER)
-// ==========================================
-
-AdminManager.prototype.cadastrarAutor = function() {
-    if (this.autorEmEdicao) { this.salvarEdicaoAutor(); return; }
-    
-    var nome = document.getElementById('autorNome').value.trim();
-    var email = document.getElementById('autorEmail').value.trim();
-    var senha = document.getElementById('autorSenha').value.trim();
-    var especialidade = document.getElementById('autorEspecialidade').value.trim();
-    var bio = document.getElementById('autorBio').value.trim();
-    var fotoInput = document.getElementById('autorFoto');
-    
-    if (!nome || !email || !senha || senha.length < 4) { 
-        alert('Preencha todos os campos. Senha: mín 4 caracteres.'); return; 
-    }
-    
-    // Usar FormData para enviar foto como arquivo
-    var formData = new FormData();
-    formData.append('nome', nome);
-    formData.append('email', email);
-    formData.append('senha', senha);
-    formData.append('especialidade', especialidade);
-    formData.append('bio', bio);
-    
-    if (fotoInput && fotoInput.files && fotoInput.files[0]) {
-        formData.append('fotoFile', fotoInput.files[0]);
-    }
-    
-    var self = this;
-    fetch('/api/autores', {
-        method: 'POST',
-        body: formData
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data.erro) { alert('Erro: ' + data.erro); return; }
-        self.mostrarModal('✅ Autor Cadastrado!', 'Sucesso', nome + ' já pode fazer login.', '👤');
-        document.getElementById('formAutor').reset();
-        self.renderizarListaAutores();
-    })
-    .catch(function() { alert('Erro ao conectar com o servidor.'); });
-};
-
-AdminManager.prototype.editarAutor = function(id) {
-    var self = this;
-    
-    fetch('/api/autores/' + id)
-        .then(function(r) { 
-            if (!r.ok) throw new Error('Erro ' + r.status);
-            return r.json(); 
-        })
-        .then(function(autor) {
-            if (!autor || autor.erro) {
-                alert('Autor não encontrado.');
-                return;
-            }
-            
-            self.autorEmEdicao = autor;
-            
-            // Preencher formulário
-            document.getElementById('autorNome').value = autor.nome || '';
-            document.getElementById('autorEmail').value = autor.email || '';
-            document.getElementById('autorSenha').value = '';
-            document.getElementById('autorSenha').placeholder = 'Deixe em branco para manter';
-            document.getElementById('autorSenha').required = false;
-            document.getElementById('autorEspecialidade').value = autor.especialidade || '';
-            document.getElementById('autorBio').value = autor.bio || '';
-            
-            // Mudar botão
-            var btn = document.querySelector('#formAutor .btn-publicar');
-            if (btn) btn.textContent = '💾 Salvar Alterações';
-            
-            // Adicionar botão cancelar se não existir
-            var formAutor = document.getElementById('formAutor');
-            var cancelBtn = document.getElementById('cancelarEdicaoBtn');
-            if (!cancelBtn) {
-                cancelBtn = document.createElement('button');
-                cancelBtn.id = 'cancelarEdicaoBtn';
-                cancelBtn.type = 'button';
-                cancelBtn.textContent = '❌ Cancelar';
-                cancelBtn.style.cssText = 'background:#6c757d;color:white;border:none;padding:0.8rem 2rem;border-radius:50px;font-size:1rem;cursor:pointer;width:100%;margin-top:0.5rem;';
-                cancelBtn.onclick = function() { adminManager.cancelarEdicao(); };
-                formAutor.appendChild(cancelBtn);
-            }
-            
-            // Destacar formulário
-            formAutor.scrollIntoView({ behavior: 'smooth' });
-            formAutor.style.border = '2px solid var(--primary-color)';
-            formAutor.style.boxShadow = '0 0 20px rgba(108, 92, 231, 0.3)';
-            
-            console.log('✅ Autor carregado para edição:', autor.nome);
-        })
-        .catch(function(error) {
-            console.error('❌ Erro ao carregar autor:', error);
-            alert('Erro ao carregar autor. Verifique se o servidor está rodando.');
-        });
-};
-
-AdminManager.prototype.salvarEdicaoAutor = function() {
-    if (!this.autorEmEdicao) return;
-    
-    var nome = document.getElementById('autorNome').value.trim();
-    var email = document.getElementById('autorEmail').value.trim();
-    var senha = document.getElementById('autorSenha').value.trim();
-    var especialidade = document.getElementById('autorEspecialidade').value.trim();
-    var bio = document.getElementById('autorBio').value.trim();
-    var fotoInput = document.getElementById('autorFoto');
-    
-    if (!nome || !email) { alert('Nome e e-mail são obrigatórios.'); return; }
-    
-    var formData = new FormData();
-    formData.append('nome', nome);
-    formData.append('email', email);
-    formData.append('especialidade', especialidade);
-    formData.append('bio', bio);
-    if (senha && senha.length >= 4) formData.append('senha', senha);
-    if (fotoInput && fotoInput.files && fotoInput.files[0]) {
-        formData.append('fotoFile', fotoInput.files[0]);
-    }
-    
-    var self = this;
-    fetch('/api/autores/' + this.autorEmEdicao.id, {
-        method: 'PUT',
-        body: formData
-    })
-    .then(function(r) { return r.json(); })
-    .then(function() {
-        self.mostrarModal('✅ Autor Atualizado!', 'Sucesso', 'Dados salvos.', '👤');
-        self.cancelarEdicao();
-        document.getElementById('formAutor').reset();
-        self.renderizarListaAutores();
-    })
-    .catch(function() { alert('Erro ao conectar.'); });
-};
-
-AdminManager.prototype.cancelarEdicao = function() { this.autorEmEdicao = null; this.resetFormAutor(); };
-
-AdminManager.prototype.resetFormAutor = function() {
-    var form = document.getElementById('formAutor');
-    if (form) { form.reset(); form.style.border = ''; form.style.boxShadow = ''; }
-    document.getElementById('autorSenha').placeholder = 'Senha';
-    document.getElementById('autorSenha').required = true;
-    var btn = document.querySelector('#formAutor .btn-publicar');
-    if (btn) btn.textContent = '✅ Cadastrar Autor';
-    var cancelBtn = document.getElementById('cancelarEdicaoBtn');
-    if (cancelBtn) cancelBtn.remove();
 };
 
 AdminManager.prototype.excluirAutor = function(id) {
