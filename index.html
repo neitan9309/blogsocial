@@ -19,58 +19,79 @@
                 <li><a href="index.html" class="active">Início</a></li>
                 <li><a href="artigos.html">Artigos</a></li>
                 <li><a href="voluntario.html">Seja Voluntário</a></li>
+                <li><a href="doacao.html">Doação</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- ========================================== -->
-        <!-- HERO SECTION -->
-        <!-- ========================================== -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <span class="hero-badge">🌟 Faça a Diferença</span>
-                    <h1>Transformando o Mundo<br>Através do <span class="highlight">Conhecimento</span></h1>
-                    <p>Compartilhamos ideias que inspiram mudanças positivas e construímos pontes para um futuro mais sustentável e inclusivo.</p>
-                    <div class="hero-buttons">
-                        <a href="artigos.html" class="btn btn-secondary">
-                            📖 Leia Nossos Artigos
-                            <span class="btn-icon">→</span>
-                        </a>
-                        <a href="voluntario.html" class="btn btn-primary">
-                            🤝 Seja Voluntário
-                            <span class="btn-icon">→</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- Hero Section -->
+<!-- Hero Section -->
+<section class="hero">
+    <!-- Slider de imagens -->
+    <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide ativo" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1600');"></div>
+    </div>
+    
+    <!-- Overlay fixo -->
+    <div class="hero-overlay"></div>
 
-        <!-- ========================================== -->
-        <!-- SEÇÃO DE OBJETIVOS -->
-        <!-- ========================================== -->
-        <section class="objetivos">
-            <div class="container">
-                <div class="objetivos-grid">
-                    <div class="objetivo-card">
-                        <div class="forma-geometrica circulo"></div>
-                        <h3>Educação</h3>
-                        <p>Promover conhecimento e aprendizado contínuo para todos, democratizando o acesso à informação de qualidade.</p>
-                    </div>
-                    <div class="objetivo-card">
-                        <div class="forma-geometrica triangulo"></div>
-                        <h3>Sustentabilidade</h3>
-                        <p>Incentivar práticas sustentáveis e conscientização ambiental através de conteúdo educativo e inspirador.</p>
-                    </div>
-                    <div class="objetivo-card">
-                        <div class="forma-geometrica quadrado"></div>
-                        <h3>Comunidade</h3>
-                        <p>Construir uma rede de pessoas engajadas em causar impacto positivo em suas comunidades locais.</p>
-                    </div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <span class="hero-badge">🌟 Faça a Diferença</span>
+            <h1>Transformando o Mundo<br>Através do <span class="highlight">Conhecimento</span></h1>
+            <p>Compartilhamos ideias que inspiram mudanças positivas e construímos pontes para um futuro mais sustentável e inclusivo.</p>
+            <div class="hero-buttons">
+    
+    <a href="voluntario.html" class="btn btn-secondary">
+        🤝 Seja Voluntário
+        <span class="btn-icon">→</span>
+    </a>
+    <a href="doacao.html" class="btn btn-primary">
+        💚 Faça uma Doação
+        <span class="btn-icon">→</span>
+    </a>
+</div>
+        </div>
+    </div>
+</section>
+
+        <!-- Objetivos Section -->
+<section class="objetivos">
+    <div class="container">
+        <div class="objetivos-titulo">
+            <h2>Nossos Pilares</h2>
+            <p>Os valores que guiam cada uma das nossas ações</p>
+        </div>
+        <div class="objetivos-grid">
+            <div class="objetivo-card">
+                <div class="forma-geometrica circulo">
+                    <span class="forma-icone">📚</span>
                 </div>
+                <h3>Educação</h3>
+                <p>Promover conhecimento e aprendizado contínuo para todos, democratizando o acesso à informação de qualidade.</p>
             </div>
-        </section>
+            <div class="objetivo-card">
+                <div class="forma-geometrica triangulo">
+                    <span class="forma-icone">🌱</span>
+                </div>
+                <h3>Sustentabilidade</h3>
+                <p>Incentivar práticas sustentáveis e conscientização ambiental através de conteúdo educativo e inspirador.</p>
+            </div>
+            <div class="objetivo-card">
+                <div class="forma-geometrica quadrado">
+                    <span class="forma-icone">🤝</span>
+                </div>
+                <h3>Comunidade</h3>
+                <p>Construir uma rede de pessoas engajadas em causar impacto positivo em suas comunidades locais.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
         <!-- ========================================== -->
         <!-- SEÇÃO DE NOSSAS AÇÕES (CARROSSEL) -->
@@ -188,6 +209,45 @@
             </div>
         </section>
 
+<!-- Seção de Chamada para Doação -->
+<section class="doacao-cta">
+    <!-- Partículas decorativas -->
+    <div class="doacao-particulas">
+        <div class="doacao-particula"></div>
+        <div class="doacao-particula"></div>
+        <div class="doacao-particula"></div>
+        <div class="doacao-particula"></div>
+        <div class="doacao-particula"></div>
+    </div>
+
+    <div class="doacao-cta-container">
+        <div class="doacao-cta-content">
+            <div class="doacao-cta-texto">
+                <span class="icone-titulo">💚</span>
+                <h2>Sua ajuda transforma vidas</h2>
+                <p>Com apenas R$ 2,00 você já faz a diferença na vida de milhares de pessoas. Doe agora e ajude a manter nossos projetos ativos.</p>
+                <div class="doacao-cta-stats">
+                    <div class="doacao-cta-stat">
+                        <span class="icone">🔒</span>
+                        <span class="texto"><strong>100% Seguro</strong>Doação via PIX</span>
+                    </div>
+                    <div class="doacao-cta-stat">
+                        <span class="icone">⚡</span>
+                        <span class="texto"><strong>Instantâneo</strong>Confirmação na hora</span>
+                    </div>
+                    <div class="doacao-cta-stat">
+                        <span class="icone">📊</span>
+                        <span class="texto"><strong>Transparente</strong>Prestação de contas</span>
+                    </div>
+                </div>
+            </div>
+            <a href="doacao.html" class="doacao-cta-btn">
+                <span class="icone-btn">💚</span> Quero Doar Agora
+                <span class="seta">→</span>
+            </a>
+        </div>
+    </div>
+</section>
         <!-- ========================================== -->
         <!-- SEÇÃO DE ARTIGOS RECENTES -->
         <!-- ========================================== -->
@@ -197,6 +257,28 @@
                 <div class="artigos-grid" id="artigosRecentes"></div>
             </div>
         </section>
+
+        <!-- Seção de Mapa -->
+<section class="mapa-section" style="padding: 5rem 0; background: white; position: relative;">
+    <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 var(--spacing);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; color: var(--dark-color); margin-bottom: 0.5rem; font-weight: 700; font-family: 'Space Grotesk', 'Inter', sans-serif;">📍 Nossas Sedes</h2>
+            <p style="color: #888; font-size: 1.1rem;">Encontre a unidade mais próxima de você</p>
+        </div>
+        
+        <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.196484521055!2d-47.885096024741564!3d-15.793590322935502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3ae1c26d3f1b%3A0xb063a94cdc919e9c!2sRodovi%C3%A1ria%20Plano%20Piloto%20-%20Plano%20Piloto%2C%20Bras%C3%ADlia%20-%20DF!5e0!3m2!1spt-BR!2sbr!4v1783620690772!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="400" 
+                style="border:0; display:block;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
 
         <!-- ========================================== -->
         <!-- SEÇÃO DE MARCAS APOIADORAS -->
@@ -257,13 +339,15 @@
                     <a href="#" class="footer-rede-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
                 </div>
             </div>
-            <div class="footer-section">
-                <h3>Newsletter</h3>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required>
-                    <button type="submit">Inscrever</button>
-                </form>
-            </div>
+            <div class="footer-section footer-newsletter">
+    <span class="footer-newsletter-icon">📧</span>
+    <h3>Fique por dentro!</h3>
+    <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
+    <form class="newsletter-form">
+        <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+        <button type="submit">Inscrever</button>
+    </form>
+</div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
@@ -294,33 +378,29 @@
             '</article>';
         }
 
-        // Carrega os artigos recentes ao iniciar a página
-        document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function() {
     var container = document.getElementById('artigosRecentes');
     if (!container) return;
+    container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando...</p>';
 
-    container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>';
-
-    API.getArtigos().then(function(artigos) {
-        if (!Array.isArray(artigos) || !artigos.length) {
-            container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo publicado ainda.</p>';
-            return;
-        }
-
-        var recentes = artigos.slice(0, 3);
-        container.innerHTML = recentes.map(function(a) {
-            return '<article class="artigo-card" onclick="window.location.href=\'artigo.html?id=' + a.id + '\'">' +
-                '<div class="artigo-imagem"><img src="' + (a.imagem || 'https://via.placeholder.com/400x200') + '" alt="' + a.titulo + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x200?text=Sem+imagem\'"></div>' +
-                '<div class="artigo-info"><h3>' + a.titulo + '</h3>' +
-                '<div class="palavras-chave">' + (a.palavrasChave || a.palavras || []).map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k : '') + '</span>'; }).join('') + '</div>' +
-                '<div class="artigo-meta"><span>' + new Date(a.dataPublicacao || a.data_publicacao + 'T12:00:00').toLocaleDateString('pt-BR') + '</span><span>' + (a.autor_nome || a.autor || '') + '</span></div>' +
-                '</div></article>';
-        }).join('');
-    }).catch(function() {
-        container.innerHTML = '<p style="text-align:center;padding:2rem;">Erro ao carregar artigos.</p>';
-    });
+    fetch('/api/artigos')
+        .then(function(r) { return r.json(); })
+        .then(function(artigos) {
+            if (!Array.isArray(artigos) || artigos.length === 0) {
+                container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo ainda.</p>';
+                return;
+            }
+            var recentes = artigos.slice(0, 3);
+            container.innerHTML = recentes.map(function(a) {
+                return BlogUtils.criarCardArtigo(a);
+            }).join('');
+        })
+        .catch(function() {
+            container.innerHTML = '<p style="text-align:center;padding:2rem;">Erro ao carregar.</p>';
+        });
 });
     </script>
     <script src="js/api.js"></script>
+    <script src="js/hero-slider.js"></script>
 </body>
 </html>

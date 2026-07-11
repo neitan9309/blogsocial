@@ -1,95 +1,47 @@
-/**
- * Utilitários compartilhados entre todas as páginas do BlogSocial
- */
 var BlogUtils = {
-    /**
-     * Gera o HTML de um card de artigo para listagem
-     */
     criarCardArtigo: function(artigo) {
+        var palavras = artigo.palavrasChave || [];
+        if (typeof palavras === 'string') palavras = palavras.split(',');
+        var autorNome = artigo.autor_nome || artigo.autor || '';
+        var dataPub = artigo.dataPublicacao || artigo.data_publicacao || '';
         return '<article class="artigo-card" onclick="window.location.href=\'artigo.html?id=' + artigo.id + '\'">' +
-            '<div class="artigo-imagem">' +
-                '<img src="' + artigo.imagem + '" alt="' + artigo.titulo + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x200?text=Sem+imagem\'">' +
-            '</div>' +
-            '<div class="artigo-info">' +
-                '<h3>' + artigo.titulo + '</h3>' +
-                '<div class="palavras-chave">' +
-                    artigo.palavrasChave.map(function(k) { return '<span class="keyword-tag">' + k + '</span>'; }).join('') +
-                '</div>' +
-                '<div class="artigo-meta">' +
-                    '<span>' + new Date(artigo.dataPublicacao + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
-                    '<span>' + artigo.autor + '</span>' +
-                '</div>' +
-            '</div>' +
-        '</article>';
+            '<div class="artigo-imagem"><img src="' + (artigo.imagem || 'https://via.placeholder.com/400x200') + '" alt="' + artigo.titulo + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x200?text=Sem+imagem\'"></div>' +
+            '<div class="artigo-info"><h3>' + artigo.titulo + '</h3>' +
+            '<div class="palavras-chave">' + palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + '</div>' +
+            '<div class="artigo-meta"><span>' + new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR') + '</span><span>' + autorNome + '</span></div>' +
+            '</div></article>';
     },
 
-    /**
-     * Configura o menu mobile
-     */
     setupMobileMenu: function() {
-        var mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        var navLinks = document.querySelector('.nav-links');
-        if (mobileMenuBtn && navLinks) {
-            mobileMenuBtn.addEventListener('click', function() {
-                navLinks.classList.toggle('active');
-            });
-        }
+        var btn = document.querySelector('.mobile-menu-btn');
+        var nav = document.querySelector('.nav-links');
+        if (btn && nav) btn.addEventListener('click', function() { nav.classList.toggle('active'); });
     },
 
-    /**
-     * Configura os formulários de newsletter no footer
-     */
     setupNewsletter: function() {
-        var newsletterForms = document.querySelectorAll('.newsletter-form');
-        newsletterForms.forEach(function(form) {
+        var forms = document.querySelectorAll('.newsletter-form');
+        forms.forEach(function(form) {
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                var emailInput = form.querySelector('input[type="email"]');
-                var email = emailInput.value.trim();
-
-                if (!email) {
-                    alert('Por favor, insira seu e-mail.');
-                    return;
-                }
-
-                // Tentar salvar via API (servidor Node.js)
-                try {
-                    fetch('/api/newsletter', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ email: email })
-                    })
-                    .then(function(response) { return response.json(); })
-                    .then(function(data) {
-                        console.log('✅ Newsletter:', data);
-                        alert('Obrigado por se inscrever! Você receberá nossas atualizações.');
-                        form.reset();
-                    })
-                    .catch(function(error) {
-                        console.warn('⚠️ Servidor não disponível, salvando localmente');
-                        // Fallback: salvar no localStorage
-                        var inscritos = JSON.parse(localStorage.getItem('newsletter') || '[]');
-                        inscritos.push({ email: email, data: new Date().toISOString() });
-                        localStorage.setItem('newsletter', JSON.stringify(inscritos));
-                        console.log('📧 Newsletter (local):', email);
-                        alert('Obrigado por se inscrever! Você receberá nossas atualizações.');
-                        form.reset();
-                    });
-                } catch (error) {
-                    console.error('❌ Erro:', error);
-                    // Fallback: salvar no localStorage
-                    var inscritosLocal = JSON.parse(localStorage.getItem('newsletter') || '[]');
-                    inscritosLocal.push({ email: email, data: new Date().toISOString() });
-                    localStorage.setItem('newsletter', JSON.stringify(inscritosLocal));
-                    alert('Obrigado por se inscrever! Você receberá nossas atualizações.');
-                    form.reset();
-                }
+                var email = form.querySelector('input[type="email"]').value.trim();
+                if (!email) return;
+                var btn = form.querySelector('button');
+                if (btn) { btn.disabled = true; btn.textContent = '...'; }
+                
+                fetch('/api/newsletter', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function() { alert('Inscrito com sucesso!'); form.reset(); })
+                .catch(function() { alert('Erro ao inscrever.'); })
+                .finally(function() { if (btn) { btn.disabled = false; btn.textContent = 'Inscrever'; } });
             });
         });
     }
 };
 
-// Inicialização automática
 document.addEventListener('DOMContentLoaded', function() {
     BlogUtils.setupMobileMenu();
     BlogUtils.setupNewsletter();

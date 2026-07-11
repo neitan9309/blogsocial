@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="css/artigos.css">
 </head>
 <body>
-    <!-- Navegação -->
     <header>
         <nav>
             <a href="index.html" class="logo" style="text-decoration:none;">BlogSocial</a>
@@ -17,6 +16,7 @@
                 <li><a href="index.html">Início</a></li>
                 <li><a href="artigos.html" class="active">Artigos</a></li>
                 <li><a href="voluntario.html">Seja Voluntário</a></li>
+                <li><a href="doacao.html">Doação</a></li>
             </ul>
         </nav>
     </header>
@@ -25,16 +25,35 @@
         <section class="artigos-page">
             <div class="container">
                 <div class="artigos-header">
-                    <h1>Todos os Artigos</h1>
-                    <div class="filtros">
-                        <input type="text" id="buscaArtigos" placeholder="🔍 Buscar por palavra-chave...">
-                        <select id="artigosPorPagina">
-                            <option value="3">3 por página</option>
-                            <option value="6">6 por página</option>
-                            <option value="9">9 por página</option>
-                        </select>
-                    </div>
-                </div>
+    <h1>Todos os Artigos</h1>
+    
+    <!-- Barra de busca sempre visível -->
+    <div class="busca-sempre-visivel">
+        <input type="text" id="buscaArtigos" placeholder="🔍 Buscar por título, autor ou palavra-chave...">
+        <button class="btn-mostrar-filtros" id="btnMostrarFiltros">
+            <span class="icone">⚙️</span> Filtros
+            <span class="seta" id="setaFiltros">▼</span>
+        </button>
+    </div>
+    
+    <!-- Filtros adicionais (escondidos) -->
+    <div class="filtros" id="filtrosContainer" style="display:none;">
+        <select id="ordenarArtigos">
+            <option value="recentes">🕐 Mais recentes</option>
+            <option value="antigos">📅 Mais antigos</option>
+            <option value="titulo-asc">🔤 Título (A-Z)</option>
+            <option value="titulo-desc">🔤 Título (Z-A)</option>
+            <option value="autor-asc">👤 Autor (A-Z)</option>
+            <option value="autor-desc">👤 Autor (Z-A)</option>
+        </select>
+        <select id="artigosPorPagina">
+            <option value="3">3 por página</option>
+            <option value="6">6 por página</option>
+            <option value="9">9 por página</option>
+            <option value="12">12 por página</option>
+        </select>
+    </div>
+</div>
 
                 <div class="artigos-grid" id="todosArtigos">
                     <p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>
@@ -45,7 +64,6 @@
         </section>
     </main>
 
-    <!-- Rodapé -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
@@ -54,6 +72,7 @@
                     <li><a href="index.html">Início</a></li>
                     <li><a href="artigos.html">Artigos</a></li>
                     <li><a href="voluntario.html">Voluntário</a></li>
+                    <li><a href="doacao.html">Doação</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -68,168 +87,21 @@
                     <a href="#" class="footer-rede-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
                 </div>
             </div>
-            <div class="footer-section">
-                <h3>Newsletter</h3>
+            <div class="footer-section footer-newsletter">
+                <h3>Fique por dentro!</h3>
+                <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
                 <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
                     <button type="submit">Inscrever</button>
                 </form>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
+            <p>&copy; 2024 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="js/api.js"></script>
     <script src="js/main.js"></script>
-    <script>
-        /**
-         * Gerenciador da listagem de artigos com filtros e paginação
-         */
-        var ArtigosManager = function() {
-            this.artigosPorPagina = 3;
-            this.paginaAtual = 1;
-            this.todosArtigos = [];
-            this.artigosFiltrados = [];
-            this.init();
-        };
-
-        ArtigosManager.prototype.init = function() {
-            this.carregarArtigos();
-            this.configurarFiltros();
-        };
-
-        ArtigosManager.prototype.carregarArtigos = function() {
-            var self = this;
-            var container = document.getElementById('todosArtigos');
-            if (container) container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>';
-
-            API.getArtigos().then(function(artigos) {
-                self.todosArtigos = Array.isArray(artigos) ? artigos : [];
-                self.artigosFiltrados = [].concat(self.todosArtigos);
-                console.log('📚 Artigos carregados da API:', self.todosArtigos.length);
-                self.renderizarArtigos();
-            }).catch(function(error) {
-                console.error('❌ Erro ao carregar artigos:', error);
-                if (container) container.innerHTML = '<p style="text-align:center;padding:2rem;">❌ Erro ao carregar artigos. Verifique se o servidor está rodando.</p>';
-            });
-        };
-
-        ArtigosManager.prototype.configurarFiltros = function() {
-            var self = this;
-            var buscaInput = document.getElementById('buscaArtigos');
-            var selectPagina = document.getElementById('artigosPorPagina');
-
-            if (buscaInput) {
-                buscaInput.addEventListener('input', function() {
-                    var termo = this.value.toLowerCase();
-                    if (termo) {
-                        self.artigosFiltrados = self.todosArtigos.filter(function(artigo) {
-                            var titulo = (artigo.titulo || '').toLowerCase();
-                            var palavras = artigo.palavrasChave || artigo.palavras || [];
-                            if (typeof palavras === 'string') palavras = palavras.split(',');
-                            return titulo.indexOf(termo) !== -1 || palavras.some(function(k) {
-                                return (typeof k === 'string' ? k : k.palavra || '').toLowerCase().indexOf(termo) !== -1;
-                            });
-                        });
-                    } else {
-                        self.artigosFiltrados = [].concat(self.todosArtigos);
-                    }
-                    self.paginaAtual = 1;
-                    self.renderizarArtigos();
-                });
-            }
-
-            if (selectPagina) {
-                selectPagina.addEventListener('change', function() {
-                    self.artigosPorPagina = parseInt(this.value);
-                    self.paginaAtual = 1;
-                    self.renderizarArtigos();
-                });
-            }
-        };
-
-        ArtigosManager.prototype.renderizarArtigos = function() {
-            var container = document.getElementById('todosArtigos');
-            if (!container) return;
-
-            var inicio = (this.paginaAtual - 1) * this.artigosPorPagina;
-            var fim = inicio + this.artigosPorPagina;
-            var artigosPagina = this.artigosFiltrados.slice(inicio, fim);
-
-            if (artigosPagina.length === 0) {
-                container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo encontrado.</p>';
-                document.getElementById('paginacao').innerHTML = '';
-                return;
-            }
-
-            container.innerHTML = artigosPagina.map(function(a) {
-                var palavras = a.palavrasChave || a.palavras || [];
-                if (typeof palavras === 'string') palavras = palavras.split(',');
-                var autorNome = a.autor_nome || a.autor || '';
-                var dataPub = a.dataPublicacao || a.data_publicacao || '';
-
-                return '<article class="artigo-card" onclick="window.location.href=\'artigo.html?id=' + a.id + '\'">' +
-                    '<div class="artigo-imagem">' +
-                        '<img src="' + (a.imagem || 'https://via.placeholder.com/400x200') + '" alt="' + a.titulo + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x200?text=Sem+imagem\'">' +
-                    '</div>' +
-                    '<div class="artigo-info">' +
-                        '<h3>' + a.titulo + '</h3>' +
-                        '<div class="palavras-chave">' +
-                            palavras.map(function(k) {
-                                return '<span class="keyword-tag">' + (typeof k === 'string' ? k : k.palavra || '') + '</span>';
-                            }).join('') +
-                        '</div>' +
-                        '<div class="artigo-meta">' +
-                            '<span>' + new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
-                            '<span>' + autorNome + '</span>' +
-                        '</div>' +
-                    '</div>' +
-                '</article>';
-            }).join('');
-
-            this.renderizarPaginacao();
-        };
-
-        ArtigosManager.prototype.renderizarPaginacao = function() {
-            var container = document.getElementById('paginacao');
-            var totalPaginas = Math.ceil(this.artigosFiltrados.length / this.artigosPorPagina);
-
-            if (totalPaginas <= 1) {
-                container.innerHTML = '';
-                return;
-            }
-
-            var self = this;
-            var html = '<div class="paginacao-botoes">';
-
-            html += '<button class="pagina-btn" onclick="artigosManager.irParaPagina(' + (this.paginaAtual - 1) + ')" ' + (this.paginaAtual === 1 ? 'disabled' : '') + '>←</button>';
-
-            for (var i = 1; i <= totalPaginas; i++) {
-                html += '<button class="pagina-btn ' + (i === this.paginaAtual ? 'active' : '') + '" onclick="artigosManager.irParaPagina(' + i + ')">' + i + '</button>';
-            }
-
-            html += '<button class="pagina-btn" onclick="artigosManager.irParaPagina(' + (this.paginaAtual + 1) + ')" ' + (this.paginaAtual === totalPaginas ? 'disabled' : '') + '>→</button>';
-
-            html += '</div>';
-            container.innerHTML = html;
-        };
-
-        ArtigosManager.prototype.irParaPagina = function(pagina) {
-            var totalPaginas = Math.ceil(this.artigosFiltrados.length / this.artigosPorPagina);
-            if (pagina < 1 || pagina > totalPaginas) return;
-            this.paginaAtual = pagina;
-            this.renderizarArtigos();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        // Inicialização
-        var artigosManager;
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('🔄 Inicializando página de artigos...');
-            artigosManager = new ArtigosManager();
-        });
-    </script>
+    <script src="js/artigos.js"></script>
 </body>
 </html>
