@@ -1,21 +1,28 @@
 {
   "name": "blogsocial",
   "version": "3.0.0",
-  "description": "BlogSocial - Sistema Seguro",
+  "description": "BlogSocial - Sistema de Blog com painel administrativo",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node seed.js && node server.js",
+    "dev": "node server.js",
+    "seed": "node seed.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "connect-sqlite3": "^0.9.15",
     "cors": "^2.8.5",
-    "express": "^4.18.2",
-    "express-rate-limit": "^7.1.0",
-    "express-session": "^1.17.3",
-    "express-validator": "^7.0.1",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
     "helmet": "^7.1.0",
     "multer": "^1.4.5-lts.1",
-    "sqlite3": "^5.1.6"
-  }
+    "sqlite3": "^5.1.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["blog", "social", "ong", "voluntariado"],
+  "author": "BlogSocial",
+  "license": "MIT"
 }
