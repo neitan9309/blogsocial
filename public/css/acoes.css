@@ -2,6 +2,9 @@
    SEÇÃO DE AÇÕES SOCIAIS - CARROSSEL
    Exibe as iniciativas sociais da ONG em um
    carrossel interativo com navegação.
+   ⚠️ ATUALIZADO: .acoes-header p removido.
+   A descrição agora usa a classe global .secao-descricao
+   definida no landing.css
    ========================================== */
 
 .acoes-section {
@@ -43,11 +46,6 @@
     margin-bottom: 0.5rem;
     font-weight: 700;
     font-family: var(--font-heading);
-}
-
-.acoes-header p {
-    color: #888;
-    font-size: 1.1rem;
 }
 
 /* Container principal do carrossel com bordas arredondadas */
@@ -119,14 +117,8 @@
 }
 
 @keyframes fadeInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 /* Categoria estilizada como uma tag colorida */
@@ -274,101 +266,33 @@
 /* ==========================================
    RESPONSIVIDADE DO CARROSSEL
    ========================================== */
-
 @media (max-width: 1024px) {
-    .acao-slide {
-        padding: 2rem;
-        gap: 2rem;
-    }
-
-    .acao-imagem-container {
-        width: 250px;
-        height: 350px;
-    }
-
-    .acao-conteudo h3 {
-        font-size: 1.5rem;
-    }
+    .acao-slide { padding: 2rem; gap: 2rem; }
+    .acao-imagem-container { width: 250px; height: 350px; }
+    .acao-conteudo h3 { font-size: 1.5rem; }
 }
 
 @media (max-width: 768px) {
-    .acoes-section {
-        padding: 3rem 0;
-    }
-
-    .acoes-header h2 {
-        font-size: 2rem;
-    }
-
-    .acao-slide {
-        flex-direction: column;
-        padding: 1.5rem;
-        text-align: center;
-    }
-
-    .acao-imagem-container {
-        width: 200px;
-        height: 280px;
-        margin: 0 auto;
-    }
-
-    .acao-conteudo {
-        text-align: center;
-    }
-
-    .acao-detalhes {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-
-    .acao-conteudo h3 {
-        font-size: 1.3rem;
-    }
-
-    .acao-descricao {
-        font-size: 0.95rem;
-    }
-
-    .acoes-btn-nav {
-        width: 38px;
-        height: 38px;
-        font-size: 1rem;
-    }
-
+    .acoes-section { padding: 3rem 0; }
+    .acoes-header h2 { font-size: 2rem; }
+    .acao-slide { flex-direction: column; padding: 1.5rem; text-align: center; }
+    .acao-imagem-container { width: 200px; height: 280px; margin: 0 auto; }
+    .acao-conteudo { text-align: center; }
+    .acao-detalhes { justify-content: center; flex-wrap: wrap; gap: 1rem; }
+    .acao-conteudo h3 { font-size: 1.3rem; }
+    .acao-descricao { font-size: 0.95rem; }
+    .acoes-btn-nav { width: 38px; height: 38px; font-size: 1rem; }
     #acoesAnterior { left: 8px; }
     #acoesProximo { right: 8px; }
-
-    .acoes-indicador {
-        width: 8px;
-        height: 8px;
-    }
+    .acoes-indicador { width: 8px; height: 8px; }
 }
 
 @media (max-width: 480px) {
-    .acao-imagem-container {
-        width: 160px;
-        height: 220px;
-    }
-
-    .acao-slide {
-        padding: 1rem;
-    }
-
-    .acao-conteudo h3 {
-        font-size: 1.2rem;
-    }
-
-    .acao-categoria {
-        font-size: 0.75rem;
-    }
-
-    .acoes-btn-nav {
-        width: 32px;
-        height: 32px;
-        font-size: 0.9rem;
-    }
-
+    .acao-imagem-container { width: 160px; height: 220px; }
+    .acao-slide { padding: 1rem; }
+    .acao-conteudo h3 { font-size: 1.2rem; }
+    .acao-categoria { font-size: 0.75rem; }
+    .acoes-btn-nav { width: 32px; height: 32px; font-size: 0.9rem; }
     #acoesAnterior { left: 5px; }
     #acoesProximo { right: 5px; }
 }

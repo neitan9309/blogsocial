@@ -4,19 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Todos os Artigos</title>
-    
-    <!-- Folhas de estilo -->
+    <meta name="description" content="Confira todos os artigos do BlogSocial sobre sustentabilidade, educação, tecnologia, impacto social e muito mais. Conteúdo de qualidade para transformar o mundo.">
+    <meta name="keywords" content="artigos, blog, sustentabilidade, educação, tecnologia, impacto social, voluntariado, ONG">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="BlogSocial">
+    <link rel="canonical" href="https://blogsocial.com.br/artigos">
+    <meta property="og:title" content="BlogSocial - Todos os Artigos">
+    <meta property="og:description" content="Confira todos os artigos do BlogSocial sobre sustentabilidade, educação, tecnologia e impacto social.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://blogsocial.com.br/artigos">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlogSocial">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlogSocial - Todos os Artigos">
+    <meta name="twitter:description" content="Confira todos os artigos do BlogSocial sobre sustentabilidade, educação, tecnologia e impacto social.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/artigos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/artigos.js" defer></script>
 </head>
 <body>
-    <!-- ========================================== -->
-    <!-- HEADER COM NAVEGAÇÃO -->
-    <!-- ========================================== -->
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
-            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+            <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
             <ul class="nav-links">
                 <li><a href="/">Início</a></li>
                 <li><a href="/artigos" class="active">Artigos</a></li>
@@ -27,27 +46,18 @@
     </header>
 
     <main>
-        <!-- ========================================== -->
-        <!-- PÁGINA DE LISTAGEM DE ARTIGOS -->
-        <!-- ========================================== -->
         <section class="artigos-page">
             <div class="container">
-                <!-- Cabeçalho com título e barra de busca -->
                 <div class="artigos-header">
                     <h1>Todos os Artigos</h1>
-                    
-                    <!-- Barra de busca sempre visível -->
                     <div class="busca-sempre-visivel">
-                        <input type="text" id="buscaArtigos" placeholder="🔍 Buscar por título, autor ou palavra-chave...">
-                        <button class="btn-mostrar-filtros" id="btnMostrarFiltros">
+                        <input type="text" id="buscaArtigos" placeholder="🔍 Buscar por título, autor ou palavra-chave..." aria-label="Buscar artigos">
+                        <button class="btn-mostrar-filtros" id="btnMostrarFiltros" aria-expanded="false" aria-controls="filtrosContainer">
                             <span class="icone">⚙️</span> Filtros
                             <span class="seta" id="setaFiltros">▼</span>
                         </button>
                     </div>
-                    
-                    <!-- Filtros avançados (inicialmente ocultos) -->
                     <div class="filtros" id="filtrosContainer" style="display:none;">
-                        <!-- Ordenação dos artigos -->
                         <select id="ordenarArtigos" aria-label="Ordenar artigos">
                             <option value="recentes">🕐 Mais recentes</option>
                             <option value="antigos">📅 Mais antigos</option>
@@ -56,8 +66,6 @@
                             <option value="autor-asc">👤 Autor (A-Z)</option>
                             <option value="autor-desc">👤 Autor (Z-A)</option>
                         </select>
-                        
-                        <!-- Quantidade de artigos por página -->
                         <select id="artigosPorPagina" aria-label="Artigos por página">
                             <option value="3">3 por página</option>
                             <option value="6">6 por página</option>
@@ -66,21 +74,14 @@
                         </select>
                     </div>
                 </div>
-
-                <!-- Grid de artigos (preenchido dinamicamente) -->
                 <div class="artigos-grid" id="todosArtigos">
                     <p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>
                 </div>
-
-                <!-- Controles de paginação -->
                 <div class="paginacao" id="paginacao"></div>
             </div>
         </section>
     </main>
 
-    <!-- ========================================== -->
-    <!-- RODAPÉ -->
-    <!-- ========================================== -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
@@ -97,18 +98,19 @@
                 <p>contato@blogsocial.com</p>
                 <p>+55 (11) 1234-5678</p>
                 <div class="footer-redes-sociais">
-                    <a href="#" class="footer-rede-link" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Facebook" aria-label="Facebook do BlogSocial"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Instagram" aria-label="Instagram do BlogSocial"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Twitter" aria-label="Twitter do BlogSocial"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="YouTube" aria-label="YouTube do BlogSocial"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="LinkedIn" aria-label="LinkedIn do BlogSocial"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
                 </div>
             </div>
             <div class="footer-section footer-newsletter">
+                <span class="footer-newsletter-icon">📧</span>
                 <h3>Fique por dentro!</h3>
                 <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+                <form class="newsletter-form" novalidate>
+                    <input type="email" id="newsletterEmail" name="email" placeholder="Seu melhor e-mail" required maxlength="100" autocomplete="email" aria-label="E-mail para newsletter" aria-required="true">
                     <button type="submit">Inscrever</button>
                 </form>
             </div>
@@ -117,9 +119,5 @@
             <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="/js/main.js"></script>
-    <script src="/js/artigos.js"></script>
 </body>
 </html>

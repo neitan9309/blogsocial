@@ -1,40 +1,90 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- ========================================== -->
+    <!-- METADADOS ESSENCIAIS -->
+    <!-- ========================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Administrativo - BlogSocial</title>
-    
-    <!-- Folhas de estilo -->
+
+    <!-- ========================================== -->
+    <!-- SEO - OTIMIZAÇÃO PARA MOTORES DE BUSCA -->
+    <!-- ========================================== -->
+    <!-- 
+        Como esta é uma página restrita, não queremos que seja indexada
+        por mecanismos de busca. 'noindex, nofollow' instrui os robôs
+        a não indexar esta página nem seguir seus links.
+    -->
+    <meta name="description" content="Área administrativa do BlogSocial. Acesso restrito a autores e administradores.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="BlogSocial">
+    <link rel="canonical" href="https://blogsocial.com.br/login">
+
+    <!-- ========================================== -->
+    <!-- OPEN GRAPH (mínimo para página restrita) -->
+    <!-- ========================================== -->
+    <meta property="og:title" content="BlogSocial - Login Administrativo">
+    <meta property="og:description" content="Área administrativa do BlogSocial. Acesso restrito.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlogSocial">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- ========================================== -->
+    <!-- FAVICON -->
+    <!-- ========================================== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
+
+    <!-- ========================================== -->
+    <!-- FOLHAS DE ESTILO (CSS) -->
+    <!-- ========================================== -->
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/admin.css">
+
+    <!-- Preconnect para domínios externos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://ui-avatars.com">
+
+    <!-- ========================================== -->
+    <!-- SCRIPTS JAVASCRIPT COM 'DEFER' -->
+    <!-- ========================================== -->
+    <!-- 
+        auth.js: Gerencia o fluxo de autenticação (login/logout/sessão)
+        api.js: Cliente HTTP para comunicação com o backend
+    -->
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/api.js" defer></script>
 </head>
 <body>
     <!-- 
         Container centralizado da tela de login
         Ocupa toda a altura da viewport (100vh)
-        com fundo gradiente
+        com fundo gradiente roxo/verde
     -->
     <div class="login-container">
-        <div class="login-card">
+        <div class="login-card" role="main" aria-labelledby="loginTitulo">
             <!-- Cabeçalho com logo e descrição -->
             <div class="login-header">
                 <div class="logo">BlogSocial</div>
-                <h2>Área Administrativa</h2>
+                <h2 id="loginTitulo">Área Administrativa</h2>
                 <p style="color:#666;font-size:0.9rem;">Faça login para acessar o painel de administração</p>
             </div>
 
             <!-- 
                 Formulário de login
                 Os dados são processados pelo AuthManager (js/auth.js)
+                que envia as credenciais para a API e gerencia a sessão
             -->
-            <form id="loginForm" class="login-form">
+            <form id="loginForm" class="login-form" novalidate>
                 <!-- Campo de e-mail -->
                 <div class="form-group">
                     <label for="email">📧 E-mail</label>
                     <input type="email" id="email" required 
                            placeholder="admin@blogsocial.com" 
-                           autocomplete="email">
+                           autocomplete="email"
+                           aria-required="true"
+                           aria-describedby="mensagemErro">
                 </div>
 
                 <!-- Campo de senha -->
@@ -42,7 +92,9 @@
                     <label for="senha">🔒 Senha</label>
                     <input type="password" id="senha" required 
                            placeholder="••••••" 
-                           autocomplete="current-password">
+                           autocomplete="current-password"
+                           aria-required="true"
+                           aria-describedby="mensagemErro">
                 </div>
 
                 <!-- Botão de envio -->
@@ -50,14 +102,16 @@
 
                 <!-- 
                     Mensagem de erro
-                    Inicialmente oculta, exibida em caso de falha na autenticação
+                    Inicialmente oculta (display:none)
+                    Exibida dinamicamente em caso de falha na autenticação
                 -->
-                <div id="mensagemErro" class="mensagem-erro" style="display:none;"></div>
+                <div id="mensagemErro" class="mensagem-erro" style="display:none;" role="alert"></div>
             </form>
 
             <!-- 
                 Credenciais de teste
-                Exibidas para facilitar o desenvolvimento e testes
+                Exibidas para facilitar o desenvolvimento e testes.
+                Em produção, esta seção deve ser removida por questões de segurança.
             -->
             <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #eee;text-align:center;">
                 <p style="font-size:0.8rem;color:#999;margin-bottom:0.5rem;">📝 Credenciais de teste:</p>
@@ -67,9 +121,5 @@
             </div>
         </div>
     </div>
-
-    <!-- Scripts -->
-    <script src="/js/auth.js"></script> <!-- Gerenciador de autenticação -->
-    <script src="/js/api.js"></script>  <!-- Cliente de API -->
 </body>
 </html>

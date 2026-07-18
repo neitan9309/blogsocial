@@ -3,20 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlogSocial - Doação</title>
-    
-    <!-- Folhas de estilo -->
+    <title>BlogSocial - Faça uma Doação</title>
+    <meta name="description" content="Faça uma doação via PIX para o BlogSocial e ajude a manter nossos projetos sociais ativos. Doação 100% segura, instantânea e transparente. Contribua a partir de R$ 2,00.">
+    <meta name="keywords" content="doação, PIX, doar, contribuição, projeto social, ONG, BlogSocial, ajuda, solidariedade">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="BlogSocial">
+    <link rel="canonical" href="https://blogsocial.com.br/doacao">
+    <meta property="og:title" content="BlogSocial - Faça uma Doação">
+    <meta property="og:description" content="Sua contribuição ajuda a manter nossos projetos sociais ativos. Doe via PIX a partir de R$ 2,00. 100% seguro e transparente.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://blogsocial.com.br/doacao">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlogSocial">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlogSocial - Faça uma Doação">
+    <meta name="twitter:description" content="Doe via PIX a partir de R$ 2,00 e ajude a transformar vidas. Doação 100% segura.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&h=630&fit=crop">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/doacao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://api.qrserver.com">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/doacao.js" defer></script>
 </head>
 <body>
-    <!-- ========================================== -->
-    <!-- HEADER COM NAVEGAÇÃO -->
-    <!-- ========================================== -->
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
-            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+            <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
             <ul class="nav-links">
                 <li><a href="/">Início</a></li>
                 <li><a href="/artigos">Artigos</a></li>
@@ -27,56 +47,46 @@
     </header>
 
     <main>
-        <!-- ========================================== -->
-        <!-- PÁGINA DE DOAÇÃO -->
-        <!-- ========================================== -->
-        <section class="doacao-section">
+        <section class="doacao-section" aria-labelledby="doacaoTitulo">
             <div class="doacao-container">
-                <!-- Cabeçalho com corações animados -->
                 <div class="doacao-header">
-                    <div class="doacao-coracoes-header">
+                    <div class="doacao-coracoes-header" aria-hidden="true">
                         <span class="doacao-coracao-header">💚</span>
                         <span class="doacao-coracao-header">💜</span>
                         <span class="doacao-coracao-header">💚</span>
                         <span class="doacao-coracao-header">💜</span>
                         <span class="doacao-coracao-header">💚</span>
                     </div>
-                    <h1><span class="gradiente-verde">Faça uma Doação</span></h1>
+                    <h1 id="doacaoTitulo"><span class="gradiente-verde">Faça uma Doação</span></h1>
                     <p>Sua contribuição ajuda a manter nossos projetos sociais ativos. Escolha um valor e faça a diferença na vida de milhares de pessoas.</p>
                 </div>
 
-                <!-- Sistema de Doação PIX -->
                 <div class="doacao-pix-wrapper">
                     <div class="doacao-grid">
-                        <!-- Coluna esquerda: seleção de valores -->
                         <div class="doacao-opcoes">
                             <h2 class="doacao-opcoes-titulo">Escolha o valor</h2>
-                            <div class="doacao-valores" id="doacaoValores">
-                                <button class="doacao-valor-btn" data-valor="2">R$ 2</button>
-                                <button class="doacao-valor-btn" data-valor="10">R$ 10</button>
-                                <button class="doacao-valor-btn" data-valor="25">R$ 25</button>
-                                <button class="doacao-valor-btn" data-valor="50">R$ 50</button>
-                                <button class="doacao-valor-btn" data-valor="100">R$ 100</button>
-                                <button class="doacao-valor-btn" data-valor="outro">Outro valor</button>
+                            <div class="doacao-valores" id="doacaoValores" role="radiogroup" aria-label="Valores de doação">
+                                <button class="doacao-valor-btn" data-valor="2" role="radio" aria-checked="false">R$ 2</button>
+                                <button class="doacao-valor-btn" data-valor="10" role="radio" aria-checked="false">R$ 10</button>
+                                <button class="doacao-valor-btn" data-valor="25" role="radio" aria-checked="false">R$ 25</button>
+                                <button class="doacao-valor-btn" data-valor="50" role="radio" aria-checked="false">R$ 50</button>
+                                <button class="doacao-valor-btn" data-valor="100" role="radio" aria-checked="false">R$ 100</button>
+                                <button class="doacao-valor-btn" data-valor="outro" role="radio" aria-checked="false">Outro valor</button>
                             </div>
-                            <!-- Campo para valor personalizado (oculto por padrão) -->
                             <div class="doacao-outro" id="campoOutro" style="display:none;">
                                 <span class="moeda-prefixo">R$</span>
-                                <input type="number" id="valorOutro" placeholder="Digite o valor" min="1" max="9999" step="0.01">
+                                <input type="number" id="valorOutro" placeholder="Digite o valor" min="1" max="9999" step="0.01" aria-label="Valor personalizado da doação">
                             </div>
                         </div>
 
-                        <!-- Coluna direita: QR Code PIX -->
                         <div class="doacao-qrcode">
-                            <!-- Placeholder antes de selecionar valor -->
                             <div class="doacao-qrcode-placeholder" id="qrcodePlaceholder">
-                                <span class="icone">📱</span>
+                                <span class="icone" aria-hidden="true">📱</span>
                                 <p>Selecione um valor para<br>gerar o QR Code PIX</p>
                             </div>
-                            <!-- QR Code ativo (mostrado após seleção) -->
                             <div class="doacao-qrcode-ativo" id="qrcodeAtivo" style="display:none;">
                                 <p class="valor-selecionado" id="valorSelecionado"></p>
-                                <img id="qrcodeImagem" src="" alt="QR Code PIX para doação">
+                                <img id="qrcodeImagem" src="" alt="QR Code PIX para doação" style="display:none;">
                                 <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Escaneie o QR Code com seu aplicativo de banco</p>
                                 <p class="chave-pix" id="chavePix"></p>
                                 <button class="btn-copiar-pix" id="btnCopiarPix">📋 Copiar código PIX</button>
@@ -85,55 +95,52 @@
                     </div>
                 </div>
 
-                <!-- Frases de Impacto -->
                 <div class="doacao-impacto-frases">
                     <div class="impacto-frase">
-                        <span class="icone">💚</span>
+                        <span class="icone" aria-hidden="true">💚</span>
                         <p>Com apenas</p>
                         <span class="valor">R$ 2,00</span>
                         <p>você ajuda a comprar material escolar para uma criança</p>
                     </div>
                     <div class="impacto-frase">
-                        <span class="icone">🌱</span>
+                        <span class="icone" aria-hidden="true">🌱</span>
                         <p>Com apenas</p>
                         <span class="valor">R$ 10,00</span>
                         <p>plantamos 5 árvores nativas em áreas urbanas</p>
                     </div>
                     <div class="impacto-frase">
-                        <span class="icone">🍽️</span>
+                        <span class="icone" aria-hidden="true">🍽️</span>
                         <p>Com apenas</p>
                         <span class="valor">R$ 50,00</span>
                         <p>fornecemos alimentação para uma família por uma semana</p>
                     </div>
                 </div>
 
-                <!-- Estatísticas de Impacto -->
                 <div class="doacao-impacto">
                     <div class="impacto-card">
-                        <span class="icone">👥</span>
+                        <span class="icone" aria-hidden="true">👥</span>
                         <span class="numero">+5.000</span>
                         <span class="label">Pessoas impactadas</span>
                     </div>
                     <div class="impacto-card">
-                        <span class="icone">🏠</span>
+                        <span class="icone" aria-hidden="true">🏠</span>
                         <span class="numero">12</span>
                         <span class="label">Comunidades atendidas</span>
                     </div>
                     <div class="impacto-card">
-                        <span class="icone">📚</span>
+                        <span class="icone" aria-hidden="true">📚</span>
                         <span class="numero">+3.000</span>
                         <span class="label">Alunos formados</span>
                     </div>
                     <div class="impacto-card">
-                        <span class="icone">🌳</span>
+                        <span class="icone" aria-hidden="true">🌳</span>
                         <span class="numero">+50.000</span>
                         <span class="label">Árvores plantadas</span>
                     </div>
                 </div>
 
-                <!-- Agradecimento e selos de confiança -->
                 <div class="doacao-agradecimento">
-                    <div class="doacao-coracoes">
+                    <div class="doacao-coracoes" aria-hidden="true">
                         <span class="doacao-coracao">💚</span>
                         <span class="doacao-coracao">💜</span>
                         <span class="doacao-coracao">💚</span>
@@ -143,18 +150,15 @@
                     <h3>🙏 <span class="gradiente-verde">Obrigado por apoiar nossa causa!</span></h3>
                     <p>Toda doação é bem-vinda e faz a diferença. Juntos, podemos transformar vidas.</p>
                     <div class="doacao-selos">
-                        <span class="doacao-selo"><span class="icone">🔒</span> Doação 100% segura</span>
-                        <span class="doacao-selo"><span class="icone">📱</span> PIX instantâneo</span>
-                        <span class="doacao-selo"><span class="icone">📊</span> Transparência total</span>
+                        <span class="doacao-selo"><span class="icone" aria-hidden="true">🔒</span> Doação 100% segura</span>
+                        <span class="doacao-selo"><span class="icone" aria-hidden="true">📱</span> PIX instantâneo</span>
+                        <span class="doacao-selo"><span class="icone" aria-hidden="true">📊</span> Transparência total</span>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ========================================== -->
-    <!-- RODAPÉ -->
-    <!-- ========================================== -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
@@ -171,18 +175,19 @@
                 <p>contato@blogsocial.com</p>
                 <p>+55 (11) 1234-5678</p>
                 <div class="footer-redes-sociais">
-                    <a href="#" class="footer-rede-link" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Facebook" aria-label="Facebook do BlogSocial"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Instagram" aria-label="Instagram do BlogSocial"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Twitter" aria-label="Twitter do BlogSocial"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="YouTube" aria-label="YouTube do BlogSocial"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="LinkedIn" aria-label="LinkedIn do BlogSocial"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
                 </div>
             </div>
             <div class="footer-section footer-newsletter">
+                <span class="footer-newsletter-icon">📧</span>
                 <h3>Fique por dentro!</h3>
                 <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+                <form class="newsletter-form" novalidate>
+                    <input type="email" id="newsletterEmail" name="email" placeholder="Seu melhor e-mail" required maxlength="100" autocomplete="email" aria-label="E-mail para newsletter" aria-required="true">
                     <button type="submit">Inscrever</button>
                 </form>
             </div>
@@ -191,9 +196,5 @@
             <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="/js/main.js"></script>
-    <script src="/js/doacao.js"></script>
 </body>
 </html>

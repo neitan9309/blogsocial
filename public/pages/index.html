@@ -1,21 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- ========================================== -->
+    <!-- METADADOS ESSENCIAIS -->
+    <!-- ========================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Transformando o Mundo Através do Conhecimento</title>
-    
-    <!-- 
-        Folhas de estilo carregadas em ordem de cascata:
-        1. style.css - Variáveis globais, header, footer, menu mobile
-        2. landing.css - Hero section, objetivos, artigos recentes, CTA doação, mapa
-        3. acoes.css - Carrossel de ações sociais
-        4. marcas.css - Carrossel de marcas apoiadoras
-    -->
+
+    <!-- ========================================== -->
+    <!-- SEO - OTIMIZAÇÃO PARA MOTORES DE BUSCA -->
+    <!-- ========================================== -->
+    <meta name="description" content="BlogSocial - Compartilhamos ideias que inspiram mudanças positivas. Artigos sobre sustentabilidade, educação, impacto social e tecnologia. Seja voluntário ou faça uma doação.">
+    <meta name="keywords" content="blog social, sustentabilidade, educação, voluntariado, doação, impacto social, tecnologia, ONG, artigos, comunidade">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="BlogSocial">
+    <link rel="canonical" href="https://blogsocial.com.br/">
+
+    <!-- ========================================== -->
+    <!-- OPEN GRAPH - COMPARTILHAMENTO EM REDES SOCIAIS -->
+    <!-- ========================================== -->
+    <meta property="og:title" content="BlogSocial - Transformando o Mundo Através do Conhecimento">
+    <meta property="og:description" content="Compartilhamos ideias que inspiram mudanças positivas e construímos pontes para um futuro mais sustentável e inclusivo. Junte-se a nós!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://blogsocial.com.br/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlogSocial">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlogSocial - Transformando o Mundo Através do Conhecimento">
+    <meta name="twitter:description" content="Compartilhamos ideias que inspiram mudanças positivas. Artigos, voluntariado e doações.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+
+    <!-- ========================================== -->
+    <!-- FAVICON - IDENTIDADE VISUAL NA ABA -->
+    <!-- ========================================== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
+
+    <!-- ========================================== -->
+    <!-- FOLHAS DE ESTILO (CSS) -->
+    <!-- ========================================== -->
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/landing.css">
     <link rel="stylesheet" href="/css/acoes.css">
     <link rel="stylesheet" href="/css/marcas.css">
+
+    <!-- Preconnect para domínios externos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://www.google.com">
+
+    <!-- ========================================== -->
+    <!-- SCRIPTS JAVASCRIPT COM 'DEFER' -->
+    <!-- ========================================== -->
+    <script src="/js/database.js" defer></script>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/acoes.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/hero-slider.js" defer></script>
 </head>
 <body>
     <!-- ========================================== -->
@@ -23,13 +70,8 @@
     <!-- ========================================== -->
     <header>
         <nav>
-            <!-- Logo clicável que retorna à página inicial -->
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
-            
-            <!-- Botão hamburguer visível apenas em mobile -->
             <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
-            
-            <!-- Links de navegação principal -->
             <ul class="nav-links">
                 <li><a href="/" class="active">Início</a></li>
                 <li><a href="/artigos">Artigos</a></li>
@@ -44,7 +86,6 @@
         <!-- HERO SECTION - BANNER PRINCIPAL COM SLIDER -->
         <!-- ========================================== -->
         <section class="hero">
-            <!-- Slider de imagens de fundo (5 imagens que trocam automaticamente) -->
             <div class="hero-slider" id="heroSlider">
                 <div class="hero-slide ativo" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600');"></div>
                 <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600');"></div>
@@ -52,8 +93,6 @@
                 <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600');"></div>
                 <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1600');"></div>
             </div>
-            
-            <!-- Overlay escuro para melhor legibilidade do texto sobre as imagens -->
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -76,15 +115,16 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- SEÇÃO DE OBJETIVOS (PILARES) -->
+        <!-- SEÇÃO DE OBJETIVOS (NOSSOS PILARES) -->
         <!-- ========================================== -->
         <section class="objetivos">
             <div class="container">
                 <div class="objetivos-titulo">
                     <h2><span class="gradiente-texto">Nossos Pilares</span></h2>
+                    <p class="secao-descricao">Trabalhamos com três frentes fundamentais para construir um futuro mais justo, sustentável e conectado com as necessidades das comunidades.</p>
                 </div>
                 <div class="objetivos-grid">
-                    <!-- Card 1: Educação -->
+                    <!-- Pilar 1: Educação -->
                     <div class="objetivo-card">
                         <div class="forma-geometrica circulo">
                             <span class="forma-icone">📚</span>
@@ -93,7 +133,7 @@
                         <p>Promover conhecimento e aprendizado contínuo para todos, democratizando o acesso à informação de qualidade.</p>
                     </div>
                     
-                    <!-- Card 2: Sustentabilidade -->
+                    <!-- Pilar 2: Sustentabilidade -->
                     <div class="objetivo-card">
                         <div class="forma-geometrica triangulo">
                             <span class="forma-icone">🌱</span>
@@ -102,7 +142,7 @@
                         <p>Incentivar práticas sustentáveis e conscientização ambiental através de conteúdo educativo e inspirador.</p>
                     </div>
                     
-                    <!-- Card 3: Comunidade -->
+                    <!-- Pilar 3: Comunidade -->
                     <div class="objetivo-card">
                         <div class="forma-geometrica quadrado">
                             <span class="forma-icone">🤝</span>
@@ -121,6 +161,7 @@
             <div class="acoes-container">
                 <div class="acoes-header">
                     <h2>🌟 <span class="gradiente-texto">Nossas Ações</span></h2>
+                    <p class="secao-descricao">Conheça os projetos que estão transformando vidas. Cada iniciativa é pensada para atender necessidades reais e gerar impacto duradouro nas comunidades.</p>
                 </div>
 
                 <div class="acoes-carrossel">
@@ -128,7 +169,7 @@
                         <!-- Slide 1: Educação -->
                         <div class="acao-slide">
                             <div class="acao-imagem-container">
-                                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=500&fit=crop" alt="Educação Infantil" loading="lazy">
+                                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=500&fit=crop" alt="Crianças em atividade educativa" loading="lazy">
                                 <span class="acao-selo">Ativo</span>
                             </div>
                             <div class="acao-conteudo">
@@ -151,7 +192,7 @@
                         <!-- Slide 2: Meio Ambiente -->
                         <div class="acao-slide">
                             <div class="acao-imagem-container">
-                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=500&fit=crop" alt="Meio Ambiente" loading="lazy">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=500&fit=crop" alt="Voluntários plantando árvores" loading="lazy">
                                 <span class="acao-selo">Destaque</span>
                             </div>
                             <div class="acao-conteudo">
@@ -174,7 +215,7 @@
                         <!-- Slide 3: Saúde -->
                         <div class="acao-slide">
                             <div class="acao-imagem-container">
-                                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=500&fit=crop" alt="Saúde Comunitária" loading="lazy">
+                                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=500&fit=crop" alt="Atendimento médico comunitário" loading="lazy">
                                 <span class="acao-selo">Urgente</span>
                             </div>
                             <div class="acao-conteudo">
@@ -196,7 +237,7 @@
                         <!-- Slide 4: Capacitação -->
                         <div class="acao-slide">
                             <div class="acao-imagem-container">
-                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=500&fit=crop" alt="Capacitação Profissional" loading="lazy">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=500&fit=crop" alt="Oficina de capacitação profissional" loading="lazy">
                                 <span class="acao-selo">Novo</span>
                             </div>
                             <div class="acao-conteudo">
@@ -261,22 +302,24 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- SEÇÃO DE ARTIGOS RECENTES (HOME) -->
+        <!-- SEÇÃO DE ARTIGOS RECENTES -->
         <!-- ========================================== -->
         <section class="artigos-recentes">
             <div class="container">
                 <h2>📰 <span class="gradiente-texto">Artigos Recentes</span></h2>
+                <p class="secao-descricao">Conteúdo produzido por nossos especialistas. Ideias, reflexões e conhecimento para inspirar mudanças positivas.</p>
                 <div class="artigos-grid" id="artigosRecentes"></div>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- SEÇÃO DE MAPA DE LOCALIZAÇÃO -->
+        <!-- SEÇÃO DE MAPA (NOSSAS SEDES) -->
         <!-- ========================================== -->
         <section class="mapa-section">
             <div class="mapa-container">
                 <div class="mapa-header">
                     <h2>📍 <span class="gradiente-texto">Nossas Sedes</span></h2>
+                    <p class="secao-descricao">Estamos presentes em diversas regiões do Brasil. Visite nosso escritório central em Brasília ou entre em contato para conhecer nossos polos regionais.</p>
                 </div>
                 <div class="mapa-wrapper">
                     <iframe 
@@ -287,7 +330,7 @@
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="no-referrer-when-downgrade"
-                        title="Localização da sede do BlogSocial">
+                        title="Localização da sede do BlogSocial em Brasília">
                     </iframe>
                 </div>
             </div>
@@ -299,30 +342,31 @@
         <section class="marcas-section">
             <div class="marcas-container">
                 <div class="marcas-header">
-                    <h2>🤝 <span class="gradiente-texto">Marcas Apoiadoras</span></h2>
+                    <h2>🤝 <span class="gradiente-texto">Nossos Apoiadores</span></h2>
+                    <p class="secao-descricao">Empresas e organizações que acreditam no nosso propósito e contribuem para tornar nossos projetos realidade.</p>
                 </div>
 
                 <div class="marcas-carrossel-wrapper">
                     <div class="marcas-track" id="marcasTrack">
                         <!-- Conjunto 1 de marcas -->
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0077B5"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">LinkedIn</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#FF6B6B"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Airbnb</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#2D3436"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Spotify</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#E4405F"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Instagram</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#FF0000"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">YouTube</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Google"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Microsoft"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Twitter"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="LinkedIn"><rect width="100" height="40" rx="8" fill="#0077B5"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">LinkedIn</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Airbnb"><rect width="100" height="40" rx="8" fill="#FF6B6B"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Airbnb</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Spotify"><rect width="100" height="40" rx="8" fill="#2D3436"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Spotify</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Instagram"><rect width="100" height="40" rx="8" fill="#E4405F"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Instagram</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="YouTube"><rect width="100" height="40" rx="8" fill="#FF0000"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">YouTube</text></svg></div>
                         
                         <!-- Conjunto 2 (duplicado para scroll infinito contínuo) -->
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0077B5"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">LinkedIn</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#FF6B6B"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Airbnb</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#2D3436"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Spotify</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#E4405F"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Instagram</text></svg></div>
-                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#FF0000"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">YouTube</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Google"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Microsoft"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Twitter"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="LinkedIn"><rect width="100" height="40" rx="8" fill="#0077B5"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">LinkedIn</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Airbnb"><rect width="100" height="40" rx="8" fill="#FF6B6B"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Airbnb</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Spotify"><rect width="100" height="40" rx="8" fill="#2D3436"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Spotify</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="Instagram"><rect width="100" height="40" rx="8" fill="#E4405F"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Instagram</text></svg></div>
+                        <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40" role="img" aria-label="YouTube"><rect width="100" height="40" rx="8" fill="#FF0000"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">YouTube</text></svg></div>
                     </div>
                 </div>
             </div>
@@ -334,6 +378,7 @@
     <!-- ========================================== -->
     <footer>
         <div class="footer-content">
+            <!-- Links Rápidos -->
             <div class="footer-section">
                 <h3>Links Rápidos</h3>
                 <ul class="footer-links">
@@ -343,40 +388,58 @@
                     <li><a href="/doacao">Doação</a></li>
                 </ul>
             </div>
+            
+            <!-- Contato e Redes Sociais -->
             <div class="footer-section">
                 <h3>Contato</h3>
                 <p>contato@blogsocial.com</p>
                 <p>+55 (11) 1234-5678</p>
                 <div class="footer-redes-sociais">
-                    <a href="#" class="footer-rede-link" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
-                    <a href="#" class="footer-rede-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Facebook" aria-label="Facebook do BlogSocial">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="footer-rede-link" title="Instagram" aria-label="Instagram do BlogSocial">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="#" class="footer-rede-link" title="Twitter" aria-label="Twitter do BlogSocial">
+                        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" class="footer-rede-link" title="YouTube" aria-label="YouTube do BlogSocial">
+                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                    </a>
+                    <a href="#" class="footer-rede-link" title="LinkedIn" aria-label="LinkedIn do BlogSocial">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+                    </a>
                 </div>
             </div>
+            
+            <!-- Newsletter -->
             <div class="footer-section footer-newsletter">
                 <span class="footer-newsletter-icon">📧</span>
                 <h3>Fique por dentro!</h3>
                 <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+                <form class="newsletter-form" novalidate>
+                    <input 
+                        type="email" 
+                        id="newsletterEmail" 
+                        name="email" 
+                        placeholder="Seu melhor e-mail" 
+                        required 
+                        maxlength="100" 
+                        autocomplete="email"
+                        aria-label="E-mail para newsletter"
+                        aria-required="true"
+                    >
                     <button type="submit">Inscrever</button>
                 </form>
             </div>
         </div>
+        
         <div class="footer-bottom">
             <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Scripts JavaScript - Carregados em ordem de dependência -->
-    <script src="/js/database.js"></script>  <!-- Banco de dados local (fallback) -->
-    <script src="/js/main.js"></script>       <!-- Utilitários gerais (menu mobile, newsletter) -->
-    <script src="/js/acoes.js"></script>      <!-- Carrossel de ações sociais -->
-    <script src="/js/api.js"></script>         <!-- Cliente de API -->
-    <script src="/js/hero-slider.js"></script> <!-- Slider de imagens da hero -->
-    
     <!-- Script inline para carregar artigos recentes dinamicamente -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -385,7 +448,6 @@
             
             container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>';
 
-            // Busca artigos da API e exibe os 3 mais recentes
             fetch('/api/artigos')
                 .then(function(r) { return r.json(); })
                 .then(function(artigos) {
@@ -393,7 +455,6 @@
                         container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo publicado ainda.</p>';
                         return;
                     }
-                    // Exibe apenas os 3 primeiros (mais recentes)
                     var recentes = artigos.slice(0, 3);
                     container.innerHTML = recentes.map(function(a) {
                         return BlogUtils.criarCardArtigo(a);
