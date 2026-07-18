@@ -4,52 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Seja Voluntário</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/landing.css">
-    <link rel="stylesheet" href="css/voluntario.css">
+    
+    <!-- 
+        Folhas de estilo:
+        - style.css: Variáveis globais, header, footer
+        - landing.css: Elementos reutilizáveis (gradiente-texto, etc.)
+        - voluntario.css: Estilos específicos do formulário
+    -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/voluntario.css">
 </head>
 <body>
+    <!-- ========================================== -->
+    <!-- HEADER COM NAVEGAÇÃO PRINCIPAL -->
+    <!-- ========================================== -->
     <header>
         <nav>
-            <a href="index.html" class="logo" style="text-decoration:none;">BlogSocial</a>
-            <button class="mobile-menu-btn">☰</button>
+            <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
+            <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
             <ul class="nav-links">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="artigos.html">Artigos</a></li>
-                <li><a href="voluntario.html" class="active">Seja Voluntário</a></li>
-                <li><a href="doacao.html">Doação</a></li>
+                <li><a href="/">Início</a></li>
+                <li><a href="/artigos">Artigos</a></li>
+                <li><a href="/voluntario" class="active">Seja Voluntário</a></li>
+                <li><a href="/doacao">Doação</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <!-- ========================================== -->
+        <!-- SEÇÃO DE VOLUNTARIADO -->
+        <!-- ========================================== -->
         <section class="voluntario-section">
             <div class="container">
-                <!-- Cards de Benefícios -->
+                <!-- 
+                    Cards de benefícios do voluntariado
+                    Exibidos acima do formulário para incentivar o cadastro
+                -->
                 <div class="voluntario-beneficios">
                     <div class="beneficio-card">
                         <span class="icone">🤝</span>
                         <h4>Faça Conexões</h4>
-                        <p>Conheça pessoas engajadas e amplie sua rede de contatos</p>
+                        <p>Conheça pessoas engajadas e amplie sua rede de contatos com propósito social</p>
                     </div>
                     <div class="beneficio-card">
                         <span class="icone">📜</span>
                         <h4>Certificado</h4>
-                        <p>Receba horas complementares e certificado de participação</p>
+                        <p>Receba horas complementares e certificado de participação em projetos sociais</p>
                     </div>
                     <div class="beneficio-card">
                         <span class="icone">💡</span>
                         <h4>Aprendizado</h4>
-                        <p>Desenvolva novas habilidades e cresça profissionalmente</p>
+                        <p>Desenvolva novas habilidades e cresça profissionalmente enquanto ajuda o próximo</p>
                     </div>
                 </div>
 
-                <!-- Card do Formulário -->
+                <!-- Card do formulário de cadastro -->
                 <div class="voluntario-card">
                     <h1>🌟 <span class="gradiente-texto">Junte-se a Nós!</span></h1>
-                    <p>Faça a diferença na sua comunidade. Preencha o formulário abaixo e entraremos em contato.</p>
+                    <p>Faça a diferença na sua comunidade. Preencha o formulário abaixo e entraremos em contato com você.</p>
 
+                    <!-- 
+                        Formulário de voluntariado
+                        O atributo 'novalidate' desabilita a validação nativa do navegador
+                        para usarmos nossa própria validação customizada via JavaScript
+                    -->
                     <form id="formVoluntario" class="form-voluntario" novalidate>
+                        <!-- Campo: Nome Completo -->
                         <div class="form-group">
                             <label for="nome">👤 Nome Completo</label>
                             <input type="text" id="nome" name="nome" required 
@@ -57,6 +79,7 @@
                                    autocomplete="name" minlength="3" maxlength="100">
                         </div>
 
+                        <!-- Campo: E-mail -->
                         <div class="form-group">
                             <label for="email">📧 E-mail</label>
                             <input type="email" id="email" name="email" required 
@@ -64,6 +87,11 @@
                                    autocomplete="email" maxlength="100">
                         </div>
 
+                        <!-- 
+                            Campo: Telefone com validação brasileira
+                            Aceita apenas números com DDD
+                            Formatos: (XX) XXXX-XXXX (fixo) ou (XX) XXXXX-XXXX (celular)
+                        -->
                         <div class="form-group">
                             <label for="telefone">📱 Telefone (com DDD)</label>
                             <input type="tel" id="telefone" name="telefone" required 
@@ -72,6 +100,7 @@
                             <div class="feedback-telefone" id="feedbackTelefone"></div>
                         </div>
 
+                        <!-- Botão de envio -->
                         <button type="submit" class="btn-voluntario" id="btnSubmit">
                             ✨ Quero Ser Voluntário
                         </button>
@@ -81,15 +110,18 @@
         </section>
     </main>
 
+    <!-- ========================================== -->
+    <!-- RODAPÉ -->
+    <!-- ========================================== -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Links Rápidos</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="artigos.html">Artigos</a></li>
-                    <li><a href="voluntario.html">Voluntário</a></li>
-                    <li><a href="doacao.html">Doação</a></li>
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/artigos">Artigos</a></li>
+                    <li><a href="/voluntario">Voluntário</a></li>
+                    <li><a href="/doacao">Doação</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -105,21 +137,22 @@
                 </div>
             </div>
             <div class="footer-section footer-newsletter">
-    <span class="footer-newsletter-icon">📧</span>
-    <h3>Fique por dentro!</h3>
-    <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
-    <form class="newsletter-form">
-        <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
-        <button type="submit">Inscrever</button>
-    </form>
-</div>
+                <span class="footer-newsletter-icon">📧</span>
+                <h3>Fique por dentro!</h3>
+                <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+                    <button type="submit">Inscrever</button>
+                </form>
+            </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 BlogSocial. Todos os direitos reservados.</p>
+            <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-    <script src="js/voluntario.js"></script>
+    <!-- Scripts JavaScript -->
+    <script src="/js/main.js"></script>      <!-- Utilitários gerais (menu mobile, newsletter) -->
+    <script src="/js/voluntario.js"></script> <!-- Validação e envio do formulário -->
 </body>
 </html>

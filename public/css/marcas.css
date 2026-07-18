@@ -1,5 +1,7 @@
 /* ==========================================
    SEÇÃO DE MARCAS APOIADORAS
+   Carrossel infinito com logos de empresas
+   parceiras com efeito de fade nas bordas
    ========================================== */
 
 .marcas-section {
@@ -9,7 +11,7 @@
     overflow: hidden;
 }
 
-/* Linhas decorativas de separação */
+/* Linhas decorativas que separam a seção do conteúdo adjacente */
 .marcas-section::before,
 .marcas-section::after {
     content: '';
@@ -46,14 +48,18 @@
     font-size: 0.9rem;
 }
 
-/* Container do carrossel com fade nas laterais */
+/* Container com efeito de fade nas laterais para transição suave */
 .marcas-carrossel-wrapper {
     position: relative;
     overflow: hidden;
     padding: 1rem 0;
 }
 
-/* Efeito de fade (desaparecimento gradual) nas bordas */
+/* 
+   As pseudo-classes before e after criam um efeito de
+   desaparecimento gradual nas bordas do carrossel,
+   dando a impressão de que as marcas surgem e somem suavemente
+*/
 .marcas-carrossel-wrapper::before,
 .marcas-carrossel-wrapper::after {
     content: '';
@@ -75,7 +81,12 @@
     background: linear-gradient(to left, white 0%, transparent 100%);
 }
 
-/* Track com scroll infinito */
+/* 
+   Track que contém todos os logos.
+   A animação scrollMarcas move o track continuamente
+   para a esquerda, criando o efeito de rolagem infinita.
+   A pausa no hover permite que o usuário examine uma marca.
+*/
 .marcas-track {
     display: flex;
     gap: 4rem;
@@ -87,7 +98,7 @@
     animation-play-state: paused;
 }
 
-/* Cada logo de marca */
+/* Cada item de marca com efeito de escala no hover */
 .marca-item {
     flex-shrink: 0;
     display: flex;
@@ -101,6 +112,10 @@
     transform: scale(1.1);
 }
 
+/* 
+   Logos começam em escala de cinza e com opacidade reduzida.
+   Ao passar o mouse, ganham cor e ficam totalmente visíveis.
+*/
 .marca-logo {
     height: 40px;
     opacity: 0.5;
@@ -108,13 +123,17 @@
     transition: opacity 0.3s, filter 0.3s;
 }
 
-/* Ao passar o mouse, a logo ganha cor */
 .marca-item:hover .marca-logo {
     opacity: 1;
     filter: grayscale(0%);
 }
 
-/* Animação de deslocamento contínuo */
+/* 
+   A animação move o track exatamente 50% do seu tamanho.
+   Como o conteúdo está duplicado no HTML, quando o primeiro
+   conjunto sai da tela, o segundo conjunto (idêntico) já está
+   entrando, criando um loop visualmente contínuo.
+*/
 @keyframes scrollMarcas {
     0%   { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -129,6 +148,7 @@
         padding: 2rem 0;
     }
 
+    /* Reduz a área de fade em telas menores */
     .marcas-carrossel-wrapper::before,
     .marcas-carrossel-wrapper::after {
         width: 60px;

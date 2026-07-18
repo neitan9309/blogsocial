@@ -1,7 +1,7 @@
 {
   "name": "blogsocial",
   "version": "3.0.0",
-  "description": "BlogSocial - Sistema de Blog com painel administrativo",
+  "description": "BlogSocial - Sistema de Blog com painel administrativo, gestão de conteúdo, doações PIX e cadastro de voluntários",
   "main": "server.js",
   "scripts": {
     "start": "node seed.js && node server.js",
@@ -22,7 +22,20 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["blog", "social", "ong", "voluntariado"],
+  "keywords": [
+    "blog",
+    "social",
+    "ong",
+    "voluntariado",
+    "doacao",
+    "pix",
+    "sqlite",
+    "express"
+  ],
   "author": "BlogSocial",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/blogsocial"
+  }
 }

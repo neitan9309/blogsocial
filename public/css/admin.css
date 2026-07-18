@@ -1,5 +1,12 @@
 /* ==========================================
-   PÁGINA DE LOGIN
+   PÁGINA DE LOGIN E PAINEL ADMINISTRATIVO
+   Estilos para autenticação e gerenciamento
+   de conteúdo do blog.
+   ========================================== */
+
+/* ==========================================
+   TELA DE LOGIN
+   Centralizada verticalmente com fundo gradiente
    ========================================== */
 
 .login-container {
@@ -71,6 +78,7 @@
     transform: translateY(-3px);
 }
 
+/* Mensagem de erro exibida em caso de falha no login */
 .mensagem-erro {
     display: none;
     color: var(--accent-color);
@@ -82,25 +90,8 @@
 }
 
 /* ==========================================
-   HEADER DO ADMIN
+   HEADER DO PAINEL ADMINISTRATIVO
    ========================================== */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: white;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem var(--spacing);
-    max-width: var(--max-width);
-    margin: 0 auto;
-}
 
 .admin-header-right {
     display: flex;
@@ -108,6 +99,7 @@ nav {
     gap: 1rem;
 }
 
+/* Informações do usuário logado no header */
 .usuario-logado-info {
     display: flex;
     align-items: center;
@@ -158,7 +150,8 @@ nav {
 }
 
 /* ==========================================
-   MENU MOBILE
+   MENU DO USUÁRIO NO MOBILE
+   Dropdown com avatar e opções
    ========================================== */
 
 .admin-user-menu {
@@ -200,6 +193,7 @@ nav {
     transform: rotate(180deg);
 }
 
+/* Dropdown que aparece ao clicar no menu mobile */
 .admin-user-dropdown {
     position: absolute;
     top: calc(100% + 8px);
@@ -219,8 +213,14 @@ nav {
 }
 
 @keyframes dropdownFadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .admin-user-dropdown .dropdown-user-info {
@@ -280,7 +280,7 @@ nav {
 }
 
 /* ==========================================
-   ABAS E CONTEÚDO
+   ABAS DE NAVEGAÇÃO DO PAINEL
    ========================================== */
 
 .admin-section {
@@ -334,8 +334,14 @@ nav {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .admin-aba-conteudo h1 {
@@ -345,7 +351,7 @@ nav {
 }
 
 /* ==========================================
-   FORMULÁRIOS
+   FORMULÁRIOS DO PAINEL
    ========================================== */
 
 .form-admin {
@@ -406,7 +412,7 @@ nav {
 }
 
 /* ==========================================
-   LISTAS
+   LISTAS DE ITENS (ARTIGOS E AUTORES)
    ========================================== */
 
 .admin-lista {
@@ -422,6 +428,7 @@ nav {
     font-size: 1.4rem;
 }
 
+/* Cada item da lista com borda inferior */
 .admin-item {
     display: flex;
     justify-content: space-between;
@@ -499,6 +506,7 @@ nav {
     min-width: 0;
 }
 
+/* Botões de ação nos itens da lista */
 .admin-item-actions {
     display: flex;
     gap: 0.5rem;
@@ -522,6 +530,24 @@ nav {
     transform: scale(1.05);
 }
 
+.btn-excluir {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.btn-excluir:hover {
+    background: #ff4444;
+    transform: scale(1.05);
+}
+
+/* Estado vazio da lista */
 .sem-dados {
     text-align: center;
     padding: 3rem;
@@ -529,7 +555,7 @@ nav {
 }
 
 /* ==========================================
-   BOTÕES
+   BOTÕES DE AÇÃO PRINCIPAL
    ========================================== */
 
 .btn-publicar {
@@ -551,25 +577,8 @@ nav {
     box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
 }
 
-.btn-excluir {
-    background: var(--accent-color);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.3s;
-    white-space: nowrap;
-}
-
-.btn-excluir:hover {
-    background: #ff4444;
-    transform: scale(1.05);
-}
-
 /* ==========================================
-   MENSAGENS E PREVIEW
+   MENSAGENS DE FEEDBACK E PREVIEW
    ========================================== */
 
 .mensagem-sucesso {
@@ -597,7 +606,7 @@ nav {
 }
 
 /* ==========================================
-   MODAL
+   MODAL DE CONFIRMAÇÃO
    ========================================== */
 
 .modal-overlay-admin {
@@ -745,7 +754,7 @@ nav {
 }
 
 /* ==========================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE DO PAINEL
    ========================================== */
 
 @media (max-width: 768px) {

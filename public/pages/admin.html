@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - BlogSocial</title>
+    
+    <!-- Folhas de estilo -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <!-- ========================================== -->
+    <!-- HEADER DO PAINEL ADMINISTRATIVO -->
+    <!-- ========================================== -->
+    <header>
+        <nav>
+            <!-- Logo que retorna à página inicial -->
+            <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
+            
+            <!-- 
+                Versão Desktop: informações do usuário e botão sair
+                Visível apenas em telas maiores (>= 769px)
+            -->
+            <div class="admin-header-right">
+                <div id="usuarioInfo"></div>
+                <button class="btn-logout" onclick="AuthManager.logout()">🚪 Sair</button>
+            </div>
+            
+            <!-- 
+                Versão Mobile: menu suspenso com avatar
+                Visível apenas em telas menores (<= 768px)
+            -->
+            <div class="admin-user-menu" id="adminUserMenu">
+                <button class="admin-user-menu-btn" id="adminUserMenuBtn">
+                    <img src="https://ui-avatars.com/api/?name=Admin&size=32&background=6C5CE7&color=fff" alt="Avatar do usuário" id="adminUserMenuAvatar">
+                    <span id="adminUserMenuName">Menu</span>
+                    <span class="arrow" id="adminUserMenuArrow">▼</span>
+                </button>
+                <!-- Dropdown com informações e opções -->
+                <div class="admin-user-dropdown" id="adminUserDropdown">
+                    <div class="dropdown-user-info">
+                        <img src="https://ui-avatars.com/api/?name=Admin&size=50&background=6C5CE7&color=fff" alt="Avatar" id="adminDropdownAvatar">
+                        <strong id="adminDropdownName">Administrador</strong>
+                        <span id="adminDropdownTag">Admin</span>
+                    </div>
+                    <button class="dropdown-item logout" onclick="AuthManager.logout()">🚪 Sair</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========================================== -->
+        <!-- CONTEÚDO PRINCIPAL DO PAINEL -->
+        <!-- ========================================== -->
+        <section class="admin-section">
+            <div class="container">
+                <!-- 
+                    Abas de navegação do painel
+                    Alternam entre "Publicar Artigo" e "Gerenciar Autores"
+                -->
+                <div class="admin-abas">
+                    <button class="admin-aba ativa" data-aba="publicar">📝 Publicar Artigo</button>
+                    <button class="admin-aba" data-aba="autores" id="abaAutoresBtn">👥 Gerenciar Autores</button>
+                </div>
+                
+                <!-- Container para mensagens de sucesso (oculto por padrão) -->
+                <div id="mensagemSucesso" class="mensagem-sucesso"></div>
+                
+                <!-- ========================================== -->
+                <!-- ABA: PUBLICAR ARTIGO -->
+                <!-- ========================================== -->
+                <div class="admin-aba-conteudo" id="aba-publicar">
+                    <h1>📝 Publicar Novo Artigo</h1>
+                    
+                    <!-- Formulário de publicação/edição de artigo -->
+                    <form id="formArtigo" class="form-admin">
+                        <!-- Título do artigo -->
+                        <div class="form-group">
+                            <label for="titulo">📌 Título do Artigo *</label>
+                            <input type="text" id="titulo" required placeholder="Digite o título do artigo">
+                        </div>
+                        
+                        <!-- Autor (preenchido automaticamente, somente leitura) -->
+                        <div class="form-group">
+                            <label for="autor">👤 Autor *</label>
+                            <input type="text" id="autor" required readonly style="background:#f0f0ff;cursor:default;">
+                            <small style="color:#666;">Autor identificado automaticamente pelo login</small>
+                        </div>
+                        
+                        <!-- Tipo de imagem (URL ou upload) -->
+                        <div class="form-group">
+                            <label for="tipoImagem">🖼️ Tipo de Imagem</label>
+                            <select id="tipoImagem" onchange="toggleTipoImagem()">
+                                <option value="url">🔗 URL da Imagem</option>
+                                <option value="arquivo">📁 Upload de Arquivo</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Campo de URL da imagem (visível por padrão) -->
+                        <div class="form-group" id="grupoImagemUrl">
+                            <label for="imagemUrl">🔗 URL da Imagem</label>
+                            <input type="url" id="imagemUrl" placeholder="https://exemplo.com/imagem.jpg">
+                        </div>
+                        
+                        <!-- Campo de upload de arquivo (oculto por padrão) -->
+                        <div class="form-group" id="grupoImagemArquivo" style="display:none;">
+                            <label for="imagemArquivo">📁 Selecionar Arquivo</label>
+                            <input type="file" id="imagemArquivo" accept="image/*">
+                        </div>
+                        
+                        <!-- Preview da imagem selecionada -->
+                        <div id="previewImagem" class="imagem-preview"></div>
+                        
+                        <!-- Palavras-chave (separadas por vírgula) -->
+                        <div class="form-group">
+                            <label for="palavrasChave">🏷️ Palavras-chave *</label>
+                            <input type="text" id="palavrasChave" required placeholder="tecnologia, sustentabilidade, inovação">
+                            <small>Separe as palavras-chave por vírgula</small>
+                        </div>
+                        
+                        <!-- Conteúdo do artigo em HTML -->
+                        <div class="form-group">
+                            <label for="conteudo">📄 Conteúdo * (HTML)</label>
+                            <textarea id="conteudo" rows="15" required placeholder="<h2>Título da seção</h2><p>Conteúdo do parágrafo...</p>"></textarea>
+                            <small>Você pode usar tags HTML para formatar o conteúdo</small>
+                        </div>
+                        
+                        <!-- Botão de publicar/atualizar -->
+                        <button type="submit" class="btn-publicar">📤 Publicar Artigo</button>
+                    </form>
+                    
+                    <!-- Lista de artigos publicados -->
+                    <div class="admin-lista">
+                        <h2>📚 Artigos Publicados</h2>
+                        <div id="artigosExistentes"></div>
+                    </div>
+                </div>
+                
+                <!-- ========================================== -->
+                <!-- ABA: GERENCIAR AUTORES (APENAS MASTER) -->
+                <!-- ========================================== -->
+                <div class="admin-aba-conteudo" id="aba-autores-master" style="display:none;">
+                    <h1>👥 Gerenciar Autores</h1>
+                    <p style="color:#666;margin-bottom:1.5rem;">Cadastre novos autores e gerencie os existentes no sistema.</p>
+                    
+                    <!-- Formulário de cadastro/edição de autor -->
+                    <form id="formAutor" class="form-admin">
+                        <div class="form-group">
+                            <label for="autorNome">👤 Nome Completo *</label>
+                            <input type="text" id="autorNome" required placeholder="Nome completo do autor">
+                        </div>
+                        <div class="form-group">
+                            <label for="autorEmail">📧 E-mail *</label>
+                            <input type="email" id="autorEmail" required placeholder="autor@blogsocial.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="autorSenha">🔒 Senha * (mín. 4 caracteres)</label>
+                            <input type="password" id="autorSenha" required placeholder="Senha de acesso" minlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="autorEspecialidade">🎯 Especialidade</label>
+                            <input type="text" id="autorEspecialidade" placeholder="Ex: Tecnologia e Inovação">
+                        </div>
+                        <div class="form-group">
+                            <label for="autorBio">📝 Biografia</label>
+                            <textarea id="autorBio" rows="4" placeholder="Breve biografia do autor..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="autorFoto">📷 Foto de Perfil</label>
+                            <input type="file" id="autorFoto" accept="image/*">
+                            <small>Formatos aceitos: JPG, PNG, GIF, WebP (máx. 5MB)</small>
+                        </div>
+                        <button type="submit" class="btn-publicar">✅ Cadastrar Autor</button>
+                    </form>
+                    
+                    <!-- Lista de autores cadastrados -->
+                    <div class="admin-lista">
+                        <h2>👥 Autores Cadastrados</h2>
+                        <div id="autoresExistentes"></div>
+                    </div>
+                </div>
+                
+                <!-- ========================================== -->
+                <!-- ABA: MINHA CONTA (AUTOR COMUM) -->
+                <!-- ========================================== -->
+                <div class="admin-aba-conteudo" id="aba-minha-conta" style="display:none;">
+                    <h1>👤 Minha Conta</h1>
+                    <p style="color:#666;margin-bottom:1.5rem;">Gerencie seus dados pessoais e credenciais de acesso.</p>
+                    
+                    <!-- Formulário de edição do próprio perfil -->
+                    <form id="formMinhaConta" class="form-admin">
+                        <div class="form-group">
+                            <label for="minhaContaNome">👤 Nome Completo *</label>
+                            <input type="text" id="minhaContaNome" required placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="minhaContaEmail">📧 E-mail *</label>
+                            <input type="email" id="minhaContaEmail" required placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="minhaContaSenha">🔒 Nova Senha</label>
+                            <input type="password" id="minhaContaSenha" placeholder="Deixe em branco para manter a atual" minlength="4">
+                            <small>Preencha apenas se quiser alterar sua senha</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="minhaContaEspecialidade">🎯 Especialidade</label>
+                            <input type="text" id="minhaContaEspecialidade" placeholder="Sua especialidade">
+                        </div>
+                        <div class="form-group">
+                            <label for="minhaContaBio">📝 Biografia</label>
+                            <textarea id="minhaContaBio" rows="4" placeholder="Sua biografia..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="minhaContaFoto">📷 Atualizar Foto</label>
+                            <input type="file" id="minhaContaFoto" accept="image/*">
+                            <small>Deixe em branco para manter a foto atual</small>
+                        </div>
+                        <button type="submit" class="btn-publicar">💾 Salvar Alterações</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Scripts JavaScript
+        Ordem de carregamento é importante devido às dependências
+    -->
+    <script src="/js/database.js"></script> <!-- Banco de dados local (fallback) -->
+    <script src="/js/auth.js"></script>      <!-- Gerenciador de autenticação -->
+    <script src="/js/admin.js"></script>     <!-- Lógica do painel administrativo -->
+    <script src="/js/api.js"></script>        <!-- Cliente de API -->
+</body>
+</html>

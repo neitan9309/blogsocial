@@ -4,27 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Doação</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/doacao.css">
+    
+    <!-- Folhas de estilo -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/doacao.css">
 </head>
 <body>
+    <!-- ========================================== -->
+    <!-- HEADER COM NAVEGAÇÃO -->
+    <!-- ========================================== -->
     <header>
         <nav>
-            <a href="index.html" class="logo" style="text-decoration:none;">BlogSocial</a>
-            <button class="mobile-menu-btn">☰</button>
+            <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
+            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
             <ul class="nav-links">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="artigos.html">Artigos</a></li>
-                <li><a href="voluntario.html">Seja Voluntário</a></li>
-                <li><a href="doacao.html" class="active">Doação</a></li>
+                <li><a href="/">Início</a></li>
+                <li><a href="/artigos">Artigos</a></li>
+                <li><a href="/voluntario">Seja Voluntário</a></li>
+                <li><a href="/doacao" class="active">Doação</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <!-- ========================================== -->
+        <!-- PÁGINA DE DOAÇÃO -->
+        <!-- ========================================== -->
         <section class="doacao-section">
             <div class="doacao-container">
-                <!-- Header -->
+                <!-- Cabeçalho com corações animados -->
                 <div class="doacao-header">
                     <div class="doacao-coracoes-header">
                         <span class="doacao-coracao-header">💚</span>
@@ -40,6 +48,7 @@
                 <!-- Sistema de Doação PIX -->
                 <div class="doacao-pix-wrapper">
                     <div class="doacao-grid">
+                        <!-- Coluna esquerda: seleção de valores -->
                         <div class="doacao-opcoes">
                             <h2 class="doacao-opcoes-titulo">Escolha o valor</h2>
                             <div class="doacao-valores" id="doacaoValores">
@@ -50,20 +59,24 @@
                                 <button class="doacao-valor-btn" data-valor="100">R$ 100</button>
                                 <button class="doacao-valor-btn" data-valor="outro">Outro valor</button>
                             </div>
+                            <!-- Campo para valor personalizado (oculto por padrão) -->
                             <div class="doacao-outro" id="campoOutro" style="display:none;">
                                 <span class="moeda-prefixo">R$</span>
                                 <input type="number" id="valorOutro" placeholder="Digite o valor" min="1" max="9999" step="0.01">
                             </div>
                         </div>
 
+                        <!-- Coluna direita: QR Code PIX -->
                         <div class="doacao-qrcode">
+                            <!-- Placeholder antes de selecionar valor -->
                             <div class="doacao-qrcode-placeholder" id="qrcodePlaceholder">
                                 <span class="icone">📱</span>
                                 <p>Selecione um valor para<br>gerar o QR Code PIX</p>
                             </div>
+                            <!-- QR Code ativo (mostrado após seleção) -->
                             <div class="doacao-qrcode-ativo" id="qrcodeAtivo" style="display:none;">
                                 <p class="valor-selecionado" id="valorSelecionado"></p>
-                                <img id="qrcodeImagem" src="" alt="QR Code PIX">
+                                <img id="qrcodeImagem" src="" alt="QR Code PIX para doação">
                                 <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Escaneie o QR Code com seu aplicativo de banco</p>
                                 <p class="chave-pix" id="chavePix"></p>
                                 <button class="btn-copiar-pix" id="btnCopiarPix">📋 Copiar código PIX</button>
@@ -118,7 +131,7 @@
                     </div>
                 </div>
 
-                <!-- Agradecimento -->
+                <!-- Agradecimento e selos de confiança -->
                 <div class="doacao-agradecimento">
                     <div class="doacao-coracoes">
                         <span class="doacao-coracao">💚</span>
@@ -139,15 +152,18 @@
         </section>
     </main>
 
+    <!-- ========================================== -->
+    <!-- RODAPÉ -->
+    <!-- ========================================== -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Links Rápidos</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="artigos.html">Artigos</a></li>
-                    <li><a href="voluntario.html">Voluntário</a></li>
-                    <li><a href="doacao.html">Doação</a></li>
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/artigos">Artigos</a></li>
+                    <li><a href="/voluntario">Voluntário</a></li>
+                    <li><a href="/doacao">Doação</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -172,11 +188,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 BlogSocial. Todos os direitos reservados.</p>
+            <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-    <script src="js/doacao.js"></script>
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/doacao.js"></script>
 </body>
 </html>

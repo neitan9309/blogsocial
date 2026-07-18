@@ -1,5 +1,7 @@
 /* ==========================================
-   SEÇÃO DE AÇÕES - CARROSSEL
+   SEÇÃO DE AÇÕES SOCIAIS - CARROSSEL
+   Exibe as iniciativas sociais da ONG em um
+   carrossel interativo com navegação.
    ========================================== */
 
 .acoes-section {
@@ -9,7 +11,7 @@
     overflow: hidden;
 }
 
-/* Linhas decorativas de separação */
+/* Linhas decorativas que separam a seção do resto da página */
 .acoes-section::before,
 .acoes-section::after {
     content: '';
@@ -29,6 +31,7 @@
     padding: 0 var(--spacing);
 }
 
+/* Cabeçalho da seção com título centralizado */
 .acoes-header {
     text-align: center;
     margin-bottom: 3rem;
@@ -47,7 +50,7 @@
     font-size: 1.1rem;
 }
 
-/* Container principal do carrossel */
+/* Container principal do carrossel com bordas arredondadas */
 .acoes-carrossel {
     position: relative;
     overflow: hidden;
@@ -57,14 +60,14 @@
     min-height: 400px;
 }
 
-/* Track que contém todos os slides */
+/* Track que desliza horizontalmente contendo todos os slides */
 .acoes-slides {
     display: flex;
     transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     will-change: transform;
 }
 
-/* Cada slide individual */
+/* Cada slide ocupa 100% da largura do carrossel */
 .acao-slide {
     min-width: 100%;
     display: flex;
@@ -73,7 +76,7 @@
     gap: 3rem;
 }
 
-/* Container da imagem (formato retrato) */
+/* Container da imagem com proporção de retrato (3:4) */
 .acao-imagem-container {
     flex-shrink: 0;
     width: 300px;
@@ -95,7 +98,7 @@
     transform: scale(1.05);
 }
 
-/* Selo de status sobre a imagem */
+/* Selo colorido sobre a imagem indicando status da ação */
 .acao-selo {
     position: absolute;
     top: 15px;
@@ -109,17 +112,24 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Conteúdo textual do slide */
+/* Conteúdo textual do slide com animação de entrada */
 .acao-conteudo {
     flex: 1;
     animation: fadeInRight 0.6s ease-out;
 }
 
 @keyframes fadeInRight {
-    from { opacity: 0; transform: translateX(30px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
+/* Categoria estilizada como uma tag colorida */
 .acao-categoria {
     display: inline-block;
     background: var(--gradient-1);
@@ -146,7 +156,7 @@
     margin-bottom: 1.5rem;
 }
 
-/* Estatísticas do projeto */
+/* Grade de estatísticas do projeto (pessoas atendidas, etc) */
 .acao-detalhes {
     display: flex;
     gap: 2rem;
@@ -166,6 +176,7 @@
     color: var(--primary-color);
 }
 
+/* Botão de chamada para ação */
 .acao-btn {
     display: inline-block;
     padding: 0.8rem 1.5rem;
@@ -183,7 +194,7 @@
     box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
 }
 
-/* Botões de navegação lateral (anterior/próximo) */
+/* Botões de navegação lateral (setas) */
 .acoes-btn-nav {
     position: absolute;
     top: 50%;
@@ -219,7 +230,7 @@
 #acoesAnterior { left: 15px; }
 #acoesProximo { right: 15px; }
 
-/* Navegação inferior com indicadores e contador */
+/* Navegação inferior com indicadores de slide e contador */
 .acoes-navegacao {
     display: flex;
     justify-content: center;
@@ -233,6 +244,7 @@
     gap: 0.8rem;
 }
 
+/* Cada bolinha indicadora de slide */
 .acoes-indicador {
     width: 10px;
     height: 10px;
@@ -250,6 +262,7 @@
     box-shadow: 0 0 10px rgba(108, 92, 231, 0.4);
 }
 
+/* Contador numérico (ex: 1 / 4) */
 .acoes-contador {
     font-size: 0.9rem;
     color: #888;
@@ -259,7 +272,7 @@
 }
 
 /* ==========================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE DO CARROSSEL
    ========================================== */
 
 @media (max-width: 1024px) {

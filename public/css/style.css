@@ -1,9 +1,17 @@
 /* ==========================================
    ESTILOS GLOBAIS - BlogSocial
+   Define as variáveis CSS, tipografia, header,
+   footer, navegação e menu mobile do site.
    ========================================== */
 
+/* Importação das fontes do Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* 
+   Variáveis CSS globais
+   Centralizam as cores, fontes e espaçamentos do projeto
+   facilitando a manutenção e consistência visual
+*/
 :root {
     --primary-color: #6C5CE7;
     --secondary-color: #A8E6CF;
@@ -20,12 +28,14 @@
     --font-heading: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* Reset básico para garantir consistência entre navegadores */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Estilos base do body */
 body {
     font-family: var(--font-primary);
     line-height: 1.6;
@@ -36,6 +46,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Títulos usam a fonte especial Space Grotesk */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 700;
@@ -43,7 +54,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================
-   HEADER E NAVEGAÇÃO
+   HEADER E NAVEGAÇÃO PRINCIPAL
+   O header é fixo no topo com efeito de vidro
    ========================================== */
 
 header {
@@ -66,6 +78,7 @@ nav {
     margin: 0 auto;
 }
 
+/* Logo com efeito gradiente no texto */
 .logo {
     font-size: 1.7rem;
     font-weight: 800;
@@ -84,6 +97,7 @@ nav {
     opacity: 0.8;
 }
 
+/* Links de navegação em formato de pílulas */
 .nav-links {
     display: flex;
     list-style: none;
@@ -112,6 +126,7 @@ nav {
     background: rgba(108, 92, 231, 0.08);
 }
 
+/* Link ativo recebe destaque com gradiente */
 .nav-links a.active {
     background: var(--gradient-1);
     color: white;
@@ -124,6 +139,7 @@ nav {
     color: white;
 }
 
+/* Container centralizado para conteúdo */
 .container {
     max-width: var(--max-width);
     margin: 0 auto;
@@ -136,6 +152,8 @@ section {
 
 /* ==========================================
    FOOTER
+   Rodapé com links, contato, redes sociais
+   e formulário de newsletter
    ========================================== */
 
 footer {
@@ -178,6 +196,7 @@ footer {
     color: var(--secondary-color);
 }
 
+/* Ícones de redes sociais no footer */
 .footer-redes-sociais {
     display: flex;
     gap: 0.8rem;
@@ -209,7 +228,7 @@ footer {
     fill: currentColor;
 }
 
-/* Newsletter */
+/* Bloco de newsletter no footer */
 .footer-newsletter {
     background: linear-gradient(135deg, rgba(108, 92, 231, 0.2) 0%, rgba(168, 230, 207, 0.15) 100%);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -333,6 +352,7 @@ footer {
 
 /* ==========================================
    MENU MOBILE
+   Aparece apenas em telas menores que 768px
    ========================================== */
 
 .mobile-menu-btn {
@@ -350,6 +370,10 @@ footer {
 .mobile-menu-btn:hover {
     background: rgba(108, 92, 231, 0.12);
 }
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
 
 @media (max-width: 768px) {
     :root {

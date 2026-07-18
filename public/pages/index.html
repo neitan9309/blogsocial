@@ -3,97 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Social - Início</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/landing.css">
-    <link rel="stylesheet" href="css/acoes.css">
-    <link rel="stylesheet" href="css/marcas.css">
+    <title>BlogSocial - Transformando o Mundo Através do Conhecimento</title>
+    
+    <!-- 
+        Folhas de estilo carregadas em ordem de cascata:
+        1. style.css - Variáveis globais, header, footer, menu mobile
+        2. landing.css - Hero section, objetivos, artigos recentes, CTA doação, mapa
+        3. acoes.css - Carrossel de ações sociais
+        4. marcas.css - Carrossel de marcas apoiadoras
+    -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/acoes.css">
+    <link rel="stylesheet" href="/css/marcas.css">
 </head>
 <body>
-    <!-- Navegação -->
+    <!-- ========================================== -->
+    <!-- HEADER COM NAVEGAÇÃO PRINCIPAL -->
+    <!-- ========================================== -->
     <header>
         <nav>
-            <a href="index.html" class="logo" style="text-decoration:none;">BlogSocial</a>
-            <button class="mobile-menu-btn">☰</button>
+            <!-- Logo clicável que retorna à página inicial -->
+            <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
+            
+            <!-- Botão hamburguer visível apenas em mobile -->
+            <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
+            
+            <!-- Links de navegação principal -->
             <ul class="nav-links">
-                <li><a href="index.html" class="active">Início</a></li>
-                <li><a href="artigos.html">Artigos</a></li>
-                <li><a href="voluntario.html">Seja Voluntário</a></li>
-                <li><a href="doacao.html">Doação</a></li>
+                <li><a href="/" class="active">Início</a></li>
+                <li><a href="/artigos">Artigos</a></li>
+                <li><a href="/voluntario">Seja Voluntário</a></li>
+                <li><a href="/doacao">Doação</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Hero Section -->
-<!-- Hero Section -->
-<section class="hero">
-    <!-- Slider de imagens -->
-    <div class="hero-slider" id="heroSlider">
-        <div class="hero-slide ativo" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600');"></div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600');"></div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600');"></div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600');"></div>
-        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1600');"></div>
-    </div>
-    
-    <!-- Overlay fixo -->
-    <div class="hero-overlay"></div>
+        <!-- ========================================== -->
+        <!-- HERO SECTION - BANNER PRINCIPAL COM SLIDER -->
+        <!-- ========================================== -->
+        <section class="hero">
+            <!-- Slider de imagens de fundo (5 imagens que trocam automaticamente) -->
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide ativo" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1600');"></div>
+            </div>
+            
+            <!-- Overlay escuro para melhor legibilidade do texto sobre as imagens -->
+            <div class="hero-overlay"></div>
 
-    <div class="hero-content">
-        <div class="hero-text">
-            <span class="hero-badge">🌟 Faça a Diferença</span>
-            <h1>Transformando o Mundo<br>Através do <span class="highlight">Conhecimento</span></h1>
-            <p>Compartilhamos ideias que inspiram mudanças positivas e construímos pontes para um futuro mais sustentável e inclusivo.</p>
-            <div class="hero-buttons">
-    
-    <a href="voluntario.html" class="btn btn-secondary">
-        🤝 Seja Voluntário
-        <span class="btn-icon">→</span>
-    </a>
-    <a href="doacao.html" class="btn btn-primary">
-        💚 Faça uma Doação
-        <span class="btn-icon">→</span>
-    </a>
-</div>
-        </div>
-    </div>
-</section>
-
-        <!-- Objetivos Section -->
-<section class="objetivos">
-    <div class="container">
-        <div class="objetivos-titulo">
-            <h2><span class="gradiente-texto">Nossos Pilares</span></h2>
-        </div>
-        <div class="objetivos-grid">
-            <div class="objetivo-card">
-                <div class="forma-geometrica circulo">
-                    <span class="forma-icone">📚</span>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">🌟 Faça a Diferença</span>
+                    <h1>Transformando o Mundo<br>Através do <span class="highlight">Conhecimento</span></h1>
+                    <p>Compartilhamos ideias que inspiram mudanças positivas e construímos pontes para um futuro mais sustentável e inclusivo.</p>
+                    <div class="hero-buttons">
+                        <a href="/voluntario" class="btn btn-secondary">
+                            🤝 Seja Voluntário
+                            <span class="btn-icon">→</span>
+                        </a>
+                        <a href="/doacao" class="btn btn-primary">
+                            💚 Faça uma Doação
+                            <span class="btn-icon">→</span>
+                        </a>
+                    </div>
                 </div>
-                <h3>Educação</h3>
-                <p>Promover conhecimento e aprendizado contínuo para todos, democratizando o acesso à informação de qualidade.</p>
             </div>
-            <div class="objetivo-card">
-                <div class="forma-geometrica triangulo">
-                    <span class="forma-icone">🌱</span>
-                </div>
-                <h3>Sustentabilidade</h3>
-                <p>Incentivar práticas sustentáveis e conscientização ambiental através de conteúdo educativo e inspirador.</p>
-            </div>
-            <div class="objetivo-card">
-                <div class="forma-geometrica quadrado">
-                    <span class="forma-icone">🤝</span>
-                </div>
-                <h3>Comunidade</h3>
-                <p>Construir uma rede de pessoas engajadas em causar impacto positivo em suas comunidades locais.</p>
-            </div>
-        </div>
-    </div>
-</section>
+        </section>
 
         <!-- ========================================== -->
-        <!-- SEÇÃO DE NOSSAS AÇÕES (CARROSSEL) -->
+        <!-- SEÇÃO DE OBJETIVOS (PILARES) -->
+        <!-- ========================================== -->
+        <section class="objetivos">
+            <div class="container">
+                <div class="objetivos-titulo">
+                    <h2><span class="gradiente-texto">Nossos Pilares</span></h2>
+                </div>
+                <div class="objetivos-grid">
+                    <!-- Card 1: Educação -->
+                    <div class="objetivo-card">
+                        <div class="forma-geometrica circulo">
+                            <span class="forma-icone">📚</span>
+                        </div>
+                        <h3>Educação</h3>
+                        <p>Promover conhecimento e aprendizado contínuo para todos, democratizando o acesso à informação de qualidade.</p>
+                    </div>
+                    
+                    <!-- Card 2: Sustentabilidade -->
+                    <div class="objetivo-card">
+                        <div class="forma-geometrica triangulo">
+                            <span class="forma-icone">🌱</span>
+                        </div>
+                        <h3>Sustentabilidade</h3>
+                        <p>Incentivar práticas sustentáveis e conscientização ambiental através de conteúdo educativo e inspirador.</p>
+                    </div>
+                    
+                    <!-- Card 3: Comunidade -->
+                    <div class="objetivo-card">
+                        <div class="forma-geometrica quadrado">
+                            <span class="forma-icone">🤝</span>
+                        </div>
+                        <h3>Comunidade</h3>
+                        <p>Construir uma rede de pessoas engajadas em causar impacto positivo em suas comunidades locais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SEÇÃO DE AÇÕES SOCIAIS (CARROSSEL) -->
         <!-- ========================================== -->
         <section class="acoes-section">
             <div class="acoes-container">
@@ -122,7 +144,7 @@
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">📍</span><span>12 comunidades</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">📅</span><span>Desde 2020</span></div>
                                 </div>
-                                <a href="voluntario.html" class="acao-btn">Quero Participar →</a>
+                                <a href="/voluntario" class="acao-btn">Quero Participar →</a>
                             </div>
                         </div>
 
@@ -145,7 +167,7 @@
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">🏙️</span><span>8 cidades</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">🤝</span><span>2.000 voluntários</span></div>
                                 </div>
-                                <a href="voluntario.html" class="acao-btn">Quero Ajudar →</a>
+                                <a href="/voluntario" class="acao-btn">Quero Ajudar →</a>
                             </div>
                         </div>
 
@@ -160,15 +182,14 @@
                                 <h3>Saúde na Comunidade</h3>
                                 <p class="acao-descricao">
                                     Levamos atendimento médico básico, odontológico e psicológico para comunidades sem acesso
-                                    a serviços de saúde. Nossas caravanas realizam consultas gratuitas mensalmente
-                                    em bairros periféricos.
+                                    a serviços de saúde. Nossas caravanas realizam consultas gratuitas mensalmente.
                                 </p>
                                 <div class="acao-detalhes">
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">🩺</span><span>15.000 consultas</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">🚐</span><span>5 caravanas</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">👨‍⚕️</span><span>200 profissionais</span></div>
                                 </div>
-                                <a href="voluntario.html" class="acao-btn">Seja Voluntário →</a>
+                                <a href="/voluntario" class="acao-btn">Seja Voluntário →</a>
                             </div>
                         </div>
 
@@ -183,15 +204,14 @@
                                 <h3>Oficinas Profissionalizantes</h3>
                                 <p class="acao-descricao">
                                     Oferecemos cursos gratuitos de capacitação profissional em tecnologia, gastronomia,
-                                    artesanato e construção civil. Nossos alunos saem preparados para o mercado de trabalho
-                                    com certificação reconhecida.
+                                    artesanato e construção civil com certificação reconhecida.
                                 </p>
                                 <div class="acao-detalhes">
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">🎓</span><span>3.000 formados</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">📚</span><span>15 cursos</span></div>
                                     <div class="acao-detalhe-item"><span class="acao-detalhe-icone">💼</span><span>80% empregados</span></div>
                                 </div>
-                                <a href="voluntario.html" class="acao-btn">Saiba Mais →</a>
+                                <a href="/voluntario" class="acao-btn">Saiba Mais →</a>
                             </div>
                         </div>
                     </div>
@@ -207,47 +227,41 @@
             </div>
         </section>
 
-<!-- Seção de Chamada para Doação -->
-<section class="doacao-cta">
-    <!-- Partículas decorativas -->
-    <div class="doacao-particulas">
-        <div class="doacao-particula"></div>
-        <div class="doacao-particula"></div>
-        <div class="doacao-particula"></div>
-        <div class="doacao-particula"></div>
-        <div class="doacao-particula"></div>
-    </div>
-
-    <div class="doacao-cta-container">
-        <div class="doacao-cta-content">
-            <div class="doacao-cta-texto">
-                <span class="icone-titulo">💚</span>
-                <h2>Sua ajuda transforma vidas</h2>
-                <p>Com apenas R$ 2,00 você já faz a diferença na vida de milhares de pessoas. Doe agora e ajude a manter nossos projetos ativos.</p>
-                <div class="doacao-cta-stats">
-                    <div class="doacao-cta-stat">
-                        <span class="icone">🔒</span>
-                        <span class="texto"><strong>100% Seguro</strong>Doação via PIX</span>
+        <!-- ========================================== -->
+        <!-- SEÇÃO DE CHAMADA PARA DOAÇÃO (CTA) -->
+        <!-- ========================================== -->
+        <section class="doacao-cta">
+            <div class="doacao-cta-container">
+                <div class="doacao-cta-content">
+                    <div class="doacao-cta-texto">
+                        <span class="icone-titulo">💚</span>
+                        <h2>Sua ajuda transforma vidas</h2>
+                        <p>Com apenas R$ 2,00 você já faz a diferença na vida de milhares de pessoas. Doe agora e ajude a manter nossos projetos ativos.</p>
+                        <div class="doacao-cta-stats">
+                            <div class="doacao-cta-stat">
+                                <span class="icone">🔒</span>
+                                <span class="texto"><strong>100% Seguro</strong>Doação via PIX</span>
+                            </div>
+                            <div class="doacao-cta-stat">
+                                <span class="icone">⚡</span>
+                                <span class="texto"><strong>Instantâneo</strong>Confirmação na hora</span>
+                            </div>
+                            <div class="doacao-cta-stat">
+                                <span class="icone">📊</span>
+                                <span class="texto"><strong>Transparente</strong>Prestação de contas</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="doacao-cta-stat">
-                        <span class="icone">⚡</span>
-                        <span class="texto"><strong>Instantâneo</strong>Confirmação na hora</span>
-                    </div>
-                    <div class="doacao-cta-stat">
-                        <span class="icone">📊</span>
-                        <span class="texto"><strong>Transparente</strong>Prestação de contas</span>
-                    </div>
+                    <a href="/doacao" class="doacao-cta-btn">
+                        <span class="icone-btn">💚</span> Quero Doar Agora
+                        <span class="seta">→</span>
+                    </a>
                 </div>
             </div>
-            <a href="doacao.html" class="doacao-cta-btn">
-                <span class="icone-btn">💚</span> Quero Doar Agora
-                <span class="seta">→</span>
-            </a>
-        </div>
-    </div>
-</section>
+        </section>
+
         <!-- ========================================== -->
-        <!-- SEÇÃO DE ARTIGOS RECENTES -->
+        <!-- SEÇÃO DE ARTIGOS RECENTES (HOME) -->
         <!-- ========================================== -->
         <section class="artigos-recentes">
             <div class="container">
@@ -256,25 +270,28 @@
             </div>
         </section>
 
-        <!-- Seção de Mapa -->
-<section class="mapa-section">
-    <div class="mapa-container">
-        <div class="mapa-header">
-            <h2>📍 <span class="gradiente-texto">Nossas Sedes</span></h2>
-        </div>
-        <div class="mapa-wrapper">
-            <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.196484521055!2d-47.885096024741564!3d-15.793590322935502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3ae1c26d3f1b%3A0xb063a94cdc919e9c!2sRodovi%C3%A1ria%20Plano%20Piloto%20-%20Plano%20Piloto%2C%20Bras%C3%ADlia%20-%20DF!5e0!3m2!1spt-BR!2sbr!4v1783620690772!5m2!1spt-BR!2sbr" 
-                width="100%" 
-                height="400" 
-                style="border:0; display:block;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
-    </div>
-</section>
+        <!-- ========================================== -->
+        <!-- SEÇÃO DE MAPA DE LOCALIZAÇÃO -->
+        <!-- ========================================== -->
+        <section class="mapa-section">
+            <div class="mapa-container">
+                <div class="mapa-header">
+                    <h2>📍 <span class="gradiente-texto">Nossas Sedes</span></h2>
+                </div>
+                <div class="mapa-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.196484521055!2d-47.885096024741564!3d-15.793590322935502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3ae1c26d3f1b%3A0xb063a94cdc919e9c!2sRodovi%C3%A1ria%20Plano%20Piloto%20-%20Plano%20Piloto%2C%20Bras%C3%ADlia%20-%20DF!5e0!3m2!1spt-BR!2sbr!4v1783620690772!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; display:block;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização da sede do BlogSocial">
+                    </iframe>
+                </div>
+            </div>
+        </section>
 
         <!-- ========================================== -->
         <!-- SEÇÃO DE MARCAS APOIADORAS -->
@@ -287,7 +304,7 @@
 
                 <div class="marcas-carrossel-wrapper">
                     <div class="marcas-track" id="marcasTrack">
-                        <!-- Marcas (conjunto 1) -->
+                        <!-- Conjunto 1 de marcas -->
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
@@ -296,7 +313,8 @@
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#2D3436"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Spotify</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#E4405F"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Instagram</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#FF0000"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">YouTube</text></svg></div>
-                        <!-- Marcas (conjunto 2 - duplicado para scroll infinito) -->
+                        
+                        <!-- Conjunto 2 (duplicado para scroll infinito contínuo) -->
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#4285F4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Google</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#0078D4"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Microsoft</text></svg></div>
                         <div class="marca-item"><svg class="marca-logo" viewBox="0 0 100 40"><rect width="100" height="40" rx="8" fill="#1DA1F2"/><text x="50" y="26" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Arial">Twitter</text></svg></div>
@@ -311,15 +329,18 @@
         </section>
     </main>
 
-    <!-- Rodapé -->
+    <!-- ========================================== -->
+    <!-- RODAPÉ COM LINKS, CONTATO E NEWSLETTER -->
+    <!-- ========================================== -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Links Rápidos</h3>
                 <ul class="footer-links">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="artigos.html">Artigos</a></li>
-                    <li><a href="voluntario.html">Voluntário</a></li>
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/artigos">Artigos</a></li>
+                    <li><a href="/voluntario">Voluntário</a></li>
+                    <li><a href="/doacao">Doação</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -335,67 +356,53 @@
                 </div>
             </div>
             <div class="footer-section footer-newsletter">
-    <span class="footer-newsletter-icon">📧</span>
-    <h3>Fique por dentro!</h3>
-    <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
-    <form class="newsletter-form">
-        <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
-        <button type="submit">Inscrever</button>
-    </form>
-</div>
+                <span class="footer-newsletter-icon">📧</span>
+                <h3>Fique por dentro!</h3>
+                <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required maxlength="100">
+                    <button type="submit">Inscrever</button>
+                </form>
+            </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="js/database.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/acoes.js"></script>
+    <!-- Scripts JavaScript - Carregados em ordem de dependência -->
+    <script src="/js/database.js"></script>  <!-- Banco de dados local (fallback) -->
+    <script src="/js/main.js"></script>       <!-- Utilitários gerais (menu mobile, newsletter) -->
+    <script src="/js/acoes.js"></script>      <!-- Carrossel de ações sociais -->
+    <script src="/js/api.js"></script>         <!-- Cliente de API -->
+    <script src="/js/hero-slider.js"></script> <!-- Slider de imagens da hero -->
+    
+    <!-- Script inline para carregar artigos recentes dinamicamente -->
     <script>
-        // Gera o HTML de um card de artigo
-        function criarCardArtigo(artigo) {
-            return '<article class="artigo-card" onclick="window.location.href=\'artigo.html?id=' + artigo.id + '\'">' +
-                '<div class="artigo-imagem">' +
-                    '<img src="' + artigo.imagem + '" alt="' + artigo.titulo + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x200?text=Sem+imagem\'">' +
-                '</div>' +
-                '<div class="artigo-info">' +
-                    '<h3>' + artigo.titulo + '</h3>' +
-                    '<div class="palavras-chave">' +
-                        artigo.palavrasChave.map(function(k) { return '<span class="keyword-tag">' + k + '</span>'; }).join('') +
-                    '</div>' +
-                    '<div class="artigo-meta">' +
-                        '<span>' + new Date(artigo.dataPublicacao + 'T12:00:00').toLocaleDateString('pt-BR') + '</span>' +
-                        '<span>' + artigo.autor + '</span>' +
-                    '</div>' +
-                '</div>' +
-            '</article>';
-        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var container = document.getElementById('artigosRecentes');
+            if (!container) return;
+            
+            container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando artigos...</p>';
 
-    document.addEventListener('DOMContentLoaded', function() {
-    var container = document.getElementById('artigosRecentes');
-    if (!container) return;
-    container.innerHTML = '<p style="text-align:center;padding:2rem;">⏳ Carregando...</p>';
-
-    fetch('/api/artigos')
-        .then(function(r) { return r.json(); })
-        .then(function(artigos) {
-            if (!Array.isArray(artigos) || artigos.length === 0) {
-                container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo ainda.</p>';
-                return;
-            }
-            var recentes = artigos.slice(0, 3);
-            container.innerHTML = recentes.map(function(a) {
-                return BlogUtils.criarCardArtigo(a);
-            }).join('');
-        })
-        .catch(function() {
-            container.innerHTML = '<p style="text-align:center;padding:2rem;">Erro ao carregar.</p>';
+            // Busca artigos da API e exibe os 3 mais recentes
+            fetch('/api/artigos')
+                .then(function(r) { return r.json(); })
+                .then(function(artigos) {
+                    if (!Array.isArray(artigos) || artigos.length === 0) {
+                        container.innerHTML = '<p style="text-align:center;padding:2rem;">Nenhum artigo publicado ainda.</p>';
+                        return;
+                    }
+                    // Exibe apenas os 3 primeiros (mais recentes)
+                    var recentes = artigos.slice(0, 3);
+                    container.innerHTML = recentes.map(function(a) {
+                        return BlogUtils.criarCardArtigo(a);
+                    }).join('');
+                })
+                .catch(function() {
+                    container.innerHTML = '<p style="text-align:center;padding:2rem;">❌ Erro ao carregar artigos.</p>';
+                });
         });
-});
     </script>
-    <script src="js/api.js"></script>
-    <script src="js/hero-slider.js"></script>
 </body>
 </html>
