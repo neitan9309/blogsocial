@@ -149,6 +149,7 @@
 
     .marcas-track { gap: 2.5rem; animation: scrollMarcas 20s linear infinite; }
     .marca-logo { height: 30px; }
+    .marcas-header h2 { font-size: 1.3rem; }
 
 @media (max-width: 480px) {
     .marcas-track { gap: 2rem; animation: scrollMarcas 15s linear infinite; }
