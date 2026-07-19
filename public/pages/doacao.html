@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Faça uma Doação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://api.qrserver.com">
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/css/doacao.css" as="style">
+    <link rel="preload" href="/js/main.js" as="script">
+    <link rel="preload" href="/js/doacao.js" as="script">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/doacao.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/doacao.css">
     <meta name="description" content="Faça uma doação via PIX para o BlogSocial e ajude a manter nossos projetos sociais ativos. Doação 100% segura, instantânea e transparente. Contribua a partir de R$ 2,00.">
     <meta name="keywords" content="doação, PIX, doar, contribuição, projeto social, ONG, BlogSocial, ajuda, solidariedade">
     <meta name="robots" content="index, follow">
@@ -22,17 +34,14 @@
     <meta name="twitter:title" content="BlogSocial - Faça uma Doação">
     <meta name="twitter:description" content="Doe via PIX a partir de R$ 2,00 e ajude a transformar vidas. Doação 100% segura.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&h=630&fit=crop">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2D3436">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/doacao.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="preconnect" href="https://api.qrserver.com">
-    <script src="/js/main.js" defer></script>
-    <script src="/js/doacao.js" defer></script>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236C5CE7'/><text x='50' y='70' text-anchor='middle' font-size='60'>💚</text></svg>">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
@@ -46,21 +55,16 @@
         </nav>
     </header>
 
-    <main>
+<main id="main-content" tabindex="-1">
         <section class="doacao-section" aria-labelledby="doacaoTitulo">
             <div class="doacao-container">
                 <div class="doacao-header">
                     <div class="doacao-coracoes-header" aria-hidden="true">
-                        <span class="doacao-coracao-header">💚</span>
-                        <span class="doacao-coracao-header">💜</span>
-                        <span class="doacao-coracao-header">💚</span>
-                        <span class="doacao-coracao-header">💜</span>
-                        <span class="doacao-coracao-header">💚</span>
+                        <span class="doacao-coracao-header">💚</span><span class="doacao-coracao-header">💜</span><span class="doacao-coracao-header">💚</span><span class="doacao-coracao-header">💜</span><span class="doacao-coracao-header">💚</span>
                     </div>
                     <h1 id="doacaoTitulo"><span class="gradiente-verde">Faça uma Doação</span></h1>
                     <p>Sua contribuição ajuda a manter nossos projetos sociais ativos. Escolha um valor e faça a diferença na vida de milhares de pessoas.</p>
                 </div>
-
                 <div class="doacao-pix-wrapper">
                     <div class="doacao-grid">
                         <div class="doacao-opcoes">
@@ -78,7 +82,6 @@
                                 <input type="number" id="valorOutro" placeholder="Digite o valor" min="1" max="9999" step="0.01" aria-label="Valor personalizado da doação">
                             </div>
                         </div>
-
                         <div class="doacao-qrcode">
                             <div class="doacao-qrcode-placeholder" id="qrcodePlaceholder">
                                 <span class="icone" aria-hidden="true">📱</span>
@@ -94,58 +97,20 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="doacao-impacto-frases">
-                    <div class="impacto-frase">
-                        <span class="icone" aria-hidden="true">💚</span>
-                        <p>Com apenas</p>
-                        <span class="valor">R$ 2,00</span>
-                        <p>você ajuda a comprar material escolar para uma criança</p>
-                    </div>
-                    <div class="impacto-frase">
-                        <span class="icone" aria-hidden="true">🌱</span>
-                        <p>Com apenas</p>
-                        <span class="valor">R$ 10,00</span>
-                        <p>plantamos 5 árvores nativas em áreas urbanas</p>
-                    </div>
-                    <div class="impacto-frase">
-                        <span class="icone" aria-hidden="true">🍽️</span>
-                        <p>Com apenas</p>
-                        <span class="valor">R$ 50,00</span>
-                        <p>fornecemos alimentação para uma família por uma semana</p>
-                    </div>
+                    <div class="impacto-frase"><span class="icone" aria-hidden="true">💚</span><p>Com apenas</p><span class="valor">R$ 2,00</span><p>você ajuda a comprar material escolar para uma criança</p></div>
+                    <div class="impacto-frase"><span class="icone" aria-hidden="true">🌱</span><p>Com apenas</p><span class="valor">R$ 10,00</span><p>plantamos 5 árvores nativas em áreas urbanas</p></div>
+                    <div class="impacto-frase"><span class="icone" aria-hidden="true">🍽️</span><p>Com apenas</p><span class="valor">R$ 50,00</span><p>fornecemos alimentação para uma família por uma semana</p></div>
                 </div>
-
                 <div class="doacao-impacto">
-                    <div class="impacto-card">
-                        <span class="icone" aria-hidden="true">👥</span>
-                        <span class="numero">+5.000</span>
-                        <span class="label">Pessoas impactadas</span>
-                    </div>
-                    <div class="impacto-card">
-                        <span class="icone" aria-hidden="true">🏠</span>
-                        <span class="numero">12</span>
-                        <span class="label">Comunidades atendidas</span>
-                    </div>
-                    <div class="impacto-card">
-                        <span class="icone" aria-hidden="true">📚</span>
-                        <span class="numero">+3.000</span>
-                        <span class="label">Alunos formados</span>
-                    </div>
-                    <div class="impacto-card">
-                        <span class="icone" aria-hidden="true">🌳</span>
-                        <span class="numero">+50.000</span>
-                        <span class="label">Árvores plantadas</span>
-                    </div>
+                    <div class="impacto-card"><span class="icone" aria-hidden="true">👥</span><span class="numero">+5.000</span><span class="label">Pessoas impactadas</span></div>
+                    <div class="impacto-card"><span class="icone" aria-hidden="true">🏠</span><span class="numero">12</span><span class="label">Comunidades atendidas</span></div>
+                    <div class="impacto-card"><span class="icone" aria-hidden="true">📚</span><span class="numero">+3.000</span><span class="label">Alunos formados</span></div>
+                    <div class="impacto-card"><span class="icone" aria-hidden="true">🌳</span><span class="numero">+50.000</span><span class="label">Árvores plantadas</span></div>
                 </div>
-
                 <div class="doacao-agradecimento">
                     <div class="doacao-coracoes" aria-hidden="true">
-                        <span class="doacao-coracao">💚</span>
-                        <span class="doacao-coracao">💜</span>
-                        <span class="doacao-coracao">💚</span>
-                        <span class="doacao-coracao">💜</span>
-                        <span class="doacao-coracao">💚</span>
+                        <span class="doacao-coracao">💚</span><span class="doacao-coracao">💜</span><span class="doacao-coracao">💚</span><span class="doacao-coracao">💜</span><span class="doacao-coracao">💚</span>
                     </div>
                     <h3>🙏 <span class="gradiente-verde">Obrigado por apoiar nossa causa!</span></h3>
                     <p>Toda doação é bem-vinda e faz a diferença. Juntos, podemos transformar vidas.</p>

@@ -11,22 +11,14 @@ const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const bcrypt = require('bcryptjs');
 
-// ==========================================
-// CONFIGURAÇÃO INICIAL DO SERVIDOR
-// ==========================================
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-
-// Define o diretório público como a pasta 'public' que contém todos os arquivos estáticos
-const PUBLIC_DIR = path.join(__dirname, 'public');
 
 // ==========================================
 // CONFIGURAÇÕES DE SEGURANÇA
 // ==========================================
 
-// Helmet protege a aplicação de vulnerabilidades web comuns configurando headers HTTP
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -44,16 +36,14 @@ app.use(helmet({
     crossOriginEmbedderPolicy: false,
 }));
 
-// CORS permite requisições de origens específicas
 app.use(cors({
     origin: ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5500', 'http://127.0.0.1:5500'],
     credentials: true,
 }));
 
-// Rate limiting protege contra ataques de força bruta limitando requisições por IP
 app.use(rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutos
-    max: 200, // máximo de 200 requisições por janela
+    windowMs: 15 * 60 * 1000,
+    max: 200,
     message: { erro: 'Muitas requisições. Tente novamente mais tarde.' },
 }));
 
@@ -61,7 +51,6 @@ app.use(rateLimit({
 // CONFIGURAÇÃO DE SESSÃO
 // ==========================================
 
-// Sessões são armazenadas em banco SQLite para persistência
 app.use(session({
     store: new SQLiteStore({
         db: 'sessions.db',
@@ -82,35 +71,26 @@ app.use(session({
 // MIDDLEWARES DE PARSING
 // ==========================================
 
-// Permite parsing de JSON e dados de formulário com limite de tamanho
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
-// Servir arquivos estáticos da pasta public
-app.use(express.static(PUBLIC_DIR));
-
 // ==========================================
-// CONFIGURAÇÃO DO BANCO DE DADOS SQLITE
+// BANCO DE DADOS
 // ==========================================
 
 const db = new sqlite3.Database('./blogsocial.db');
-
-// Otimizações para melhor performance do SQLite
-db.run('PRAGMA journal_mode=WAL'); // Write-Ahead Logging para melhor concorrência
-db.run('PRAGMA foreign_keys=ON'); // Habilita chaves estrangeiras para integridade referencial
+db.run('PRAGMA journal_mode=WAL');
+db.run('PRAGMA foreign_keys=ON');
 
 // ==========================================
-// CONFIGURAÇÃO DE UPLOAD DE ARQUIVOS
+// UPLOAD DE ARQUIVOS
 // ==========================================
 
-const uploadsDir = path.join(PUBLIC_DIR, 'uploads');
-
-// Cria diretório de uploads se não existir
+const uploadsDir = path.join(__dirname, 'public', 'uploads');
 if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { mode: 0o755 });
 }
 
-// Configura armazenamento com nomes aleatórios para evitar conflitos
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, uploadsDir),
     filename: (req, file, cb) => {
@@ -119,19 +99,13 @@ const storage = multer.diskStorage({
     }
 });
 
-// Configura middleware de upload com validações de segurança
 const upload = multer({
     storage,
-    limits: {
-        fileSize: 5 * 1024 * 1024, // Máximo 5MB
-        files: 1 // Apenas 1 arquivo por requisição
-    },
+    limits: { fileSize: 5 * 1024 * 1024, files: 1 },
     fileFilter: (req, file, cb) => {
-        // Apenas formatos de imagem permitidos
         const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
         const fileExtension = path.extname(file.originalname).toLowerCase();
-        const isAllowed = allowedExtensions.includes(fileExtension);
-        cb(null, isAllowed);
+        cb(null, allowedExtensions.includes(fileExtension));
     }
 });
 
@@ -139,40 +113,24 @@ const upload = multer({
 // FUNÇÕES AUXILIARES
 // ==========================================
 
-/**
- * Valida se um ID é um número inteiro positivo válido
- * @param {string|number} id - O ID a ser validado
- * @returns {boolean} Verdadeiro se o ID for válido
- */
 function validarId(id) {
     const numero = parseInt(id);
     return !isNaN(numero) && numero > 0 && numero < 999999;
 }
 
-/**
- * Verifica se o usuário está autenticado na sessão atual
- * @param {object} req - Objeto de requisição Express
- * @returns {boolean} Verdadeiro se o usuário estiver logado
- */
 function estaLogado(req) {
     return !!(req.session && req.session.usuario);
 }
 
-/**
- * Verifica se o usuário logado é um administrador master
- * @param {object} req - Objeto de requisição Express
- * @returns {boolean} Verdadeiro se for admin master
- */
 function ehAdminMaster(req) {
     return !!(req.session && req.session.usuario && req.session.usuario.isMasterAdmin);
 }
 
 // ==========================================
-// CRIAÇÃO DAS TABELAS DO BANCO DE DADOS
+// CRIAÇÃO DAS TABELAS
 // ==========================================
 
 db.serialize(() => {
-    // Tabela de autores (usuários do sistema)
     db.run(`CREATE TABLE IF NOT EXISTS autores (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
@@ -187,7 +145,6 @@ db.serialize(() => {
         ultimo_login TEXT
     )`);
 
-    // Tabela de artigos do blog
     db.run(`CREATE TABLE IF NOT EXISTS artigos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         titulo TEXT NOT NULL,
@@ -198,13 +155,11 @@ db.serialize(() => {
         FOREIGN KEY (autor_id) REFERENCES autores(id) ON DELETE CASCADE
     )`);
 
-    // Tabela de palavras-chave (normalizada para evitar duplicação)
     db.run(`CREATE TABLE IF NOT EXISTS palavras_chave (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         palavra TEXT NOT NULL UNIQUE
     )`);
 
-    // Tabela de relacionamento muitos-para-muitos entre artigos e palavras-chave
     db.run(`CREATE TABLE IF NOT EXISTS artigo_palavras (
         artigo_id INTEGER NOT NULL,
         palavra_id INTEGER NOT NULL,
@@ -213,7 +168,6 @@ db.serialize(() => {
         FOREIGN KEY (palavra_id) REFERENCES palavras_chave(id) ON DELETE CASCADE
     )`);
 
-    // Tabela de cadastro de voluntários
     db.run(`CREATE TABLE IF NOT EXISTS voluntarios (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
@@ -225,7 +179,6 @@ db.serialize(() => {
         status TEXT DEFAULT 'novo'
     )`);
 
-    // Tabela de inscritos na newsletter
     db.run(`CREATE TABLE IF NOT EXISTS newsletter (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         email TEXT NOT NULL UNIQUE,
@@ -235,79 +188,151 @@ db.serialize(() => {
 });
 
 // ==========================================
+// ⚠️ ROTAS DE PÁGINAS HTML (ANTES DOS ESTÁTICOS)
+// O servidor apenas serve as páginas.
+// O redirecionamento é gerenciado pelo JavaScript
+// no frontend, evitando loops de redirect HTTP.
+// ==========================================
+
+// Rota raiz - sempre acessível
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'pages', 'index.html'));
+});
+
+// Páginas públicas - sempre acessíveis
+const paginasPublicas = ['artigos', 'artigo', 'doacao', 'voluntario'];
+
+paginasPublicas.forEach(page => {
+    app.get(`/${page}`, (req, res) => {
+        res.sendFile(path.join(__dirname, 'public', 'pages', `${page}.html`));
+    });
+});
+
+// ⚠️ CORRIGIDO: Página de login - sempre servida.
+// O JavaScript no frontend decide se redireciona para /admin
+app.get('/login', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'pages', 'login.html'));
+});
+
+// ⚠️ CORRIGIDO: Página admin - sempre servida.
+// O JavaScript no frontend decide se redireciona para /login
+app.get('/admin', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'pages', 'admin.html'));
+});
+
+// ==========================================
+// ARQUIVOS ESTÁTICOS (DEPOIS DAS ROTAS)
+// ==========================================
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ==========================================
 // ROTAS PÚBLICAS - AUTENTICAÇÃO
 // ==========================================
 
 /**
- * Realiza o login do usuário
- * Verifica credenciais e cria sessão se forem válidas
+ * Login: autentica o usuário e cria a sessão
+ * Atualiza ultimo_login e regenera o ID da sessão
  */
 app.post('/api/login', (req, res) => {
     const { email, senha } = req.body;
 
-    // Validação básica dos campos
     if (!email || !senha) {
         return res.status(400).json({ erro: 'E-mail e senha são obrigatórios.' });
     }
 
-    // Busca o autor pelo email e verifica se está ativo
     db.get('SELECT * FROM autores WHERE email = ? AND ativo = 1', [email], (err, autor) => {
-        if (err || !autor) {
+        if (err) {
+            console.error('Erro ao buscar autor:', err);
+            return res.status(500).json({ erro: 'Erro interno do servidor.' });
+        }
+        
+        if (!autor) {
             return res.status(401).json({ erro: 'Credenciais inválidas.' });
         }
 
-        // Compara a senha fornecida com o hash armazenado
         if (!bcrypt.compareSync(senha, autor.senha)) {
             return res.status(401).json({ erro: 'Credenciais inválidas.' });
         }
 
-        // Cria a sessão do usuário com informações essenciais
-        req.session.usuario = {
-            id: autor.id,
-            nome: autor.nome,
-            email: autor.email,
-            isMasterAdmin: autor.is_master_admin === 1
-        };
+        // Atualiza o campo ultimo_login
+        const agora = new Date().toISOString();
+        db.run('UPDATE autores SET ultimo_login = ? WHERE id = ?', [agora, autor.id], (updateErr) => {
+            if (updateErr) {
+                console.error('Erro ao atualizar ultimo_login:', updateErr);
+            }
+            console.log(`✅ Login: ${autor.nome} (${autor.email}) - ${agora}`);
+        });
 
-        // Retorna dados do usuário (sem a senha)
-        res.json({
-            id: autor.id,
-            nome: autor.nome,
-            email: autor.email,
-            foto: autor.foto,
-            isMasterAdmin: autor.is_master_admin === 1
+        // Regenera o ID da sessão (previne session fixation)
+        req.session.regenerate((regenerateErr) => {
+            if (regenerateErr) {
+                console.error('Erro ao regenerar sessão:', regenerateErr);
+                return res.status(500).json({ erro: 'Erro ao criar sessão.' });
+            }
+            
+            // Cria a sessão do usuário
+            req.session.usuario = {
+                id: autor.id,
+                nome: autor.nome,
+                email: autor.email,
+                isMasterAdmin: autor.is_master_admin === 1
+            };
+
+            // Salva a sessão antes de responder
+            req.session.save((saveErr) => {
+                if (saveErr) {
+                    console.error('Erro ao salvar sessão:', saveErr);
+                    return res.status(500).json({ erro: 'Erro ao criar sessão.' });
+                }
+                
+                res.json({
+                    id: autor.id,
+                    nome: autor.nome,
+                    email: autor.email,
+                    foto: autor.foto,
+                    isMasterAdmin: autor.is_master_admin === 1,
+                    ultimoLogin: agora
+                });
+            });
         });
     });
 });
 
 /**
- * Realiza o logout do usuário, destruindo sua sessão
+ * Logout: destrói a sessão e limpa o cookie
  */
 app.post('/api/logout', (req, res) => {
-    req.session.destroy();
-    res.clearCookie('connect.sid');
-    res.json({ ok: true });
+    req.session.destroy((err) => {
+        if (err) {
+            console.error('Erro ao destruir sessão:', err);
+        }
+        res.clearCookie('connect.sid');
+        res.json({ ok: true });
+    });
 });
 
 /**
  * Verifica o status da sessão atual
- * Útil para o frontend validar se o usuário ainda está logado
  */
 app.get('/api/sessao', (req, res) => {
-    res.json({
-        autenticado: estaLogado(req),
-        usuario: req.session?.usuario || null
-    });
+    if (estaLogado(req)) {
+        res.json({
+            autenticado: true,
+            usuario: req.session.usuario
+        });
+    } else {
+        res.json({
+            autenticado: false,
+            usuario: null
+        });
+    }
 });
 
 // ==========================================
 // ROTAS PÚBLICAS - ARTIGOS
 // ==========================================
 
-/**
- * Lista todos os artigos publicados com informações do autor
- * Inclui palavras-chave de cada artigo
- */
 app.get('/api/artigos', (req, res) => {
     const query = `
         SELECT 
@@ -330,7 +355,6 @@ app.get('/api/artigos', (req, res) => {
             return res.json([]);
         }
 
-        // Para cada artigo, busca suas palavras-chave
         const resultados = [];
         let processados = 0;
 
@@ -366,9 +390,6 @@ app.get('/api/artigos', (req, res) => {
     });
 });
 
-/**
- * Retorna um artigo específico pelo ID com dados do autor e palavras-chave
- */
 app.get('/api/artigos/:id', (req, res) => {
     if (!validarId(req.params.id)) {
         return res.status(400).json({ erro: 'ID inválido.' });
@@ -388,7 +409,6 @@ app.get('/api/artigos/:id', (req, res) => {
             return res.status(404).json({ erro: 'Artigo não encontrado.' });
         }
 
-        // Busca as palavras-chave associadas ao artigo
         db.all(
             `SELECT pc.palavra 
              FROM artigo_palavras ap 
@@ -418,9 +438,6 @@ app.get('/api/artigos/:id', (req, res) => {
 // ROTAS PÚBLICAS - VOLUNTÁRIOS E NEWSLETTER
 // ==========================================
 
-/**
- * Cadastra um novo voluntário no sistema
- */
 app.post('/api/voluntarios', (req, res) => {
     const { nome, email, telefone, telefoneFormatado, tipoTelefone } = req.body;
 
@@ -441,10 +458,6 @@ app.post('/api/voluntarios', (req, res) => {
     );
 });
 
-/**
- * Inscreve um email na newsletter
- * Usa INSERT OR IGNORE para evitar duplicatas
- */
 app.post('/api/newsletter', (req, res) => {
     const { email } = req.body;
 
@@ -464,16 +477,13 @@ app.post('/api/newsletter', (req, res) => {
 // ROTAS PROTEGIDAS - PERFIL DO USUÁRIO
 // ==========================================
 
-/**
- * Retorna os dados do perfil do usuário logado
- */
 app.get('/api/meu-perfil', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login para acessar esta funcionalidade.' });
     }
 
     db.get(
-        'SELECT id, nome, email, foto, bio, especialidade FROM autores WHERE id = ?',
+        'SELECT id, nome, email, foto, bio, especialidade, ultimo_login FROM autores WHERE id = ?',
         [req.session.usuario.id],
         (err, row) => {
             if (err || !row) {
@@ -484,10 +494,6 @@ app.get('/api/meu-perfil', (req, res) => {
     );
 });
 
-/**
- * Atualiza os dados do perfil do usuário logado
- * Permite upload de foto de perfil
- */
 app.put('/api/meu-perfil', upload.single('fotoFile'), (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login para acessar esta funcionalidade.' });
@@ -497,7 +503,6 @@ app.put('/api/meu-perfil', upload.single('fotoFile'), (req, res) => {
     const updates = [];
     const params = [];
 
-    // Constrói dinamicamente a query de update com apenas os campos fornecidos
     if (nome) { updates.push('nome = ?'); params.push(nome); }
     if (email) { updates.push('email = ?'); params.push(email); }
     if (senha) { updates.push('senha = ?'); params.push(bcrypt.hashSync(senha, 10)); }
@@ -527,10 +532,6 @@ app.put('/api/meu-perfil', upload.single('fotoFile'), (req, res) => {
 // ROTAS PROTEGIDAS - GERENCIAMENTO DE ARTIGOS
 // ==========================================
 
-/**
- * Cria um novo artigo
- * Requer autenticação e aceita upload de imagem
- */
 app.post('/api/artigos', upload.single('imagemFile'), (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login para publicar artigos.' });
@@ -543,7 +544,6 @@ app.post('/api/artigos', upload.single('imagemFile'), (req, res) => {
         return res.status(400).json({ erro: 'Título e conteúdo são obrigatórios.' });
     }
 
-    // Define a imagem: upload > URL fornecida > placeholder padrão
     const imagem = req.file
         ? '/uploads/' + req.file.filename
         : (req.body.imagemUrl || 'https://via.placeholder.com/800x400');
@@ -559,7 +559,6 @@ app.post('/api/artigos', upload.single('imagemFile'), (req, res) => {
 
             const artigoId = this.lastID;
 
-            // Processa e salva as palavras-chave se fornecidas
             if (palavrasChave) {
                 let palavras = [];
                 try {
@@ -586,10 +585,6 @@ app.post('/api/artigos', upload.single('imagemFile'), (req, res) => {
     );
 });
 
-/**
- * Atualiza um artigo existente
- * Apenas o autor do artigo ou admin master podem editar
- */
 app.put('/api/artigos/:id', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login para editar artigos.' });
@@ -599,7 +594,6 @@ app.put('/api/artigos/:id', (req, res) => {
         return res.status(400).json({ erro: 'ID inválido.' });
     }
 
-    // Verifica se o usuário tem permissão para editar este artigo
     db.get('SELECT autor_id FROM artigos WHERE id = ?', [req.params.id], (err, artigo) => {
         if (err || !artigo) {
             return res.status(404).json({ erro: 'Artigo não encontrado.' });
@@ -619,11 +613,8 @@ app.put('/api/artigos/:id', (req, res) => {
                     return res.status(500).json({ erro: 'Erro ao atualizar artigo.' });
                 }
 
-                // Atualiza palavras-chave se fornecidas
                 if (palavrasChave && Array.isArray(palavrasChave) && palavrasChave.length > 0) {
-                    // Remove associações antigas
                     db.run('DELETE FROM artigo_palavras WHERE artigo_id = ?', [req.params.id], () => {
-                        // Insere novas associações
                         palavrasChave.forEach(p => {
                             if (p && p.trim()) {
                                 db.run('INSERT OR IGNORE INTO palavras_chave (palavra) VALUES (?)', [p.trim()], function() {
@@ -644,10 +635,6 @@ app.put('/api/artigos/:id', (req, res) => {
     });
 });
 
-/**
- * Remove um artigo
- * Apenas o autor do artigo ou admin master podem excluir
- */
 app.delete('/api/artigos/:id', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login para excluir artigos.' });
@@ -679,9 +666,6 @@ app.delete('/api/artigos/:id', (req, res) => {
 // ROTAS PROTEGIDAS - ADMIN MASTER (AUTORES)
 // ==========================================
 
-/**
- * Lista todos os autores (apenas admin master)
- */
 app.get('/api/autores', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login.' });
@@ -692,7 +676,7 @@ app.get('/api/autores', (req, res) => {
     }
 
     db.all(
-        'SELECT id, nome, email, foto, bio, especialidade, is_master_admin, ativo FROM autores ORDER BY nome',
+        'SELECT id, nome, email, foto, bio, especialidade, is_master_admin, ativo, ultimo_login FROM autores ORDER BY nome',
         (err, rows) => {
             if (err) {
                 return res.status(500).json({ erro: 'Erro ao buscar autores.' });
@@ -702,9 +686,6 @@ app.get('/api/autores', (req, res) => {
     );
 });
 
-/**
- * Retorna dados de um autor específico (apenas admin master)
- */
 app.get('/api/autores/:id', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login.' });
@@ -722,10 +703,6 @@ app.get('/api/autores/:id', (req, res) => {
     });
 });
 
-/**
- * Cadastra um novo autor (apenas admin master)
- * A senha é automaticamente hashada com bcrypt
- */
 app.post('/api/autores', upload.single('fotoFile'), (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login.' });
@@ -763,10 +740,6 @@ app.post('/api/autores', upload.single('fotoFile'), (req, res) => {
     );
 });
 
-/**
- * Atualiza dados de um autor (apenas admin master)
- * Não permite alterar o admin master
- */
 app.put('/api/autores/:id', upload.single('fotoFile'), (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login.' });
@@ -793,7 +766,6 @@ app.put('/api/autores/:id', upload.single('fotoFile'), (req, res) => {
 
     params.push(req.params.id);
 
-    // Não permite alterar o admin master
     db.run(
         `UPDATE autores SET ${updates.join(', ')} WHERE id = ? AND is_master_admin = 0`,
         params,
@@ -806,10 +778,6 @@ app.put('/api/autores/:id', upload.single('fotoFile'), (req, res) => {
     );
 });
 
-/**
- * Remove um autor (apenas admin master)
- * Não permite remover o admin master
- */
 app.delete('/api/autores/:id', (req, res) => {
     if (!estaLogado(req)) {
         return res.status(401).json({ erro: 'Faça login.' });
@@ -819,7 +787,6 @@ app.delete('/api/autores/:id', (req, res) => {
         return res.status(403).json({ erro: 'Apenas o administrador master pode remover autores.' });
     }
 
-    // Protege o admin master de ser removido
     db.run(
         'DELETE FROM autores WHERE id = ? AND is_master_admin = 0',
         [req.params.id],
@@ -830,24 +797,6 @@ app.delete('/api/autores/:id', (req, res) => {
             res.json({ ok: true, mensagem: 'Autor removido com sucesso!' });
         }
     );
-});
-
-// ==========================================
-// REDIRECIONAMENTO DE PÁGINAS HTML
-// ==========================================
-
-// Redireciona requisições para páginas HTML dentro da pasta pages
-const pages = ['admin', 'artigo', 'artigos', 'doacao', 'index', 'login', 'voluntario'];
-
-pages.forEach(page => {
-    app.get(`/${page}`, (req, res) => {
-        res.sendFile(path.join(PUBLIC_DIR, 'pages', `${page}.html`));
-    });
-});
-
-// Redireciona raiz para a página inicial
-app.get('/', (req, res) => {
-    res.sendFile(path.join(PUBLIC_DIR, 'pages', 'index.html'));
 });
 
 // ==========================================
@@ -865,5 +814,7 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log('🚀 Servidor BlogSocial iniciado!');
     console.log(`📡 Acesse: http://localhost:${PORT}`);
-    console.log(`📁 Arquivos estáticos: ${PUBLIC_DIR}`);
+    console.log(`📁 Arquivos estáticos: ${path.join(__dirname, 'public')}`);
+    console.log(`💾 Banco de dados: ${path.join(__dirname, 'blogsocial.db')}`);
+    console.log(`🔐 Sessões: ${path.join(__dirname, 'sessions.db')}`);
 });

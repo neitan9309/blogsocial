@@ -3,7 +3,7 @@
    Hero section, objetivos, artigos recentes,
    chamada para doação e mapa de localização.
    
-   ⚠️ ATUALIZADO (2026-07-18):
+   ⚠️ ATUALIZADO (2026-07-19):
    - Criada classe global .secao-descricao para
      padronizar todas as descrições de seções
    - Removidas regras redundantes de parágrafos
@@ -12,23 +12,6 @@
 
 /* Importação das fontes usadas na landing page */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-/* ==========================================
-   CLASSE GLOBAL PARA DESCRIÇÕES DE SEÇÕES
-   
-   Uso: <p class="secao-descricao">Texto aqui</p>
-   
-   Centraliza e limita a largura do texto descritivo
-   de todas as seções da landing page. Uma única
-   alteração aqui afeta todas as seções.
-   ========================================== */
-.secao-descricao {
-    text-align: center;
-    color: #888;
-    font-size: 1.1rem;
-    max-width: 600px;
-    margin: 0 auto 3rem;
-}
 
 /* ==========================================
    CORREÇÃO DE EMOJIS EM TÍTULOS COM GRADIENTE
@@ -47,6 +30,7 @@ h3 .emoji {
 /* ==========================================
    TÍTULOS PADRONIZADOS COM GRADIENTE
    ========================================== */
+
 .gradiente-texto {
     background: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
     -webkit-background-clip: text;
@@ -75,6 +59,7 @@ h2 .gradiente-texto::after {
    Seção principal com imagens em slide e
    chamada para ação em destaque.
    ========================================== */
+
 .hero {
     background-size: cover;
     background-position: center;
@@ -87,6 +72,7 @@ h2 .gradiente-texto::after {
     overflow: hidden;
 }
 
+/* Overlay escuro sobre as imagens para melhor legibilidade do texto */
 .hero-overlay {
     position: absolute;
     top: 0;
@@ -98,6 +84,7 @@ h2 .gradiente-texto::after {
     pointer-events: none;
 }
 
+/* Container do slider de imagens de fundo */
 .hero-slider {
     position: absolute;
     top: 0;
@@ -107,6 +94,7 @@ h2 .gradiente-texto::after {
     z-index: 0;
 }
 
+/* Cada slide ocupa toda a área com transição suave */
 .hero-slide {
     position: absolute;
     top: 0;
@@ -130,6 +118,7 @@ h2 .gradiente-texto::after {
     100% { transform: scale(1.15); }
 }
 
+/* Gradiente lateral para destacar o texto */
 .hero::before {
     content: '';
     position: absolute;
@@ -142,6 +131,7 @@ h2 .gradiente-texto::after {
     z-index: 2;
 }
 
+/* Transição suave para a próxima seção */
 .hero::after {
     content: '';
     position: absolute;
@@ -153,6 +143,7 @@ h2 .gradiente-texto::after {
     z-index: 3;
 }
 
+/* Conteúdo textual alinhado à direita */
 .hero-content {
     max-width: var(--max-width);
     margin: 0 auto;
@@ -172,10 +163,17 @@ h2 .gradiente-texto::after {
 }
 
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+/* Badge decorativa acima do título */
 .hero-badge {
     display: inline-block;
     background: rgba(255, 255, 255, 0.15);
@@ -203,6 +201,7 @@ h2 .gradiente-texto::after {
     animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
+/* Destaque colorido no título */
 .hero-text h1 .highlight {
     background: linear-gradient(135deg, #A8E6CF 0%, #6C5CE7 100%);
     -webkit-background-clip: text;
@@ -220,6 +219,7 @@ h2 .gradiente-texto::after {
     animation: fadeInUp 0.8s ease-out 0.6s both;
 }
 
+/* Botões de ação da hero */
 .hero-buttons {
     display: flex;
     gap: 1rem;
@@ -227,6 +227,7 @@ h2 .gradiente-texto::after {
     animation: fadeInUp 0.8s ease-out 0.8s both;
 }
 
+/* Estilos base dos botões */
 .btn {
     padding: 0.9rem 1.8rem;
     border: none;
@@ -246,6 +247,7 @@ h2 .gradiente-texto::after {
     white-space: nowrap;
 }
 
+/* Efeito de ondulação no hover */
 .btn::before {
     content: '';
     position: absolute;
@@ -259,9 +261,17 @@ h2 .gradiente-texto::after {
     transition: width 0.6s, height 0.6s;
 }
 
-.btn:hover::before { width: 300px; height: 300px; }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); }
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
 
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Botão primário com gradiente */
 .btn-primary {
     background: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
     color: white;
@@ -270,8 +280,11 @@ h2 .gradiente-texto::after {
     font-size: 1rem;
 }
 
-.btn-primary:hover { box-shadow: 0 12px 30px rgba(108, 92, 231, 0.6); }
+.btn-primary:hover {
+    box-shadow: 0 12px 30px rgba(108, 92, 231, 0.6);
+}
 
+/* Botão secundário com efeito de vidro */
 .btn-secondary {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
@@ -284,14 +297,21 @@ h2 .gradiente-texto::after {
     border-color: rgba(255, 255, 255, 0.5);
 }
 
-.btn .btn-icon { font-size: 1.1rem; transition: transform 0.3s; }
-.btn:hover .btn-icon { transform: translateX(3px); }
+.btn .btn-icon {
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+}
+
+.btn:hover .btn-icon {
+    transform: translateX(3px);
+}
 
 /* ==========================================
    SEÇÃO DE OBJETIVOS (NOSSOS PILARES)
    Cards com formas geométricas decorativas.
    ⚠️ A descrição usa a classe global .secao-descricao
    ========================================== */
+
 .objetivos {
     padding: 4rem 0 5rem;
     background: white;
@@ -346,6 +366,7 @@ h2 .gradiente-texto::after {
     border: 1px solid #f0f0f0;
 }
 
+/* Barra superior que aparece no hover */
 .objetivo-card::before {
     content: '';
     position: absolute;
@@ -401,6 +422,7 @@ h2 .gradiente-texto::after {
     font-size: 0.95rem;
 }
 
+/* Formas geométricas decorativas nos cards */
 .forma-geometrica {
     width: 55px;
     height: 55px;
@@ -409,7 +431,9 @@ h2 .gradiente-texto::after {
     position: relative;
 }
 
-.objetivo-card:hover .forma-geometrica { transform: scale(1.15) rotate(8deg); }
+.objetivo-card:hover .forma-geometrica {
+    transform: scale(1.15) rotate(8deg);
+}
 
 .circulo {
     background: var(--gradient-1);
@@ -434,7 +458,9 @@ h2 .gradiente-texto::after {
     box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
 }
 
-.objetivo-card:hover .quadrado { transform: rotate(50deg) scale(1.15); }
+.objetivo-card:hover .quadrado {
+    transform: rotate(50deg) scale(1.15);
+}
 
 .forma-icone {
     position: absolute;
@@ -457,12 +483,14 @@ h2 .gradiente-texto::after {
    SEÇÃO DE ARTIGOS RECENTES NA HOME
    ⚠️ A descrição usa a classe global .secao-descricao
    ========================================== */
+
 .artigos-recentes {
     padding: 5rem 0;
     background: var(--light-color);
     position: relative;
 }
 
+/* Linhas decorativas de separação da seção */
 .artigos-recentes::before,
 .artigos-recentes::after {
     content: '';
@@ -476,8 +504,11 @@ h2 .gradiente-texto::after {
 .artigos-recentes::before { top: 0; }
 .artigos-recentes::after { bottom: 0; }
 
-.artigos-recentes .container { padding: 0 var(--spacing); }
+.artigos-recentes .container { 
+    padding: 0 var(--spacing); 
+}
 
+/* Título centralizado da seção */
 .artigos-recentes h2 {
     text-align: center;
     margin-bottom: 1rem;
@@ -487,12 +518,14 @@ h2 .gradiente-texto::after {
     font-weight: 700;
 }
 
+/* Grid de cards de artigos (3 colunas em desktop) */
 .artigos-recentes .artigos-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
 }
 
+/* Cards reutilizam os mesmos estilos da página de artigos */
 .artigos-recentes .artigo-card {
     background: white;
     border-radius: var(--border-radius);
@@ -532,9 +565,13 @@ h2 .gradiente-texto::after {
     transition: transform 0.5s ease;
 }
 
-.artigos-recentes .artigo-card:hover .artigo-imagem img { transform: scale(1.1); }
+.artigos-recentes .artigo-card:hover .artigo-imagem img {
+    transform: scale(1.1);
+}
 
-.artigos-recentes .artigo-info { padding: 1.5rem; }
+.artigos-recentes .artigo-info { 
+    padding: 1.5rem; 
+}
 
 .artigos-recentes .artigo-info h3 {
     margin-bottom: 0.8rem;
@@ -546,7 +583,9 @@ h2 .gradiente-texto::after {
     transition: color 0.3s ease;
 }
 
-.artigos-recentes .artigo-card:hover .artigo-info h3 { color: var(--primary-color); }
+.artigos-recentes .artigo-card:hover .artigo-info h3 {
+    color: var(--primary-color);
+}
 
 .artigos-recentes .palavras-chave {
     display: flex;
@@ -585,6 +624,7 @@ h2 .gradiente-texto::after {
    CHAMADA PARA DOAÇÃO (CTA)
    Banner colorido incentivando doações
    ========================================== */
+
 .doacao-cta {
     padding: 5rem 0;
     background: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
@@ -592,6 +632,7 @@ h2 .gradiente-texto::after {
     overflow: hidden;
 }
 
+/* Bolhas decorativas animadas */
 .doacao-cta::before {
     content: '';
     position: absolute;
@@ -672,6 +713,7 @@ h2 .gradiente-texto::after {
     margin-bottom: 1.5rem;
 }
 
+/* Estatísticas em cards transparentes */
 .doacao-cta-stats {
     display: flex;
     gap: 2rem;
@@ -696,12 +738,25 @@ h2 .gradiente-texto::after {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.doacao-cta-stat .icone { font-size: 1.6rem; transition: transform 0.3s ease; }
+.doacao-cta-stat .icone {
+    font-size: 1.6rem;
+    transition: transform 0.3s ease;
+}
+
 .doacao-cta-stat:hover .icone { transform: scale(1.3); }
 
-.doacao-cta-stat .texto { font-size: 0.9rem; opacity: 0.9; }
-.doacao-cta-stat .texto strong { display: block; font-size: 1.1rem; font-weight: 700; }
+.doacao-cta-stat .texto {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
 
+.doacao-cta-stat .texto strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Botão principal de doação */
 .doacao-cta-btn {
     flex-shrink: 0;
     display: inline-flex;
@@ -737,8 +792,16 @@ h2 .gradiente-texto::after {
     z-index: -1;
 }
 
-.doacao-cta-btn:hover::before { width: 500px; height: 500px; }
-.doacao-cta-btn:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+.doacao-cta-btn:hover::before {
+    width: 500px;
+    height: 500px;
+}
+
+.doacao-cta-btn:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
 .doacao-cta-btn:active { transform: translateY(-2px); }
 
 .doacao-cta-btn .icone-btn {
@@ -746,13 +809,18 @@ h2 .gradiente-texto::after {
     animation: heartBeat 2s ease-in-out infinite;
 }
 
-.doacao-cta-btn .seta { font-size: 1.3rem; transition: transform 0.3s; }
+.doacao-cta-btn .seta {
+    font-size: 1.3rem;
+    transition: transform 0.3s;
+}
+
 .doacao-cta-btn:hover .seta { transform: translateX(8px); }
 
 /* ==========================================
    SEÇÃO DE MAPA (NOSSAS SEDES)
    ⚠️ A descrição usa a classe global .secao-descricao
    ========================================== */
+
 .mapa-section {
     padding: 5rem 0;
     background: white;
@@ -805,8 +873,43 @@ h2 .gradiente-texto::after {
 }
 
 /* ==========================================
+   BOTÃO "VER TODOS OS ARTIGOS"
+   Exibido abaixo do grid de artigos recentes
+   na página inicial.
+   ========================================== */
+
+.btn-ver-todos-artigos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 2rem;
+    background: white;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-primary);
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.1);
+}
+
+.btn-ver-todos-artigos:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.25);
+}
+
+.btn-ver-todos-artigos:active {
+    transform: translateY(-1px);
+}
+
+/* ==========================================
    RESPONSIVIDADE DA LANDING PAGE
    ========================================== */
+
 @media (max-width: 1024px) {
     .artigos-recentes .artigos-grid { grid-template-columns: repeat(2, 1fr); }
     .hero-text h1 { font-size: 2.8rem; }
@@ -814,19 +917,23 @@ h2 .gradiente-texto::after {
 }
 
 @media (max-width: 768px) {
-    .secao-descricao {
-        font-size: 1rem;
-        margin-bottom: 2rem;
-        padding: 0 1rem;
-    }
-
     .hero {
         height: 100vh;
         min-height: 500px;
     }
 
-    .hero-content { justify-content: center; padding: 0 1.5rem; }
-    .hero-text { text-align: center; max-width: 100%; padding-right: 0; padding: 0 0.5rem; }
+    .hero-content {
+        justify-content: center;
+        padding: 0 1.5rem;
+    }
+
+    .hero-text {
+        text-align: center;
+        max-width: 100%;
+        padding-right: 0;
+        padding: 0 0.5rem;
+    }
+
     .hero-text h1 { font-size: 2.2rem; }
     .hero-text p { font-size: 1rem; padding: 0 0.5rem; }
 
@@ -862,7 +969,12 @@ h2 .gradiente-texto::after {
     .objetivo-card { padding: 2rem 1.5rem; }
     .doacao-cta { padding: 3rem 0; }
 
-    .doacao-cta-content { flex-direction: column; text-align: center; gap: 2rem; }
+    .doacao-cta-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+
     .doacao-cta-texto h2 { font-size: 2rem; }
     .doacao-cta-stats { justify-content: center; }
     .doacao-cta-btn { padding: 1rem 2rem; font-size: 1.05rem; }
@@ -872,7 +984,11 @@ h2 .gradiente-texto::after {
 }
 
 @media (max-width: 480px) {
-    .hero { height: 100vh; min-height: 450px; }
+    .hero {
+        height: 100vh;
+        min-height: 450px;
+    }
+
     .hero-text h1 { font-size: 1.8rem; }
     .hero-badge { font-size: 0.75rem; padding: 0.4rem 1rem; }
     .hero-text p { font-size: 0.9rem; padding: 0; }
@@ -880,6 +996,11 @@ h2 .gradiente-texto::after {
     .btn-secondary { max-width: 240px; padding: 0.7rem 1.5rem; font-size: 0.85rem; }
     .doacao-cta-texto h2 { font-size: 1.6rem; }
 
-    .doacao-cta-stats { flex-direction: column; align-items: center; gap: 0.8rem; }
+    .doacao-cta-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
     .mapa-wrapper iframe { height: 250px; }
 }

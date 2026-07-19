@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Artigo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://ui-avatars.com">
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/css/artigos.css" as="style">
+    <link rel="preload" href="/js/main.js" as="script">
+    <link rel="preload" href="/js/api.js" as="script">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/main.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/artigos.css">
     <meta name="description" content="Leia este artigo completo no BlogSocial. Conteúdo de qualidade sobre sustentabilidade, educação, tecnologia e impacto social.">
     <meta name="keywords" content="artigo, blog, BlogSocial, sustentabilidade, educação, impacto social">
     <meta name="robots" content="index, follow">
@@ -22,17 +34,14 @@
     <meta name="twitter:title" content="BlogSocial - Artigo">
     <meta name="twitter:description" content="Leia este artigo completo no BlogSocial.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2D3436">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/artigos.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="preconnect" href="https://ui-avatars.com">
-    <script src="/js/api.js" defer></script>
-    <script src="/js/main.js" defer></script>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236C5CE7'/><text x='50' y='70' text-anchor='middle' font-size='60'>💚</text></svg>">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
@@ -46,8 +55,7 @@
         </nav>
     </header>
 
-    <main>
-        <article class="artigo-individual" id="artigoContainer" aria-live="polite">
+<main id="main-content" tabindex="-1">        <article class="artigo-individual" id="artigoContainer" aria-live="polite">
             <div class="container" style="text-align:center;padding:4rem;">
                 <p>⏳ Carregando artigo...</p>
             </div>
@@ -96,101 +104,34 @@
             var urlParams = new URLSearchParams(window.location.search);
             var artigoId = urlParams.get('id');
             var container = document.getElementById('artigoContainer');
-
             if (!artigoId) {
                 container.innerHTML = '<div class="container artigo-nao-encontrado"><h2>Nenhum artigo especificado</h2><p>Selecione um artigo da nossa lista de artigos.</p><a href="/artigos" class="btn-voltar">← Ver Artigos</a></div>';
                 return;
             }
-
             fetch('/api/artigos/' + artigoId)
-                .then(function(resposta) { return resposta.json(); })
+                .then(function(r) { return r.json(); })
                 .then(function(artigo) {
                     if (!artigo || artigo.erro) {
                         container.innerHTML = '<div class="container artigo-nao-encontrado"><h2>Artigo não encontrado</h2><p>O artigo que você procura não existe ou foi removido.</p><a href="/artigos" class="btn-voltar">← Voltar para Artigos</a></div>';
                         return;
                     }
-
                     document.title = artigo.titulo + ' - BlogSocial';
-                    
                     var textoPuro = (artigo.conteudo || '').replace(/<[^>]*>/g, '').substring(0, 160);
-                    var metaDescription = document.querySelector('meta[name="description"]');
-                    if (metaDescription) metaDescription.setAttribute('content', textoPuro);
-                    
-                    var canonical = document.querySelector('link[rel="canonical"]');
-                    if (canonical) canonical.setAttribute('href', 'https://blogsocial.com.br/artigo?id=' + artigoId);
-                    
-                    var ogTitle = document.querySelector('meta[property="og:title"]');
-                    var ogDescription = document.querySelector('meta[property="og:description"]');
-                    var ogImage = document.querySelector('meta[property="og:image"]');
-                    var ogUrl = document.querySelector('meta[property="og:url"]');
-                    if (ogTitle) ogTitle.setAttribute('content', artigo.titulo + ' - BlogSocial');
-                    if (ogDescription) ogDescription.setAttribute('content', textoPuro);
-                    if (ogImage) ogImage.setAttribute('content', artigo.imagem || 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop');
-                    if (ogUrl) ogUrl.setAttribute('content', 'https://blogsocial.com.br/artigo?id=' + artigoId);
-                    
-                    var twitterTitle = document.querySelector('meta[name="twitter:title"]');
-                    var twitterDescription = document.querySelector('meta[name="twitter:description"]');
-                    var twitterImage = document.querySelector('meta[name="twitter:image"]');
-                    if (twitterTitle) twitterTitle.setAttribute('content', artigo.titulo + ' - BlogSocial');
-                    if (twitterDescription) twitterDescription.setAttribute('content', textoPuro);
-                    if (twitterImage) twitterImage.setAttribute('content', artigo.imagem || 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop');
-
+                    var metaDesc = document.querySelector('meta[name="description"]');
+                    if (metaDesc) metaDesc.setAttribute('content', textoPuro);
                     var autorNome = artigo.autor_nome || artigo.autor || 'Autor';
-                    var autorFoto = artigo.autor_foto || artigo.autorFoto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(autorNome) + '&size=150&background=6C5CE7&color=fff&bold=true';
-                    var autorBio = artigo.autor_bio || artigo.autorBio || autorNome + ' é colaborador(a) do BlogSocial.';
-                    var autorEspecialidade = artigo.autor_especialidade || artigo.autorEspecialidade || 'Colaborador BlogSocial';
+                    var autorFoto = artigo.autor_foto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(autorNome) + '&size=150&background=6C5CE7&color=fff&bold=true';
+                    var autorBio = artigo.autor_bio || autorNome + ' é colaborador(a) do BlogSocial.';
+                    var autorEsp = artigo.autor_especialidade || 'Colaborador BlogSocial';
                     var dataPub = artigo.dataPublicacao || artigo.data_publicacao || '';
                     var dataFormatada = new Date(dataPub + 'T12:00:00').toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' });
-                    var palavras = artigo.palavrasChave || artigo.palavras || [];
+                    var palavras = artigo.palavrasChave || [];
                     if (typeof palavras === 'string') palavras = palavras.split(',');
-                    var totalPalavras = textoPuro.split(' ').filter(function(p) { return p.length > 1; }).length;
-                    var tempoLeitura = Math.max(1, Math.ceil(totalPalavras / 200));
-
-                    container.innerHTML = '<div class="container">' +
-                        '<header class="artigo-cabecalho">' +
-                            '<h1>' + artigo.titulo + '</h1>' +
-                            '<div class="artigo-detalhes">' +
-                                '<span><span class="emoji">👤</span> Por <strong>' + autorNome + '</strong></span>' +
-                                '<span><span class="emoji">📅</span> ' + dataFormatada + '</span>' +
-                            '</div>' +
-                            '<div class="palavras-chave">' + palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + '</div>' +
-                        '</header>' +
-                        '<div class="artigo-imagem-destaque">' +
-                            '<img src="' + (artigo.imagem || 'https://via.placeholder.com/800x400') + '" alt="' + artigo.titulo + '" onerror="this.src=\'https://via.placeholder.com/800x400?text=Imagem+não+disponível\'">' +
-                        '</div>' +
-                        '<div class="artigo-texto">' + (artigo.conteudo || '') +
-                            '<div class="artigo-autor-secao">' +
-                                '<div class="autor-card">' +
-                                    '<div class="autor-foto-wrapper">' +
-                                        '<img src="' + autorFoto + '" alt="' + autorNome + '" class="autor-foto" onerror="this.src=\'https://ui-avatars.com/api/?name=' + encodeURIComponent(autorNome) + '&size=150&background=6C5CE7&color=fff&bold=true\'">' +
-                                        '<div class="autor-status"></div>' +
-                                    '</div>' +
-                                    '<div class="autor-info">' +
-                                        '<h3 class="autor-nome">' + autorNome + '</h3>' +
-                                        '<span class="autor-especialidade">' + autorEspecialidade + '</span>' +
-                                        '<p class="autor-bio">' + autorBio + '</p>' +
-                                        '<div class="autor-redes">' +
-                                            '<a href="#" class="autor-rede-link" title="Twitter" aria-label="Twitter do autor">𝕏</a>' +
-                                            '<a href="#" class="autor-rede-link" title="LinkedIn" aria-label="LinkedIn do autor">in</a>' +
-                                            '<a href="#" class="autor-rede-link" title="Website" aria-label="Website do autor">🌐</a>' +
-                                        '</div>' +
-                                    '</div>' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="artigo-metadados-secundarios">' +
-                                '<div class="metadados-linha">' +
-                                    '<div class="metadado-secundario"><span class="metadado-secundario-icone">📅</span><div><span class="metadado-secundario-label">Publicado em</span><span class="metadado-secundario-valor">' + dataFormatada + '</span></div></div>' +
-                                    '<div class="metadado-secundario"><span class="metadado-secundario-icone">🕐</span><div><span class="metadado-secundario-label">Tempo de leitura</span><span class="metadado-secundario-valor">' + tempoLeitura + ' min</span></div></div>' +
-                                '</div>' +
-                                '<div class="palavras-chave metadados-chave"><span class="metadado-secundario-icone">🏷️</span>' + palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + '</div>' +
-                            '</div>' +
-                        '</div>' +
-                        '<a href="/artigos" class="btn-voltar">← Voltar para Artigos</a>' +
-                    '</div>';
+                    var tempoLeitura = Math.max(1, Math.ceil(textoPuro.split(' ').filter(function(p) { return p.length > 1; }).length / 200));
+                    container.innerHTML = '<div class="container"><header class="artigo-cabecalho"><h1>' + artigo.titulo + '</h1><div class="artigo-detalhes"><span><span class="emoji">👤</span> Por <strong>' + autorNome + '</strong></span><span><span class="emoji">📅</span> ' + dataFormatada + '</span></div><div class="palavras-chave">' + palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + '</div></header><div class="artigo-imagem-destaque"><img src="' + (artigo.imagem || 'https://via.placeholder.com/800x400') + '" alt="' + artigo.titulo + '" onerror="this.src=\'https://via.placeholder.com/800x400?text=Imagem+não+disponível\'"></div><div class="artigo-texto">' + (artigo.conteudo || '') + '<div class="artigo-autor-secao"><div class="autor-card"><div class="autor-foto-wrapper"><img src="' + autorFoto + '" alt="' + autorNome + '" class="autor-foto" onerror="this.src=\'https://ui-avatars.com/api/?name=' + encodeURIComponent(autorNome) + '&size=150&background=6C5CE7&color=fff&bold=true\'"><div class="autor-status"></div></div><div class="autor-info"><h3 class="autor-nome">' + autorNome + '</h3><span class="autor-especialidade">' + autorEsp + '</span><p class="autor-bio">' + autorBio + '</p><div class="autor-redes"><a href="#" class="autor-rede-link" title="Twitter" aria-label="Twitter do autor">𝕏</a><a href="#" class="autor-rede-link" title="LinkedIn" aria-label="LinkedIn do autor">in</a><a href="#" class="autor-rede-link" title="Website" aria-label="Website do autor">🌐</a></div></div></div></div><div class="artigo-metadados-secundarios"><div class="metadados-linha"><div class="metadado-secundario"><span class="metadado-secundario-icone">📅</span><div><span class="metadado-secundario-label">Publicado em</span><span class="metadado-secundario-valor">' + dataFormatada + '</span></div></div><div class="metadado-secundario"><span class="metadado-secundario-icone">🕐</span><div><span class="metadado-secundario-label">Tempo de leitura</span><span class="metadado-secundario-valor">' + tempoLeitura + ' min</span></div></div></div><div class="palavras-chave metadados-chave"><span class="metadado-secundario-icone">🏷️</span>' + palavras.map(function(k) { return '<span class="keyword-tag">' + (typeof k === 'string' ? k.trim() : '') + '</span>'; }).join('') + '</div></div></div><a href="/artigos" class="btn-voltar">← Voltar para Artigos</a></div>';
                 })
-                .catch(function(erro) {
-                    console.error('❌ Erro ao carregar artigo:', erro);
-                    container.innerHTML = '<div class="container artigo-nao-encontrado"><h2>Erro ao carregar</h2><p>Não foi possível carregar o artigo. Verifique se o servidor está rodando.</p><a href="/artigos" class="btn-voltar">← Voltar para Artigos</a></div>';
+                .catch(function() {
+                    container.innerHTML = '<div class="container artigo-nao-encontrado"><h2>Erro ao carregar</h2><p>Não foi possível carregar o artigo.</p><a href="/artigos" class="btn-voltar">← Voltar para Artigos</a></div>';
                 });
         });
     </script>

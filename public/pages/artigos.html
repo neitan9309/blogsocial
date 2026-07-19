@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Todos os Artigos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/css/artigos.css" as="style">
+    <link rel="preload" href="/js/main.js" as="script">
+    <link rel="preload" href="/js/artigos.js" as="script">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/artigos.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/artigos.css">
     <meta name="description" content="Confira todos os artigos do BlogSocial sobre sustentabilidade, educação, tecnologia, impacto social e muito mais. Conteúdo de qualidade para transformar o mundo.">
     <meta name="keywords" content="artigos, blog, sustentabilidade, educação, tecnologia, impacto social, voluntariado, ONG">
     <meta name="robots" content="index, follow">
@@ -22,16 +33,14 @@
     <meta name="twitter:title" content="BlogSocial - Todos os Artigos">
     <meta name="twitter:description" content="Confira todos os artigos do BlogSocial sobre sustentabilidade, educação, tecnologia e impacto social.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&h=630&fit=crop">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2D3436">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/artigos.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://images.unsplash.com">
-    <script src="/js/main.js" defer></script>
-    <script src="/js/artigos.js" defer></script>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236C5CE7'/><text x='50' y='70' text-anchor='middle' font-size='60'>💚</text></svg>">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
@@ -45,7 +54,7 @@
         </nav>
     </header>
 
-    <main>
+<main id="main-content" tabindex="-1">
         <section class="artigos-page">
             <div class="container">
                 <div class="artigos-header">

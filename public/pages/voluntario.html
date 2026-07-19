@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlogSocial - Seja Voluntário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/css/voluntario.css" as="style">
+    <link rel="preload" href="/js/main.js" as="script">
+    <link rel="preload" href="/js/voluntario.js" as="script">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/voluntario.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/voluntario.css">
     <meta name="description" content="Junte-se ao BlogSocial como voluntário e faça a diferença na sua comunidade. Cadastre-se gratuitamente e participe de projetos sociais transformadores.">
     <meta name="keywords" content="voluntário, voluntariado, cadastro, projeto social, ONG, BlogSocial, comunidade, ajuda">
     <meta name="robots" content="index, follow">
@@ -22,16 +33,14 @@
     <meta name="twitter:title" content="BlogSocial - Seja Voluntário">
     <meta name="twitter:description" content="Cadastre-se como voluntário e faça a diferença na sua comunidade!">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&h=630&fit=crop">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2D3436">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/landing.css">
-    <link rel="stylesheet" href="/css/voluntario.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/js/main.js" defer></script>
-    <script src="/js/voluntario.js" defer></script>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236C5CE7'/><text x='50' y='70' text-anchor='middle' font-size='60'>💚</text></svg>">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <header>
         <nav>
             <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
@@ -45,47 +54,91 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="voluntario-section" aria-labelledby="voluntarioTitulo">
             <div class="container">
-                <div class="voluntario-beneficios">
-                    <div class="beneficio-card">
-                        <span class="icone" aria-hidden="true">🤝</span>
-                        <h4>Faça Conexões</h4>
-                        <p>Conheça pessoas engajadas e amplie sua rede de contatos com propósito social</p>
-                    </div>
-                    <div class="beneficio-card">
-                        <span class="icone" aria-hidden="true">📜</span>
-                        <h4>Certificado</h4>
-                        <p>Receba horas complementares e certificado de participação em projetos sociais</p>
-                    </div>
-                    <div class="beneficio-card">
-                        <span class="icone" aria-hidden="true">💡</span>
-                        <h4>Aprendizado</h4>
-                        <p>Desenvolva novas habilidades e cresça profissionalmente enquanto ajuda o próximo</p>
-                    </div>
-                </div>
+                <!-- 
+                    Layout lado a lado (desktop) / empilhado (mobile)
+                    - Coluna esquerda: Formulário de cadastro (maior)
+                    - Coluna direita: Cards de benefícios (mesma altura)
+                -->
+                <div class="voluntario-layout">
+                    
+                    <!-- ========================================== -->
+                    <!-- COLUNA ESQUERDA: Formulário de Cadastro -->
+                    <!-- ========================================== -->
+                    <div class="voluntario-card">
+                        <h1 id="voluntarioTitulo">🌟 <span class="gradiente-texto">Junte-se a Nós!</span></h1>
+                        <p>Faça a diferença na sua comunidade. Preencha o formulário abaixo e entraremos em contato com você.</p>
 
-                <div class="voluntario-card">
-                    <h1 id="voluntarioTitulo">🌟 <span class="gradiente-texto">Junte-se a Nós!</span></h1>
-                    <p>Faça a diferença na sua comunidade. Preencha o formulário abaixo e entraremos em contato com você.</p>
+                        <form id="formVoluntario" class="form-voluntario" novalidate>
+                            <!-- Campo: Nome Completo -->
+                            <div class="form-group">
+                                <label for="nome">👤 Nome Completo</label>
+                                <input type="text" id="nome" name="nome" required 
+                                       placeholder="Digite seu nome completo" 
+                                       autocomplete="name" minlength="3" maxlength="100"
+                                       aria-required="true">
+                            </div>
 
-                    <form id="formVoluntario" class="form-voluntario" novalidate>
-                        <div class="form-group">
-                            <label for="nome">👤 Nome Completo</label>
-                            <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo" autocomplete="name" minlength="3" maxlength="100" aria-required="true">
+                            <!-- Campo: E-mail -->
+                            <div class="form-group">
+                                <label for="email">📧 E-mail</label>
+                                <input type="email" id="email" name="email" required 
+                                       placeholder="seu@email.com" 
+                                       autocomplete="email" maxlength="100"
+                                       aria-required="true">
+                            </div>
+
+                            <!-- Campo: Telefone com validação brasileira -->
+                            <div class="form-group">
+                                <label for="telefone">📱 Telefone (com DDD)</label>
+                                <input type="tel" id="telefone" name="telefone" required 
+                                       placeholder="Digite apenas números (11 987654321)" 
+                                       autocomplete="tel" inputmode="numeric" maxlength="15"
+                                       aria-required="true" aria-describedby="feedbackTelefone">
+                                <div class="feedback-telefone" id="feedbackTelefone" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Botão de envio -->
+                            <button type="submit" class="btn-voluntario" id="btnSubmit">
+                                ✨ Quero Ser Voluntário
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- COLUNA DIREITA: Cards de Benefícios -->
+                    <!-- ========================================== -->
+                    <div class="voluntario-beneficios">
+                        <!-- Benefício 1: Conexões -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">🤝</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Faça Conexões</h4>
+                                <p>Conheça pessoas engajadas e amplie sua rede de contatos com propósito social</p>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="email">📧 E-mail</label>
-                            <input type="email" id="email" name="email" required placeholder="seu@email.com" autocomplete="email" maxlength="100" aria-required="true">
+
+                        <!-- Benefício 2: Certificado -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">📜</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Certificado</h4>
+                                <p>Receba horas complementares e certificado de participação em projetos sociais</p>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="telefone">📱 Telefone (com DDD)</label>
-                            <input type="tel" id="telefone" name="telefone" required placeholder="Digite apenas números (11 987654321)" autocomplete="tel" inputmode="numeric" maxlength="15" aria-required="true" aria-describedby="feedbackTelefone">
-                            <div class="feedback-telefone" id="feedbackTelefone" aria-live="polite"></div>
+
+                        <!-- Benefício 3: Aprendizado -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">💡</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Aprendizado</h4>
+                                <p>Desenvolva novas habilidades e cresça profissionalmente enquanto ajuda o próximo</p>
+                            </div>
                         </div>
-                        <button type="submit" class="btn-voluntario" id="btnSubmit">✨ Quero Ser Voluntário</button>
-                    </form>
+                    </div>
+
                 </div>
             </div>
         </section>

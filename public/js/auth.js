@@ -8,23 +8,35 @@
  * - Exibição de informações do usuário logado
  * - Logout com limpeza de sessão
  * 
- * Utiliza sessionStorage para manter o estado da autenticação
- * e se comunica com a API para validação de credenciais.
+ * ⚠️ CORRIGIDO (2026-07-19):
+ * - sessionStorage substituído por localStorage para
+ *   compartilhar autenticação entre todas as abas
+ * - window.location.replace em vez de href
+ * - Verificação de sessão no init() e na API
  */
+
 var AuthManager = function() {
     this.init();
 };
 
 /**
  * Inicializa o gerenciador de autenticação
- * Configura o formulário de login se estiver na página de login
- * e verifica autenticação se estiver em página protegida
+ * ⚠️ CORRIGIDO: Se já estiver logado (localStorage),
+ * redireciona para /admin. Usa localStorage para
+ * compartilhar estado entre abas.
  */
 AuthManager.prototype.init = function() {
     var self = this;
     var loginForm = document.getElementById('loginForm');
     
-    // Se existe formulário de login, configura o evento de submit
+    // ⚠️ CORRIGIDO: Verifica localStorage (compartilhado entre abas)
+    // Se já estiver autenticado e está na página de login,
+    // redireciona para /admin imediatamente.
+    if (loginForm && localStorage.getItem('adminAutenticado')) {
+        window.location.replace('/admin');
+        return;
+    }
+    
     if (loginForm) {
         loginForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -32,18 +44,15 @@ AuthManager.prototype.init = function() {
         });
     }
     
-    // Se está em uma página que requer autenticação, verifica
     if (this.isPaginaProtegida()) {
         this.verificarAutenticacao();
     }
     
-    // Exibe informações do usuário no header (se aplicável)
     this.exibirInfoUsuario();
 };
 
 /**
  * Verifica se a página atual requer autenticação
- * @returns {boolean} True se for uma página protegida
  */
 AuthManager.prototype.isPaginaProtegida = function() {
     return window.location.pathname.indexOf('/admin') !== -1;
@@ -51,39 +60,26 @@ AuthManager.prototype.isPaginaProtegida = function() {
 
 /**
  * Processa o formulário de login
- * Envia credenciais para a API e gerencia a resposta
+ * ⚠️ CORRIGIDO: Usa localStorage e window.location.replace
  */
 AuthManager.prototype.realizarLogin = function() {
     var email = document.getElementById('email').value.trim();
     var senha = document.getElementById('senha').value;
     var mensagemErro = document.getElementById('mensagemErro');
     
-    // Validação básica dos campos
     if (!email || !senha) {
-        if (mensagemErro) {
-            mensagemErro.textContent = 'Preencha todos os campos.';
-            mensagemErro.style.display = 'block';
-        }
+        if (mensagemErro) { mensagemErro.textContent = 'Preencha todos os campos.'; mensagemErro.style.display = 'block'; }
         return;
     }
     
-    // Proteção contra entradas muito longas
     if (email.length > 100 || senha.length > 50) {
-        if (mensagemErro) {
-            mensagemErro.textContent = 'Dados muito longos. Verifique suas credenciais.';
-            mensagemErro.style.display = 'block';
-        }
+        if (mensagemErro) { mensagemErro.textContent = 'Dados muito longos. Verifique suas credenciais.'; mensagemErro.style.display = 'block'; }
         return;
     }
     
-    // Feedback visual durante o carregamento
     var btnLogin = document.querySelector('.btn-login');
-    if (btnLogin) {
-        btnLogin.disabled = true;
-        btnLogin.textContent = 'Entrando...';
-    }
+    if (btnLogin) { btnLogin.disabled = true; btnLogin.textContent = 'Entrando...'; }
     
-    // Envia credenciais para a API
     fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -91,63 +87,69 @@ AuthManager.prototype.realizarLogin = function() {
     })
     .then(function(resposta) { return resposta.json(); })
     .then(function(dados) {
-        // Caso a API retorne erro
         if (dados.erro) {
-            if (mensagemErro) {
-                mensagemErro.textContent = dados.erro;
-                mensagemErro.style.display = 'block';
-            }
-            if (btnLogin) {
-                btnLogin.disabled = false;
-                btnLogin.textContent = 'Entrar';
-            }
+            if (mensagemErro) { mensagemErro.textContent = dados.erro; mensagemErro.style.display = 'block'; }
+            if (btnLogin) { btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; }
             return;
         }
         
-        // Login bem-sucedido: armazena dados na sessão
-        sessionStorage.setItem('adminAutenticado', 'true');
-        sessionStorage.setItem('usuarioLogado', JSON.stringify({
+        // ⚠️ CORRIGIDO: Usa localStorage (compartilhado entre abas)
+        localStorage.setItem('adminAutenticado', 'true');
+        localStorage.setItem('usuarioLogado', JSON.stringify({
             id: dados.id,
             nome: dados.nome,
             email: dados.email,
             isMasterAdmin: dados.isMasterAdmin || false
         }));
         
-        // Redireciona para o painel administrativo
-        window.location.href = '/admin';
+        // ⚠️ CORRIGIDO: replace não adiciona ao histórico
+        window.location.replace('/admin');
     })
     .catch(function() {
-        // Erro de rede ou servidor indisponível
-        if (mensagemErro) {
-            mensagemErro.textContent = 'Erro de conexão. Verifique se o servidor está rodando.';
-            mensagemErro.style.display = 'block';
-        }
-        if (btnLogin) {
-            btnLogin.disabled = false;
-            btnLogin.textContent = 'Entrar';
-        }
+        if (mensagemErro) { mensagemErro.textContent = 'Erro de conexão. Verifique se o servidor está rodando.'; mensagemErro.style.display = 'block'; }
+        if (btnLogin) { btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; }
     });
 };
 
 /**
  * Verifica se o usuário está autenticado
- * Redireciona para o login se não estiver
+ * ⚠️ CORRIGIDO: Verifica localStorage (compartilhado entre abas)
+ * e confirma com o servidor via API.
  */
 AuthManager.prototype.verificarAutenticacao = function() {
-    if (!sessionStorage.getItem('adminAutenticado')) {
-        window.location.href = '/login';
+    // ⚠️ CORRIGIDO: Verifica localStorage primeiro (compartilhado entre abas)
+    if (!localStorage.getItem('adminAutenticado')) {
+        window.location.replace('/login');
+        return;
     }
+    
+    // Confirmação com o servidor
+    fetch('/api/sessao', { credentials: 'include' })
+        .then(function(r) { return r.json(); })
+        .then(function(dados) {
+            if (!dados.autenticado) {
+                // Sessão expirou no servidor
+                localStorage.removeItem('adminAutenticado');
+                localStorage.removeItem('usuarioLogado');
+                window.location.replace('/login');
+            }
+            // Se autenticado, não faz nada - a página carrega normalmente
+        })
+        .catch(function() {
+            // Erro de rede: mantém na página atual
+            console.warn('⚠️ Não foi possível verificar a sessão no servidor.');
+        });
 };
 
 /**
- * Exibe as informações do usuário logado no header da página
- * Mostra avatar, nome e tag (Admin ou Autor)
+ * Exibe informações do usuário no header
+ * ⚠️ CORRIGIDO: Lê do localStorage
  */
 AuthManager.prototype.exibirInfoUsuario = function() {
     var container = document.getElementById('usuarioInfo');
     if (!container) return;
     
-    var dados = sessionStorage.getItem('usuarioLogado');
+    var dados = localStorage.getItem('usuarioLogado');
     if (!dados) return;
     
     try {
@@ -160,23 +162,20 @@ AuthManager.prototype.exibirInfoUsuario = function() {
                     '<span class="usuario-logado-tag">' + (usuario.isMasterAdmin ? '👑 Admin' : '✍️ Autor') + '</span>' +
                 '</div>' +
             '</div>';
-    } catch(e) {
-        // Ignora erros de parsing
-    }
+    } catch(e) {}
 };
 
 /**
- * Obtém os dados do usuário logado do sessionStorage
- * @returns {object|null} Dados do usuário ou null
+ * Obtém dados do usuário logado
+ * ⚠️ CORRIGIDO: Lê do localStorage
  */
 AuthManager.getUsuarioLogado = function() {
-    var dados = sessionStorage.getItem('usuarioLogado');
+    var dados = localStorage.getItem('usuarioLogado');
     return dados ? JSON.parse(dados) : null;
 };
 
 /**
- * Obtém apenas o nome do usuário logado
- * @returns {string|null} Nome do usuário ou null
+ * Obtém nome do usuário logado
  */
 AuthManager.getNomeAutorLogado = function() {
     var usuario = AuthManager.getUsuarioLogado();
@@ -184,8 +183,7 @@ AuthManager.getNomeAutorLogado = function() {
 };
 
 /**
- * Verifica se o usuário logado é administrador master
- * @returns {boolean} True se for admin master
+ * Verifica se é admin master
  */
 AuthManager.isMasterAdmin = function() {
     var usuario = AuthManager.getUsuarioLogado();
@@ -194,20 +192,19 @@ AuthManager.isMasterAdmin = function() {
 
 /**
  * Realiza logout do usuário
- * Limpa sessionStorage e notifica o servidor
+ * ⚠️ CORRIGIDO: Limpa localStorage e usa replace
  */
 AuthManager.logout = function() {
-    // Notifica o servidor para destruir a sessão
-    fetch('/api/logout', { method: 'POST' });
-    
-    // Limpa dados locais
-    sessionStorage.clear();
-    
-    // Redireciona para a página de login
-    window.location.href = '/login';
+    fetch('/api/logout', { method: 'POST' })
+        .finally(function() {
+            // ⚠️ CORRIGIDO: Limpa localStorage (todas as abas)
+            localStorage.removeItem('adminAutenticado');
+            localStorage.removeItem('usuarioLogado');
+            window.location.replace('/login');
+        });
 };
 
-// Inicializa o gerenciador quando o DOM estiver pronto
+// Inicializa quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', function() {
     new AuthManager();
 });
