@@ -1,0 +1,15 @@
+# Configuração de deploy no Render.com
+# Documentação: https://render.com/docs
+
+services:
+  - type: web                    # Tipo de serviço: aplicação web
+    name: blogsocial             # Nome do serviço no Render
+    env: node                    # Ambiente de execução: Node.js
+    buildCommand: npm install    # Comando executado durante o build
+    startCommand: node seed.js && node server.js  # Comando para iniciar o servidor
+    healthCheckPath: /           # Rota para verificar se o serviço está saudável
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"

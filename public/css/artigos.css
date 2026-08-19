@@ -1,0 +1,854 @@
+/* ==========================================
+   CORREÇÃO DE SOBREPOSIÇÃO
+   Garante que elementos do artigo fiquem
+   acima de elementos decorativos de fundo
+   ========================================== */
+.artigo-cabecalho,
+.artigo-individual,
+.artigo-texto,
+.artigo-imagem-destaque {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   PÁGINA DE LISTAGEM DE ARTIGOS
+   Layout com grid de cards e sistema de
+   busca e filtros integrados
+   ========================================== */
+
+.artigos-page {
+    padding: 4rem 0;
+    min-height: 60vh;
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.artigos-page .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+}
+
+/* Cabeçalho com título e barra decorativa */
+.artigos-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.artigos-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    font-family: var(--font-heading);
+    background: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.artigos-header h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-1);
+    margin: 0.8rem auto 0;
+    border-radius: 3px;
+}
+
+/* ==========================================
+   BARRA DE BUSCA SEMPRE VISÍVEL
+   Campo de pesquisa com botão para expandir filtros
+   ========================================== */
+
+.busca-sempre-visivel {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.busca-sempre-visivel input {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border: 2px solid #e8e8e8;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.busca-sempre-visivel input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+.busca-sempre-visivel input:hover {
+    border-color: #c0b8f0;
+}
+
+/* Botão para mostrar/esconder os filtros avançados */
+.busca-sempre-visivel .btn-mostrar-filtros {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.9rem 1.3rem;
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+}
+
+.busca-sempre-visivel .btn-mostrar-filtros:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: #f8f7ff;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.1);
+}
+
+.busca-sempre-visivel .btn-mostrar-filtros .seta {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+}
+
+.busca-sempre-visivel .btn-mostrar-filtros .seta.aberto {
+    transform: rotate(180deg);
+}
+
+.busca-sempre-visivel .btn-mostrar-filtros.ativo {
+    background: var(--gradient-1);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.25);
+}
+
+/* ==========================================
+   FILTROS AVANÇADOS
+   Inicialmente ocultos, expandem ao clicar no botão
+   ========================================== */
+
+.filtros {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    align-items: center;
+    justify-content: center;
+    animation: fadeDown 0.3s ease-out;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filtros select {
+    padding: 0.9rem 1.2rem;
+    border: 2px solid #e8e8e8;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-family: var(--font-primary);
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.filtros select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+.filtros select:hover {
+    border-color: var(--primary-color);
+}
+
+/* ==========================================
+   GRID DE CARDS DE ARTIGOS
+   Layout responsivo de 3 colunas
+   ========================================== */
+
+.artigos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Card individual com efeito de elevação no hover */
+.artigo-card {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f0f0f0;
+}
+
+.artigo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(108, 92, 231, 0.15);
+    border-color: rgba(108, 92, 231, 0.15);
+}
+
+/* Imagem do card com gradiente na parte inferior */
+.artigo-imagem {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.artigo-imagem::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+}
+
+.artigo-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.artigo-card:hover .artigo-imagem img {
+    transform: scale(1.1);
+}
+
+/* Informações do artigo dentro do card */
+.artigo-info {
+    padding: 1.5rem;
+}
+
+.artigo-info h3 {
+    margin-bottom: 0.8rem;
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-family: var(--font-heading);
+    transition: color 0.3s ease;
+}
+
+.artigo-card:hover .artigo-info h3 {
+    color: var(--primary-color);
+}
+
+/* Tags de palavras-chave */
+.palavras-chave {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.keyword-tag {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.08) 0%, rgba(168, 230, 207, 0.08) 100%);
+    color: var(--primary-color);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.keyword-tag:hover {
+    background: var(--gradient-1);
+    color: white;
+}
+
+/* Metadados na parte inferior do card */
+.artigo-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 0.85rem;
+    font-family: var(--font-primary);
+    padding-top: 0.8rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.artigo-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* ==========================================
+   SISTEMA DE PAGINAÇÃO
+   ========================================== */
+
+.paginacao {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.paginacao-botoes {
+    display: inline-flex;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.6rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.pagina-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--dark-color);
+    font-weight: 600;
+    font-family: var(--font-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagina-btn.active {
+    background: var(--gradient-1);
+    color: white;
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.pagina-btn:hover:not(.active):not(:disabled) {
+    background: rgba(108, 92, 231, 0.06);
+    border-color: rgba(108, 92, 231, 0.2);
+}
+
+.pagina-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   PÁGINA DE ARTIGO INDIVIDUAL
+   Layout de leitura com destaque para conteúdo
+   ========================================== */
+
+.artigo-individual {
+    padding: 2rem 0 4rem;
+    min-height: 60vh;
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.artigo-individual .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+}
+
+/* Cabeçalho do artigo com título e metadados */
+.artigo-cabecalho {
+    margin-bottom: 2rem;
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+    position: relative;
+    z-index: 1;
+}
+
+.artigo-cabecalho h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+    line-height: 1.2;
+    font-family: var(--font-heading);
+}
+
+/* Detalhes como autor e data */
+.artigo-detalhes {
+    display: flex;
+    gap: 2rem;
+    color: #888;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--font-primary);
+}
+
+.artigo-detalhes span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.artigo-detalhes .emoji {
+    font-size: 1.1rem;
+}
+
+/* Imagem de destaque do artigo */
+.artigo-imagem-destaque {
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.artigo-imagem-destaque img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Corpo do texto com tipografia confortável para leitura */
+.artigo-texto {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--dark-color);
+    font-family: var(--font-primary);
+    border: 1px solid #f0f0f0;
+    position: relative;
+    z-index: 1;
+}
+
+.artigo-texto h2 {
+    margin: 2rem 0 1rem;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-family: var(--font-heading);
+}
+
+.artigo-texto h3 {
+    margin: 1.5rem 0 1rem;
+    color: var(--dark-color);
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+}
+
+.artigo-texto p {
+    margin-bottom: 1rem;
+}
+
+.artigo-texto ul,
+.artigo-texto ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+}
+
+.artigo-texto li {
+    margin-bottom: 0.5rem;
+}
+
+.artigo-texto img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+/* ==========================================
+   SEÇÃO DO AUTOR NO FINAL DO ARTIGO
+   Card com foto, biografia e redes sociais
+   ========================================== */
+
+.artigo-autor-secao {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 2px solid #f0f0f0;
+}
+
+.autor-card {
+    display: flex;
+    gap: 2rem;
+    background: linear-gradient(135deg, #fafbff 0%, #ffffff 100%);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid #e8e8e8;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barra colorida no lado esquerdo do card */
+.autor-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gradient-1);
+}
+
+.autor-card:hover {
+    box-shadow: 0 15px 40px rgba(108, 92, 231, 0.12);
+    transform: translateY(-3px);
+}
+
+.autor-foto-wrapper {
+    flex-shrink: 0;
+    position: relative;
+}
+
+.autor-foto {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.autor-card:hover .autor-foto {
+    transform: scale(1.05);
+}
+
+/* Indicador verde de status online */
+.autor-status {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    background: #28a745;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.autor-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.autor-nome {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.3rem;
+    font-family: var(--font-heading);
+}
+
+.autor-especialidade {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: rgba(108, 92, 231, 0.08);
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    width: fit-content;
+    font-family: var(--font-primary);
+}
+
+.autor-bio {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-family: var(--font-primary);
+}
+
+/* Links de redes sociais do autor */
+.autor-redes {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.autor-rede-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #666;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.autor-rede-link:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+/* ==========================================
+   METADADOS SECUNDÁRIOS DO ARTIGO
+   ========================================== */
+
+.artigo-metadados-secundarios {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: #fafbff;
+    border-radius: var(--border-radius);
+    border: 1px solid #eee;
+}
+
+.metadados-linha {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.metadado-secundario {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.metadado-secundario-icone {
+    font-size: 1.3rem;
+}
+
+.metadado-secundario div {
+    display: flex;
+    flex-direction: column;
+}
+
+.metadado-secundario-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    font-weight: 600;
+    font-family: var(--font-primary);
+}
+
+.metadado-secundario-valor {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 500;
+    font-family: var(--font-primary);
+}
+
+.metadados-chave {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid #e8e8e8;
+}
+
+/* Botão para voltar à listagem de artigos */
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--gradient-1);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-family: var(--font-primary);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+}
+
+.btn-voltar:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 6px 25px rgba(108, 92, 231, 0.35);
+}
+
+/* Estado de artigo não encontrado */
+.artigo-nao-encontrado {
+    text-align: center;
+    padding: 4rem var(--spacing);
+}
+
+.artigo-nao-encontrado h2 {
+    font-size: 2rem;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+}
+
+.artigo-nao-encontrado p {
+    color: #666;
+    margin-bottom: 2rem;
+    font-family: var(--font-primary);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 1024px) {
+    .artigos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .artigos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artigos-header h1 {
+        font-size: 2rem;
+    }
+
+    .busca-sempre-visivel {
+        flex-direction: row;
+        gap: 0.5rem;
+        padding: 0 0.5rem;
+    }
+
+    .busca-sempre-visivel input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .busca-sempre-visivel .btn-mostrar-filtros {
+        padding: 0.8rem 1rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .filtros {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0 0.5rem;
+    }
+
+    .filtros select {
+        width: 100%;
+        min-width: auto;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .artigo-individual {
+        padding: 1.5rem 0 3rem;
+    }
+
+    .artigo-cabecalho {
+        padding: 1.5rem;
+    }
+
+    .artigo-cabecalho h1 {
+        font-size: 1.6rem;
+    }
+
+    .artigo-detalhes {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .artigo-texto {
+        font-size: 1rem;
+        padding: 1.5rem;
+    }
+
+    .artigo-imagem-destaque img {
+        max-height: 300px;
+    }
+
+    .autor-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .autor-card::before {
+        width: 100%;
+        height: 5px;
+        top: 0;
+        left: 0;
+    }
+
+    .autor-foto {
+        width: 90px;
+        height: 90px;
+    }
+
+    .autor-nome {
+        font-size: 1.3rem;
+    }
+
+    .autor-especialidade {
+        align-self: center;
+    }
+
+    .autor-redes {
+        justify-content: center;
+    }
+
+    .metadados-linha {
+        gap: 1.5rem;
+        flex-direction: column;
+    }
+
+    .artigo-metadados-secundarios {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .artigo-cabecalho h1 {
+        font-size: 1.4rem;
+    }
+
+    .artigos-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .busca-sempre-visivel {
+        padding: 0;
+    }
+
+    .busca-sempre-visivel input {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    .busca-sempre-visivel .btn-mostrar-filtros {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.8rem;
+    }
+
+    .filtros {
+        padding: 0;
+    }
+}
