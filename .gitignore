@@ -1,0 +1,18 @@
+# Dependências Node.js - instaladas via npm install
+node_modules/
+
+# Arquivos de banco de dados SQLite
+# Contêm dados locais e não devem ser versionados
+*.db
+sessions.db
+
+# Arquivos enviados pelos usuários (uploads)
+# Apenas o .gitkeep é mantido para preservar a estrutura de pastas
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Arquivos de ambiente com dados sensíveis
+# Ex: chaves de API, segredos de sessão, etc.
+.env
+.env.local
+.env.*.local

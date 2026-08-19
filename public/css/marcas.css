@@ -1,0 +1,155 @@
+/* ==========================================
+   SEÇÃO DE MARCAS APOIADORAS
+   Carrossel infinito com logos de empresas
+   parceiras com efeito de fade nas bordas.
+   
+   ⚠️ CORRIGIDO (2026-08-19):
+   - Pausa suave SEM rebobinar a animação
+   - Usa animation-play-state com transição
+     de velocidade via requestAnimationFrame
+   - A posição da animação é preservada
+   ========================================== */
+
+.marcas-section {
+    padding: 3rem 0;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Linhas decorativas */
+.marcas-section::before,
+.marcas-section::after {
+    content: '';
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, #e0e0e0 20%, #e0e0e0 80%, transparent 100%);
+}
+
+.marcas-section::before { top: 0; }
+.marcas-section::after { bottom: 0; }
+
+.marcas-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+}
+
+.marcas-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.marcas-header h2 {
+    font-size: 2.5rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* Container com fade nas laterais */
+.marcas-carrossel-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 0;
+}
+
+.marcas-carrossel-wrapper::before,
+.marcas-carrossel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marcas-carrossel-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, white 0%, transparent 100%);
+}
+
+.marcas-carrossel-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, white 0%, transparent 100%);
+}
+
+/* 
+   Track que contém todos os logos.
+   
+   ⚠️ CORRIGIDO: A pausa no hover usa animation-play-state: paused.
+   Isso CONGELA a animação exatamente onde está, sem rebobinar.
+   A suavização é feita pelo JavaScript que aplica o paused
+   gradualmente usando requestAnimationFrame.
+*/
+.marcas-track {
+    display: flex;
+    gap: 4rem;
+    animation: scrollMarcas 25s linear infinite;
+    width: max-content;
+    will-change: transform;
+}
+
+/* 
+   ⚠️ CORRIGIDO: A pausa é aplicada pelo JavaScript.
+   O CSS NÃO tem hover direto. O JavaScript adiciona
+   a classe .marcas-pausada gradualmente.
+*/
+.marcas-track.marcas-pausada {
+    animation-play-state: paused;
+}
+
+/* Cada item de marca */
+.marca-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.marca-item:hover {
+    transform: scale(1.1);
+}
+
+/* Logos em escala de cinza */
+.marca-logo {
+    height: 40px;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: opacity 0.3s, filter 0.3s;
+}
+
+.marca-item:hover .marca-logo {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* Animação de rolagem infinita */
+@keyframes scrollMarcas {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 768px) {
+    .marcas-section { padding: 2rem 0; }
+    .marcas-carrossel-wrapper::before,
+    .marcas-carrossel-wrapper::after { width: 60px; }
+    .marcas-track { gap: 2.5rem; animation: scrollMarcas 20s linear infinite; }
+    .marca-logo { height: 30px; }
+    .marcas-header h2 { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+    .marcas-track { gap: 2rem; animation: scrollMarcas 15s linear infinite; }
+    .marca-logo { height: 25px; }
+    .marcas-carrossel-wrapper::before,
+    .marcas-carrossel-wrapper::after { width: 40px; }
+}

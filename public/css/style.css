@@ -1,0 +1,983 @@
+/* ==========================================
+   ESTILOS GLOBAIS - BlogSocial
+   Define as variáveis CSS, tipografia, header,
+   footer, navegação e menu mobile do site.
+   
+   ⚠️ ATUALIZADO (2026-07-19):
+   - Adicionado .skip-link para acessibilidade
+   - .skip-link:focus CORRIGIDO com !important
+     para garantir visibilidade ao receber foco
+   - Adicionado ::selection para cor de seleção
+   - Body com Flexbox para sticky footer
+   - main com flex: 1, width: 100% e max-width
+   - html com scrollbar-gutter: stable
+   - prefers-reduced-motion para acessibilidade
+   - Melhorias de tipografia e renderização
+   ========================================== */
+
+/* Importação das fontes do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* 
+   Variáveis CSS globais
+   Centralizam as cores, fontes e espaçamentos do projeto
+   facilitando a manutenção e consistência visual
+*/
+:root {
+    --primary-color: #6C5CE7;
+    --secondary-color: #A8E6CF;
+    --accent-color: #FF6B6B;
+    --dark-color: #2D3436;
+    --light-color: #F8F9FA;
+    --gradient-1: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
+    --gradient-2: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --border-radius: 20px;
+    --spacing: 5%;
+    --max-width: 1400px;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 
+   scrollbar-gutter: stable evita saltos de layout
+   quando a barra de rolagem aparece ou desaparece.
+   scroll-behavior: smooth para rolagem suave em links âncora.
+   
+   prefers-reduced-motion desabilita scroll suave
+   para usuários que preferem movimentos reduzidos (acessibilidade).
+*/
+html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    
+    /* Remove animações e transições para respeitar a preferência do usuário */
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Reset básico para garantir consistência entre navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   Cor de seleção personalizada.
+   Quando o usuário seleciona texto com o mouse,
+   a seleção fica na cor roxa da marca em vez do azul padrão.
+*/
+::selection {
+    background-color: #6C5CE7;
+    color: white;
+}
+
+/* Para compatibilidade com navegadores mais antigos (Firefox) */
+::-moz-selection {
+    background-color: #6C5CE7;
+    color: white;
+}
+
+/* 
+   Body com Flexbox para sticky footer.
+   
+   Layout:
+   - min-height: 100vh garante que o body ocupe pelo menos a tela toda
+   - display: flex + flex-direction: column cria um container flex vertical
+   - O main recebe flex: 1 para ocupar o espaço restante
+   - O footer será automaticamente empurrado para o final da página
+   
+   Tipografia:
+   - line-height: 1.6 para melhor legibilidade
+   - -webkit-font-smoothing e -moz-osx-font-smoothing para fontes nítidas
+   - text-rendering: optimizeLegibility para melhor kerning
+   
+   Comportamento:
+   - overflow-x: hidden evita barras de rolagem horizontais acidentais
+   - scrollbar-gutter: stable mantém o espaço da barra de rolagem
+*/
+body {
+    /* Layout Flexbox para Sticky Footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    
+    /* Cores e Fundo */
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    
+    /* Tipografia */
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    
+    /* Comportamento */
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* 
+   ⚠️ SKIP LINK - ACESSIBILIDADE (CORRIGIDO)
+   
+   Permite que usuários de teclado pulem direto para o conteúdo
+   principal, ignorando a navegação repetitiva.
+   
+   Comportamento:
+   - Normalmente fica oculto acima da tela (top: -100px)
+   - Ao receber foco (tecla Tab), desce para top: 0
+   - Usa !important para garantir que o estilo de foco
+     não seja sobrescrito por outras regras CSS
+   - O background muda para a cor accent (vermelho) no foco
+     para maior contraste e visibilidade
+   
+   Importante: O elemento <main> deve ter tabindex="-1"
+   para que o navegador mova o foco corretamente ao clicar no link.
+*/
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 0 0 8px 8px;
+    z-index: 10000;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: top 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+/* 
+   ⚠️ CORRIGIDO: Estado de foco do skip link.
+   Agora usa position: fixed e !important para garantir
+   que o link apareça corretamente quando o usuário pressiona Tab.
+   A cor de fundo muda para accent (vermelho) para alertar o usuário.
+*/
+.skip-link:focus {
+    top: 10px !important;
+    outline: 3px solid white !important;
+    outline-offset: -6px !important;
+    background: var(--accent-color) !important;
+    color: white !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 30px rgba(255, 107, 107, 0.5) !important;
+}
+
+/* 
+   Estado hover para usuários de mouse (raro, mas possível)
+*/
+.skip-link:hover {
+    background: var(--accent-color);
+    color: white;
+    text-decoration: none;
+}
+
+/* 
+   main com flex: 1 é essencial para o sticky footer.
+   Faz o conteúdo principal crescer e ocupar todo o espaço
+   disponível entre o header e o footer.
+   O ID #main-content é usado pelo skip link como destino.
+   O tabindex="-1" permite que o foco seja movido para o main
+   quando o usuário clica no skip link.
+*/
+main {
+    flex: 1;
+    width: 100%;
+    outline: none; /* Remove outline padrão quando focado via skip link */
+}
+
+/* 
+   Quando o main recebe foco via skip link, mostra um anel sutil
+   para indicar visualmente que o foco foi movido.
+*/
+main:focus-visible {
+    outline: 3px dashed var(--primary-color);
+    outline-offset: -6px;
+}
+
+/* Títulos usam a fonte especial Space Grotesk */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================
+   HEADER E NAVEGAÇÃO PRINCIPAL
+   O header é fixo no topo com efeito de vidro
+   ========================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid #f0edff;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem var(--spacing);
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+/* Logo com efeito gradiente no texto */
+.logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* Links de navegação em formato de pílulas */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0.2rem;
+    background: rgba(108, 92, 231, 0.04);
+    padding: 0.35rem;
+    border-radius: 50px;
+    border: 1px solid rgba(108, 92, 231, 0.06);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    font-family: var(--font-primary);
+    transition: all 0.3s ease;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    display: block;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    background: rgba(108, 92, 231, 0.08);
+}
+
+/* Link ativo recebe destaque com gradiente */
+.nav-links a.active {
+    background: var(--gradient-1);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.25);
+}
+
+.nav-links a.active:hover {
+    box-shadow: 0 6px 22px rgba(108, 92, 231, 0.4);
+    color: white;
+}
+
+/* Container centralizado para conteúdo */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+}
+
+section {
+    padding: 4rem 0;
+}
+
+/* ==========================================
+   FOOTER
+   Rodapé com links, contato, redes sociais
+   e formulário de newsletter.
+   ========================================== */
+
+footer {
+    background: var(--dark-color);
+    color: white;
+    padding: 3rem var(--spacing) 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Ícones de redes sociais no footer */
+.footer-redes-sociais {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.footer-rede-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-rede-link:hover {
+    background: var(--gradient-1);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+.footer-rede-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* Bloco de newsletter no footer */
+.footer-newsletter {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.2) 0%, rgba(168, 230, 207, 0.15) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-newsletter::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.footer-newsletter h3 {
+    margin-bottom: 0.3rem;
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+.footer-newsletter p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.newsletter-form input:focus {
+    border-color: var(--secondary-color);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.2);
+}
+
+.newsletter-form button {
+    background: var(--gradient-1);
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-form button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.newsletter-form button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.newsletter-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================
+   TEXTO COM GRADIENTE (USO GLOBAL)
+   ========================================== */
+
+.gradiente-texto {
+    background: linear-gradient(135deg, #6C5CE7 0%, #A8E6CF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ==========================================
+   DESCRIÇÃO PADRÃO DE SEÇÕES (GLOBAL)
+   ========================================== */
+.secao-descricao {
+    text-align: center;
+    color: #888;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+/* ==========================================
+   MENU MOBILE
+   Aparece apenas em telas menores que 768px
+   ========================================== */
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: rgba(108, 92, 231, 0.06);
+    border: 1px solid rgba(108, 92, 231, 0.1);
+    border-radius: 12px;
+    color: var(--primary-color);
+    padding: 0.5rem 0.7rem;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: rgba(108, 92, 231, 0.12);
+}
+
+/* ==========================================
+   ANIMAÇÕES DE REVELAÇÃO AO ROLAR (SCROLL)
+   As seções começam invisíveis e com leve
+   deslocamento. Ao entrar na área visível
+   da tela, ganham opacidade e voltam à
+   posição original com transição suave.
+   ========================================== */
+
+/* Estado inicial: escondido e deslocado para cima */
+.revelar-secao {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Estado visível: revelado e na posição original */
+.revelar-secao.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variação: revela vindo da esquerda */
+.revelar-esquerda {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.revelar-esquerda.visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Variação: revela vindo da direita */
+.revelar-direita {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.revelar-direita.visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Itens em sequência: cada um tem um pequeno delay */
+.revelar-item {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.revelar-item.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay progressivo para cada item na sequência */
+.revelar-item:nth-child(1) { transition-delay: 0.1s; }
+.revelar-item:nth-child(2) { transition-delay: 0.2s; }
+.revelar-item:nth-child(3) { transition-delay: 0.3s; }
+.revelar-item:nth-child(4) { transition-delay: 0.4s; }
+.revelar-item:nth-child(5) { transition-delay: 0.5s; }
+.revelar-item:nth-child(6) { transition-delay: 0.6s; }
+
+/* ==========================================
+   MODAL DE DETALHES DOS OBJETIVOS
+   Exibido ao clicar nos cards da seção
+   "Nossos Pilares" na página inicial.
+   ========================================== */
+
+/* Overlay escuro que cobre toda a tela */
+.modal-objetivo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modal-objetivo-overlay.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Container do modal */
+.modal-objetivo-container {
+    background: white;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8) translateY(-20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.modal-objetivo-overlay.visivel .modal-objetivo-container {
+    transform: scale(1) translateY(0);
+}
+
+/* Cabeçalho colorido do modal */
+.modal-objetivo-header {
+    background: var(--gradient-1);
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.modal-objetivo-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(5px);
+}
+
+.modal-objetivo-header h2 {
+    font-size: 1.6rem;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Botão de fechar */
+.modal-objetivo-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-objetivo-close:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(90deg);
+}
+
+/* Corpo do modal com o texto detalhado */
+.modal-objetivo-body {
+    padding: 2rem;
+    text-align: center;
+}
+
+.modal-objetivo-body p {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+}
+
+.modal-objetivo-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* Lista de tópicos dentro do modal */
+.modal-objetivo-topicos {
+    text-align: left;
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.5rem;
+    background: #f8f9fa;
+    border-radius: 16px;
+}
+
+.modal-objetivo-topicos h4 {
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+}
+
+.modal-objetivo-topicos ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-objetivo-topicos li {
+    padding: 0.4rem 0;
+    color: #555;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.modal-objetivo-topicos li::before {
+    content: '✦';
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+/* Botão de fechar na parte inferior */
+.modal-objetivo-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--gradient-1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-primary);
+    margin-top: 0.5rem;
+}
+
+.modal-objetivo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.3);
+}
+
+/* Selo de status dentro do modal de ação */
+.modal-acao-selo {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================
+   MODAL DE OUTRAS SEDES
+   Usa as mesmas classes do modal de objetivos
+   para manter consistência visual.
+   ========================================== */
+
+.modal-sedes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.sede-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: #f8f9fa;
+    border: 2px solid #e8e8e8;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    text-align: left;
+    width: 100%;
+}
+
+.sede-btn:hover {
+    border-color: var(--primary-color);
+    background: #f5f3ff;
+    transform: translateX(5px);
+}
+
+.sede-btn .sede-icone {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.sede-btn .sede-info {
+    flex: 1;
+}
+
+.sede-btn .sede-nome {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.sede-btn .sede-descricao {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    font-weight: 400;
+}
+
+/* Responsividade do modal */
+@media (max-width: 768px) {
+    .modal-objetivo-container {
+        width: 95%;
+        max-width: 400px;
+    }
+    
+    .modal-objetivo-header {
+        padding: 1.5rem 1.5rem 1.2rem;
+    }
+    
+    .modal-objetivo-body {
+        padding: 1.5rem;
+    }
+    
+    .modal-objetivo-body p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-objetivo-container {
+        width: 92%;
+        border-radius: 20px;
+    }
+    
+    .modal-objetivo-icone {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+        border-radius: 16px;
+    }
+    
+    .modal-objetivo-header h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Respeita preferência de movimento reduzido (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+    .revelar-secao,
+    .revelar-esquerda,
+    .revelar-direita,
+    .revelar-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --spacing: 1rem;
+    }
+
+    .secao-descricao {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        flex-direction: column;
+        padding: 90px 2rem 2rem;
+        z-index: 9999;
+        gap: 0.3rem;
+        overflow-y: auto;
+        border-radius: 0;
+        border: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 1.15rem;
+        padding: 0.9rem 1.2rem;
+        border-radius: 15px;
+        width: 100%;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .footer-newsletter {
+        padding: 1.2rem;
+    }
+
+    .footer-redes-sociais {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .secao-descricao {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+    }
+}

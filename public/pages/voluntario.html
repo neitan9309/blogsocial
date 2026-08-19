@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSocial - Seja Voluntário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/css/voluntario.css" as="style">
+    <link rel="preload" href="/js/main.js" as="script">
+    <link rel="preload" href="/js/voluntario.js" as="script">
+    <script src="/js/main.js" defer></script>
+    <script src="/js/voluntario.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/voluntario.css">
+    <meta name="description" content="Junte-se ao BlogSocial como voluntário e faça a diferença na sua comunidade. Cadastre-se gratuitamente e participe de projetos sociais transformadores.">
+    <meta name="keywords" content="voluntário, voluntariado, cadastro, projeto social, ONG, BlogSocial, comunidade, ajuda">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="BlogSocial">
+    <link rel="canonical" href="https://blogsocial.com.br/voluntario">
+    <meta property="og:title" content="BlogSocial - Seja Voluntário">
+    <meta property="og:description" content="Faça a diferença na sua comunidade! Cadastre-se como voluntário no BlogSocial e participe de projetos sociais transformadores.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://blogsocial.com.br/voluntario">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlogSocial">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlogSocial - Seja Voluntário">
+    <meta name="twitter:description" content="Cadastre-se como voluntário e faça a diferença na sua comunidade!">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&h=630&fit=crop">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2D3436">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💚</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236C5CE7'/><text x='50' y='70' text-anchor='middle' font-size='60'>💚</text></svg>">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header>
+        <nav>
+            <a href="/" class="logo" style="text-decoration:none;">BlogSocial</a>
+            <button class="mobile-menu-btn" aria-label="Menu de navegação">☰</button>
+            <ul class="nav-links">
+                <li><a href="/">Início</a></li>
+                <li><a href="/artigos">Artigos</a></li>
+                <li><a href="/voluntario" class="active">Seja Voluntário</a></li>
+                <li><a href="/doacao">Doação</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="voluntario-section" aria-labelledby="voluntarioTitulo">
+            <div class="container">
+                <!-- 
+                    Layout lado a lado (desktop) / empilhado (mobile)
+                    - Coluna esquerda: Formulário de cadastro (maior)
+                    - Coluna direita: Cards de benefícios (mesma altura)
+                -->
+                <div class="voluntario-layout">
+                    
+                    <!-- ========================================== -->
+                    <!-- COLUNA ESQUERDA: Formulário de Cadastro -->
+                    <!-- ========================================== -->
+                    <div class="voluntario-card">
+                        <h1 id="voluntarioTitulo">🌟 <span class="gradiente-texto">Junte-se a Nós!</span></h1>
+                        <p>Faça a diferença na sua comunidade. Preencha o formulário abaixo e entraremos em contato com você.</p>
+
+                        <form id="formVoluntario" class="form-voluntario" novalidate>
+                            <!-- Campo: Nome Completo -->
+                            <div class="form-group">
+                                <label for="nome">👤 Nome Completo</label>
+                                <input type="text" id="nome" name="nome" required 
+                                       placeholder="Digite seu nome completo" 
+                                       autocomplete="name" minlength="3" maxlength="100"
+                                       aria-required="true">
+                            </div>
+
+                            <!-- Campo: E-mail -->
+                            <div class="form-group">
+                                <label for="email">📧 E-mail</label>
+                                <input type="email" id="email" name="email" required 
+                                       placeholder="seu@email.com" 
+                                       autocomplete="email" maxlength="100"
+                                       aria-required="true">
+                            </div>
+
+                            <!-- Campo: Telefone com validação brasileira -->
+                            <div class="form-group">
+                                <label for="telefone">📱 Telefone (com DDD)</label>
+                                <input type="tel" id="telefone" name="telefone" required 
+                                       placeholder="Digite apenas números (11 987654321)" 
+                                       autocomplete="tel" inputmode="numeric" maxlength="15"
+                                       aria-required="true" aria-describedby="feedbackTelefone">
+                                <div class="feedback-telefone" id="feedbackTelefone" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Botão de envio -->
+                            <button type="submit" class="btn-voluntario" id="btnSubmit">
+                                ✨ Quero Ser Voluntário
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- COLUNA DIREITA: Cards de Benefícios -->
+                    <!-- ========================================== -->
+                    <div class="voluntario-beneficios">
+                        <!-- Benefício 1: Conexões -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">🤝</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Faça Conexões</h4>
+                                <p>Conheça pessoas engajadas e amplie sua rede de contatos com propósito social</p>
+                            </div>
+                        </div>
+
+                        <!-- Benefício 2: Certificado -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">📜</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Certificado</h4>
+                                <p>Receba horas complementares e certificado de participação em projetos sociais</p>
+                            </div>
+                        </div>
+
+                        <!-- Benefício 3: Aprendizado -->
+                        <div class="beneficio-card">
+                            <span class="icone" aria-hidden="true">💡</span>
+                            <div class="beneficio-card-conteudo">
+                                <h4>Aprendizado</h4>
+                                <p>Desenvolva novas habilidades e cresça profissionalmente enquanto ajuda o próximo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/artigos">Artigos</a></li>
+                    <li><a href="/voluntario">Voluntário</a></li>
+                    <li><a href="/doacao">Doação</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>contato@blogsocial.com</p>
+                <p>+55 (11) 1234-5678</p>
+                <div class="footer-redes-sociais">
+                    <a href="#" class="footer-rede-link" title="Facebook" aria-label="Facebook do BlogSocial"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Instagram" aria-label="Instagram do BlogSocial"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="Twitter" aria-label="Twitter do BlogSocial"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="YouTube" aria-label="YouTube do BlogSocial"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+                    <a href="#" class="footer-rede-link" title="LinkedIn" aria-label="LinkedIn do BlogSocial"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-section footer-newsletter">
+                <span class="footer-newsletter-icon">📧</span>
+                <h3>Fique por dentro!</h3>
+                <p>Receba novidades, artigos e atualizações dos nossos projetos.</p>
+                <form class="newsletter-form" novalidate>
+                    <input type="email" id="newsletterEmail" name="email" placeholder="Seu melhor e-mail" required maxlength="100" autocomplete="email" aria-label="E-mail para newsletter" aria-required="true">
+                    <button type="submit">Inscrever</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BlogSocial. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
